@@ -648,7 +648,7 @@
         "uuid": "d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
       }
     ],
-    "used_designators": "",
+    "used_designators": "U3,#PWR4-9,#PWR26,C1-3,R1-2,J1",
     "variants": []
   },
   "sheets": [
@@ -659,6 +659,10 @@
     [
       "b011bd90-d355-43c2-8de0-5817ca565ab8",
       "front_controls"
+    ],
+    [
+      "424a0ea4-dcbb-4856-84c7-5ef2ca30d56b",
+      "CH340C"
     ]
   ],
   "text_variables": {},

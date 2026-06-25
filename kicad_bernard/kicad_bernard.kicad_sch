@@ -5,6 +5,162 @@
 	(uuid "d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc")
 	(paper "A4")
 	(lib_symbols
+		(symbol "Device:C_Small"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0.254 1.778 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C_Small"
+				(at 0.254 -2.032 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Unpolarized capacitor, small symbol"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "capacitor cap"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "C_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_Small_0_1"
+				(polyline
+					(pts
+						(xy -1.524 0.508) (xy 1.524 0.508)
+					)
+					(stroke
+						(width 0.3048)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.524 -0.508) (xy 1.524 -0.508)
+					)
+					(stroke
+						(width 0.3302)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "C_Small_1_1"
+				(pin passive line
+					(at 0 2.54 270)
+					(length 2.032)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -2.54 90)
+					(length 2.032)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:R"
 			(pin_numbers
 				(hide yes)
@@ -3665,6 +3821,16 @@
 	)
 	(wire
 		(pts
+			(xy 30.48 48.26) (xy 33.02 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3575930b-da0f-4360-ac6e-fa41caa46853")
+	)
+	(wire
+		(pts
 			(xy 214.63 153.67) (xy 214.63 156.21)
 		)
 		(stroke
@@ -3745,6 +3911,26 @@
 	)
 	(wire
 		(pts
+			(xy 73.66 139.7) (xy 87.63 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e75febdd-3d1b-421f-bef6-acf2a3c15c01")
+	)
+	(wire
+		(pts
+			(xy 73.66 142.24) (xy 87.63 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e840ad07-0181-437f-9082-c2eb75c6bd27")
+	)
+	(wire
+		(pts
 			(xy 240.03 154.94) (xy 240.03 156.21)
 		)
 		(stroke
@@ -3752,16 +3938,6 @@
 			(type default)
 		)
 		(uuid "fb7d33e3-ae7b-42cb-b9c0-cf16bc9aecbd")
-	)
-	(label "UART0_TX"
-		(at 73.66 142.24 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1c9b284b-aa97-47c6-a622-f33a39ec2b09")
 	)
 	(label "ADC1_Light"
 		(at 217.17 143.51 0)
@@ -3793,6 +3969,16 @@
 		)
 		(uuid "3fdb6045-bca5-4920-82bc-fbf818d2e996")
 	)
+	(label "DTR"
+		(at 25.4 48.26 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "422917ff-fc3b-4050-b009-82a7d96ae584")
+	)
 	(label "ADC1_Light"
 		(at 73.66 165.1 0)
 		(effects
@@ -3803,16 +3989,6 @@
 		)
 		(uuid "57df82c2-0a8f-4b0b-a5a2-64a07f26d9b4")
 	)
-	(label "UART0_RX"
-		(at 73.66 139.7 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6cfb94c2-e486-466e-8443-7afd8a8c8061")
-	)
 	(label "ADC2_Temp"
 		(at 242.57 143.51 0)
 		(effects
@@ -3822,6 +3998,16 @@
 			(justify left bottom)
 		)
 		(uuid "c37fb41f-a1b8-4fbc-bbcd-b70df9eb8b81")
+	)
+	(label "DTR"
+		(at 87.63 137.16 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c92881d3-e5c6-48af-8d8a-a714ea83712f")
 	)
 	(label "ADC0_Volume"
 		(at 73.66 162.56 0)
@@ -3850,6 +4036,86 @@
 				(type none)
 			)
 			(uuid "ba018c24-33b5-4b4d-87ec-e82e2e7ac3d8")
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 27.94 48.26 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "0217ffd9-a79a-4a84-9ff0-c4bccf2aa02d")
+		(property "Reference" "C3"
+			(at 27.9336 41.91 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 27.9336 44.45 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 27.94 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 27.94 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 27.94 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "3c5ce58a-645a-41be-937f-234ec38ed8a3")
+		)
+		(pin "1"
+			(uuid "9a54f6d7-c3e5-4c7a-9eb5-4c3d61be9909")
+		)
+		(instances
+			(project "kicad_bernard"
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
+					(reference "C3")
+					(unit 1)
+				)
+			)
 		)
 	)
 	(symbol
@@ -5708,6 +5974,82 @@
 			"28538d80-fbf1-48e2-80c8-8b48202a868f" "32456de7-3407-45d1-9c43-a367e26e4d3c"
 			"ac3f9f5e-893b-45b9-88bb-e0c26e3eddb1" "b3383272-4b90-4603-bbb6-97595260486d"
 			"c37fb41f-a1b8-4fbc-bbcd-b70df9eb8b81" "fa1b822e-13e9-4c27-92e2-f7da970b5da1"
+		)
+	)
+	(sheet
+		(at 87.63 135.89)
+		(size 15.24 7.62)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "424a0ea4-dcbb-4856-84c7-5ef2ca30d56b")
+		(property "Sheetname" "CH340C"
+			(at 87.63 135.1784 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "PC_communication.kicad_sch"
+			(at 87.63 144.0946 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "DTR" input
+			(at 87.63 137.16 180)
+			(uuid "6a7bff5e-1549-40b4-a3f0-090681f6063a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CH340C_RX" output
+			(at 87.63 142.24 180)
+			(uuid "faccc18b-b922-41c1-b763-21d4a55d7c28")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CH340C_TX" input
+			(at 87.63 139.7 180)
+			(uuid "122662c7-2d6e-412f-9009-a199790d0f91")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "kicad_bernard"
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
+					(page "3")
+				)
+			)
 		)
 	)
 	(sheet
