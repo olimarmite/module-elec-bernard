@@ -3911,6 +3911,16 @@
 	)
 	(wire
 		(pts
+			(xy 114.3 21.59) (xy 114.3 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dbed9499-d607-4245-ac6c-ec2114ece837")
+	)
+	(wire
+		(pts
 			(xy 73.66 139.7) (xy 87.63 139.7)
 		)
 		(stroke
@@ -3938,6 +3948,26 @@
 			(type default)
 		)
 		(uuid "fb7d33e3-ae7b-42cb-b9c0-cf16bc9aecbd")
+	)
+	(label "Pause_BTN"
+		(at 177.8 35.56 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "0255df30-b839-40c0-9e58-54f76e9ad1a8")
+	)
+	(label "Pause_BTN"
+		(at 73.66 157.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "260cc699-dd34-442c-9819-31ffcfb4508d")
 	)
 	(label "ADC1_Light"
 		(at 217.17 143.51 0)
@@ -4343,6 +4373,84 @@
 			(project "kicad_bernard"
 				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
 					(reference "U2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VCC")
+		(at 114.3 21.59 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "21f3823c-ea73-4f2f-94d9-c9fdc171a44e")
+		(property "Reference" "#PWR027"
+			(at 114.3 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VCC"
+			(at 114.3 16.51 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 114.3 21.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 114.3 21.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VCC\""
+			(at 114.3 21.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4cb9620d-a9df-4c85-8cf1-b0ba7ab0e71b")
+		)
+		(instances
+			(project "kicad_bernard"
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
+					(reference "#PWR027")
 					(unit 1)
 				)
 			)
@@ -6014,7 +6122,7 @@
 				(justify left top)
 			)
 		)
-		(pin "DTR" input
+		(pin "DTR" output
 			(at 87.63 137.16 180)
 			(uuid "6a7bff5e-1549-40b4-a3f0-090681f6063a")
 			(effects
@@ -6024,7 +6132,7 @@
 				(justify left)
 			)
 		)
-		(pin "CH340C_RX" output
+		(pin "CH340C_RX" input
 			(at 87.63 142.24 180)
 			(uuid "faccc18b-b922-41c1-b763-21d4a55d7c28")
 			(effects
@@ -6034,7 +6142,7 @@
 				(justify left)
 			)
 		)
-		(pin "CH340C_TX" input
+		(pin "CH340C_TX" output
 			(at 87.63 139.7 180)
 			(uuid "122662c7-2d6e-412f-9009-a199790d0f91")
 			(effects
@@ -6048,6 +6156,52 @@
 			(project "kicad_bernard"
 				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
 					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 260.35 13.97)
+		(size 22.86 21.59)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "74db1727-873d-45f8-9b30-04cc9b06f3d5")
+		(property "Sheetname" "Bonus"
+			(at 260.35 13.2584 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Bernard_Bonus.kicad_sch"
+			(at 260.35 36.1446 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "kicad_bernard"
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
+					(page "4")
 				)
 			)
 		)

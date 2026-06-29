@@ -648,7 +648,7 @@
         "uuid": "d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
       }
     ],
-    "used_designators": "U3,#PWR4-9,#PWR26,C1-3,R1-2,J1",
+    "used_designators": "L1-2,#PWR34-39,DVDD1,C7-22,J2,PVDD1-3,U4-5",
     "variants": []
   },
   "sheets": [
@@ -663,6 +663,10 @@
     [
       "424a0ea4-dcbb-4856-84c7-5ef2ca30d56b",
       "CH340C"
+    ],
+    [
+      "74db1727-873d-45f8-9b30-04cc9b06f3d5",
+      "Bonus"
     ]
   ],
   "text_variables": {},
