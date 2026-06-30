@@ -1035,7 +1035,7 @@
 		)
 		(uuid "fa79bda5-652e-4bce-a27c-eb2c1e5c255a")
 	)
-	(hierarchical_label "BTN_VOL_DOWN"
+	(hierarchical_label "BTN_NEXT"
 		(shape output)
 		(at 140.97 109.22 180)
 		(effects
@@ -1057,7 +1057,7 @@
 		)
 		(uuid "b265535d-154b-4cb1-9255-a18f150d5834")
 	)
-	(hierarchical_label "BTN_VOL_UP"
+	(hierarchical_label "BTN_PREV"
 		(shape output)
 		(at 173.99 109.22 180)
 		(effects
