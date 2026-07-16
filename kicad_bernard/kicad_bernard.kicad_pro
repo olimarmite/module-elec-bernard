@@ -648,7 +648,7 @@
         "uuid": "d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
       }
     ],
-    "used_designators": "R3-4,#PWR40-43,U6",
+    "used_designators": "Led_strip1,Lvl_shifter1-2,R5-6,L1-2,Led_Driver1-2,Y1-3,#PWR3,#PWR16,#PWR27,#PWR34-43,#PWR46-55,DVDD1-2,C7-28,J2,PVDD1-3,U4-7",
     "variants": []
   },
   "sheets": [
@@ -667,6 +667,10 @@
     [
       "74db1727-873d-45f8-9b30-04cc9b06f3d5",
       "Bonus"
+    ],
+    [
+      "149e8e90-7130-4981-9b47-226cb4cd988b",
+      "SPI_devices"
     ]
   ],
   "text_variables": {},
