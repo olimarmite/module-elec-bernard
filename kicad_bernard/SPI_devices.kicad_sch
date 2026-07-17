@@ -168,7 +168,7 @@
 						)
 					)
 				)
-				(pin input line
+				(pin output line
 					(at 7.62 1.27 180)
 					(length 2.54)
 					(name "DIN"
@@ -186,7 +186,7 @@
 						)
 					)
 				)
-				(pin input line
+				(pin output line
 					(at 7.62 -1.27 180)
 					(length 2.54)
 					(name "CLK"
@@ -1129,6 +1129,446 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "_Led strip_1"
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "Led_strip"
+				(at 0 7.112 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "_Led strip_1_0_1"
+				(rectangle
+					(start -5.08 5.08)
+					(end 5.08 -5.08)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "_Led strip_1_1_1"
+				(pin power_in line
+					(at -7.62 3.81 0)
+					(length 2.54)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 1.27 0)
+					(length 2.54)
+					(name "DIN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -1.27 0)
+					(length 2.54)
+					(name "CLK"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -7.62 -3.81 0)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 7.62 3.81 180)
+					(length 2.54)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 7.62 1.27 180)
+					(length 2.54)
+					(name "DIN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 7.62 -1.27 180)
+					(length 2.54)
+					(name "CLK"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 7.62 -3.81 180)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "_Led strip_2"
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "Led_strip"
+				(at 0 7.112 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "_Led strip_2_0_1"
+				(rectangle
+					(start -5.08 5.08)
+					(end 5.08 -5.08)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "_Led strip_2_1_1"
+				(pin power_in line
+					(at -7.62 3.81 0)
+					(length 2.54)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 1.27 0)
+					(length 2.54)
+					(name "DIN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -1.27 0)
+					(length 2.54)
+					(name "CLK"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -7.62 -3.81 0)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 7.62 3.81 180)
+					(length 2.54)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 7.62 1.27 180)
+					(length 2.54)
+					(name "DIN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 7.62 -1.27 180)
+					(length 2.54)
+					(name "CLK"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 7.62 -3.81 180)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "_MAX7219_1"
 			(exclude_from_sim no)
 			(in_bom no)
@@ -1802,28 +2242,44 @@
 		(uuid "b4fe489e-78ee-4f9b-b624-77a3806f6215")
 	)
 	(no_connect
-		(at 137.16 31.75)
+		(at 139.7 31.75)
 		(uuid "32744582-04f6-4e24-b7f0-54515f961b9b")
 	)
 	(no_connect
-		(at 137.16 36.83)
+		(at 149.86 110.49)
+		(uuid "559a8c56-a9c2-4b91-88e4-e8c914e131ce")
+	)
+	(no_connect
+		(at 139.7 36.83)
 		(uuid "5efc74a4-ade3-45cc-a0fb-f825be81fdb5")
 	)
 	(no_connect
-		(at 137.16 39.37)
+		(at 149.86 118.11)
+		(uuid "7f960e5d-5d21-4e38-9ffe-90f5c2b20c0e")
+	)
+	(no_connect
+		(at 149.86 115.57)
+		(uuid "8a452b5f-ef35-4ad5-af80-887d8294afba")
+	)
+	(no_connect
+		(at 149.86 113.03)
+		(uuid "c5042738-069f-455f-8baf-5bcd6c479491")
+	)
+	(no_connect
+		(at 139.7 39.37)
 		(uuid "dd4bbd09-be3e-4b9d-af8d-8e42387c4c07")
 	)
 	(no_connect
-		(at 137.16 34.29)
+		(at 139.7 34.29)
 		(uuid "e74ba06d-e7d7-4b7f-b7f1-3ca0ccfed1b5")
 	)
 	(no_connect
-		(at 137.16 41.91)
+		(at 139.7 41.91)
 		(uuid "f1ccca65-fbf4-4537-9753-ef50c90de561")
 	)
 	(wire
 		(pts
-			(xy 96.52 34.29) (xy 91.44 34.29)
+			(xy 99.06 34.29) (xy 93.98 34.29)
 		)
 		(stroke
 			(width 0)
@@ -1850,6 +2306,16 @@
 			(type default)
 		)
 		(uuid "1b53938f-0933-4853-ab47-1d7877567e65")
+	)
+	(wire
+		(pts
+			(xy 132.08 110.49) (xy 134.62 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3ba8d906-e49b-4696-8454-a749465cef34")
 	)
 	(wire
 		(pts
@@ -1903,6 +2369,16 @@
 	)
 	(wire
 		(pts
+			(xy 114.3 113.03) (xy 116.84 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "53c8235e-1e6f-44fc-804b-f3d50e09a6b2")
+	)
+	(wire
+		(pts
 			(xy 50.8 83.82) (xy 93.98 83.82)
 		)
 		(stroke
@@ -1910,6 +2386,36 @@
 			(type default)
 		)
 		(uuid "55614a8e-b30a-49ed-9e5f-80a1f2dfb9ca")
+	)
+	(wire
+		(pts
+			(xy 132.08 115.57) (xy 134.62 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6471a8ee-d855-4497-923e-e0db3866f61a")
+	)
+	(wire
+		(pts
+			(xy 114.3 115.57) (xy 116.84 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7396bedc-2648-495e-9cf6-e0be3ffa58b6")
+	)
+	(wire
+		(pts
+			(xy 114.3 118.11) (xy 116.84 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7d15b337-9c71-46fc-81bb-af3bb31043d9")
 	)
 	(wire
 		(pts
@@ -1923,7 +2429,7 @@
 	)
 	(wire
 		(pts
-			(xy 60.96 39.37) (xy 96.52 39.37)
+			(xy 60.96 39.37) (xy 99.06 39.37)
 		)
 		(stroke
 			(width 0)
@@ -1943,13 +2449,33 @@
 	)
 	(wire
 		(pts
-			(xy 96.52 36.83) (xy 92.71 36.83)
+			(xy 132.08 113.03) (xy 134.62 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b46fe89b-31be-44f8-8a41-f0e0a40606e8")
+	)
+	(wire
+		(pts
+			(xy 99.06 36.83) (xy 92.71 36.83)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "b8fbeba4-ef36-4d53-8e30-4ee655b8bf4e")
+	)
+	(wire
+		(pts
+			(xy 132.08 118.11) (xy 134.62 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c0f2086c-2170-4d9f-a862-c5bef5133ff6")
 	)
 	(wire
 		(pts
@@ -1983,7 +2509,7 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 34.29) (xy 91.44 31.75)
+			(xy 93.98 34.29) (xy 93.98 31.75)
 		)
 		(stroke
 			(width 0)
@@ -2013,6 +2539,16 @@
 	)
 	(wire
 		(pts
+			(xy 114.3 110.49) (xy 116.84 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ee581be8-38dd-463d-9190-471e787a1f58")
+	)
+	(wire
+		(pts
 			(xy 50.8 78.74) (xy 92.71 78.74)
 		)
 		(stroke
@@ -2023,7 +2559,7 @@
 	)
 	(wire
 		(pts
-			(xy 96.52 41.91) (xy 87.63 41.91)
+			(xy 99.06 41.91) (xy 87.63 41.91)
 		)
 		(stroke
 			(width 0)
@@ -2131,7 +2667,7 @@
 	)
 	(symbol
 		(lib_id "Bernard_Library:_MAX7219")
-		(at 106.68 36.83 0)
+		(at 109.22 36.83 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2142,7 +2678,7 @@
 		(fields_autoplaced yes)
 		(uuid "05398807-8f39-40a7-8b6f-26a478342c73")
 		(property "Reference" "Led_Driver1"
-			(at 106.68 27.94 0)
+			(at 109.22 27.94 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2152,7 +2688,7 @@
 			)
 		)
 		(property "Value" ""
-			(at 106.68 36.83 0)
+			(at 109.22 36.83 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2162,7 +2698,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 106.68 36.83 0)
+			(at 109.22 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2173,7 +2709,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 106.68 36.83 0)
+			(at 109.22 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2184,7 +2720,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 106.68 36.83 0)
+			(at 109.22 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2235,7 +2771,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 91.44 31.75 180)
+		(at 93.98 31.75 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2246,7 +2782,7 @@
 		(fields_autoplaced yes)
 		(uuid "135496b5-46dd-4892-a9fe-61646009357f")
 		(property "Reference" "#PWR016"
-			(at 91.44 25.4 0)
+			(at 93.98 25.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2257,7 +2793,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 91.44 26.67 0)
+			(at 93.98 26.67 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2267,7 +2803,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 91.44 31.75 0)
+			(at 93.98 31.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2278,7 +2814,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 91.44 31.75 0)
+			(at 93.98 31.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2289,7 +2825,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 91.44 31.75 0)
+			(at 93.98 31.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2565,6 +3101,104 @@
 		)
 	)
 	(symbol
+		(lib_name "_Led strip_2")
+		(lib_id "Bernard_Library:_Led strip")
+		(at 142.24 114.3 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5ec8fe37-3fc6-425b-a86e-8ae34bbb3379")
+		(property "Reference" "Led_strip3"
+			(at 142.24 106.68 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "cheeks R"
+			(at 142.24 120.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 142.24 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 142.24 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 142.24 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin ""
+			(uuid "6d74bbfb-71fc-4d73-b329-d2b19db48f9b")
+		)
+		(pin ""
+			(uuid "25a9a5c6-cbc2-4b0f-ad64-1b31cb755e4c")
+		)
+		(pin ""
+			(uuid "c5516f7d-c7d0-41f5-bc2d-1e3484f624a5")
+		)
+		(pin ""
+			(uuid "6eec6786-51fe-4663-81d6-910ad58d19ae")
+		)
+		(pin ""
+			(uuid "b0acda88-a1dc-43de-a3f8-6b3b92bfd8a7")
+		)
+		(pin ""
+			(uuid "296ea25e-4043-4be2-acd0-8250f6f4a6e8")
+		)
+		(pin ""
+			(uuid "9764523c-9389-47c6-94e8-0a58951dca63")
+		)
+		(pin ""
+			(uuid "78b50c75-1c65-483c-8ee2-d4967d91bf51")
+		)
+		(instances
+			(project "kicad_bernard"
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/149e8e90-7130-4981-9b47-226cb4cd988b"
+					(reference "Led_strip3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 99.06 81.28 0)
 		(unit 1)
@@ -2715,6 +3349,104 @@
 			(project "kicad_bernard"
 				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/149e8e90-7130-4981-9b47-226cb4cd988b"
 					(reference "#PWR054")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_name "_Led strip_1")
+		(lib_id "Bernard_Library:_Led strip")
+		(at 124.46 114.3 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "985b314b-2330-440e-9ccc-fd160078b046")
+		(property "Reference" "Led_strip2"
+			(at 124.46 106.68 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "cheeks L"
+			(at 124.46 120.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 124.46 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 124.46 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 124.46 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin ""
+			(uuid "3faa8539-b227-4367-866f-adb9dbfd1f13")
+		)
+		(pin ""
+			(uuid "63e68140-d1ac-4e35-be1b-650aeff8c75d")
+		)
+		(pin ""
+			(uuid "77abf91b-9e64-4de5-a017-2f89afb7291f")
+		)
+		(pin ""
+			(uuid "d2fb49f1-0c6d-43e0-a1f3-7537df511e3a")
+		)
+		(pin ""
+			(uuid "b42909d4-38bd-411f-b390-0ae095d389aa")
+		)
+		(pin ""
+			(uuid "f955eff0-27fc-40d0-a476-64e27719df53")
+		)
+		(pin ""
+			(uuid "c25b58e4-f9d6-4f77-b1a6-a383f08b7b0f")
+		)
+		(pin ""
+			(uuid "0aa3287d-b9a3-4705-9fbc-2a8582a071a0")
+		)
+		(instances
+			(project "kicad_bernard"
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/149e8e90-7130-4981-9b47-226cb4cd988b"
+					(reference "Led_strip2")
 					(unit 1)
 				)
 			)
@@ -3093,7 +3825,7 @@
 	(symbol
 		(lib_name "_MAX7219_1")
 		(lib_id "Bernard_Library:_MAX7219")
-		(at 127 36.83 0)
+		(at 129.54 36.83 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3104,7 +3836,7 @@
 		(fields_autoplaced yes)
 		(uuid "c9b75958-0068-417f-bcc7-ab8db681828c")
 		(property "Reference" "Led_Driver2"
-			(at 127 27.94 0)
+			(at 129.54 27.94 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3114,7 +3846,7 @@
 			)
 		)
 		(property "Value" ""
-			(at 127 36.83 0)
+			(at 129.54 36.83 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3124,7 +3856,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 127 36.83 0)
+			(at 129.54 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3135,7 +3867,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 127 36.83 0)
+			(at 129.54 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3146,7 +3878,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 127 36.83 0)
+			(at 129.54 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3197,7 +3929,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 96.52 31.75 0)
+		(at 99.06 31.75 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3208,7 +3940,7 @@
 		(fields_autoplaced yes)
 		(uuid "dc300ab3-d4af-4c55-855b-a4d22918ff86")
 		(property "Reference" "#PWR03"
-			(at 96.52 35.56 0)
+			(at 99.06 35.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3219,7 +3951,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 96.52 26.67 0)
+			(at 99.06 26.67 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3229,7 +3961,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 96.52 31.75 0)
+			(at 99.06 31.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3240,7 +3972,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 96.52 31.75 0)
+			(at 99.06 31.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3251,7 +3983,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 96.52 31.75 0)
+			(at 99.06 31.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3283,7 +4015,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "ee4658ee-bfd9-43d0-ad73-fd3c9ad3dc3a")
 		(property "Reference" "Led_strip1"
 			(at 106.68 106.68 0)
@@ -3295,8 +4026,8 @@
 				)
 			)
 		)
-		(property "Value" ""
-			(at 106.68 114.3 0)
+		(property "Value" "head"
+			(at 106.68 120.65 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

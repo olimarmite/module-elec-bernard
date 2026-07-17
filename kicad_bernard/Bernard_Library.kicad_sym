@@ -417,7 +417,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin output line
 				(at 7.62 1.27 180)
 				(length 2.54)
 				(name "DIN"
@@ -435,7 +435,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin output line
 				(at 7.62 -1.27 180)
 				(length 2.54)
 				(name "CLK"
@@ -1037,7 +1037,7 @@
 					)
 				)
 			)
-			(pin output line
+			(pin input line
 				(at -10.16 -2.54 0)
 				(length 2.54)
 				(name "CS"
@@ -1055,7 +1055,7 @@
 					)
 				)
 			)
-			(pin output line
+			(pin input line
 				(at -10.16 -5.08 0)
 				(length 2.54)
 				(name "CLK"
@@ -1127,7 +1127,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin output line
 				(at 10.16 -2.54 180)
 				(length 2.54)
 				(name "CS"
@@ -1145,7 +1145,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin output line
 				(at 10.16 -5.08 180)
 				(length 2.54)
 				(name "CLK"
@@ -1269,7 +1269,7 @@
 		(in_pos_files yes)
 		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U"
-			(at 0 6.35 0)
+			(at 0 17.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1323,8 +1323,8 @@
 		)
 		(symbol "_Screen_0_1"
 			(rectangle
-				(start -5.08 5.08)
-				(end 11.43 -5.08)
+				(start -11.43 8.89)
+				(end 19.05 -8.89)
 				(stroke
 					(width 0)
 					(type default)
@@ -1336,7 +1336,7 @@
 		)
 		(symbol "_Screen_1_1"
 			(text "SCREEN"
-				(at 6.604 0 0)
+				(at 4.064 0 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -1344,7 +1344,7 @@
 				)
 			)
 			(pin power_in line
-				(at -7.62 3.81 0)
+				(at -13.97 7.62 0)
 				(length 2.54)
 				(name "VCC"
 					(effects
@@ -1361,10 +1361,10 @@
 					)
 				)
 			)
-			(pin bidirectional line
-				(at -7.62 1.27 0)
+			(pin input line
+				(at -13.97 5.08 0)
 				(length 2.54)
-				(name "SDA"
+				(name "CS"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1379,10 +1379,64 @@
 					)
 				)
 			)
-			(pin bidirectional line
-				(at -7.62 -1.27 0)
+			(pin input line
+				(at -13.97 2.54 0)
 				(length 2.54)
-				(name "SCK"
+				(name "RESET"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -13.97 0 0)
+				(length 2.54)
+				(name "D/C"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -13.97 -2.54 0)
+				(length 2.54)
+				(name "CLK"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -13.97 -5.08 0)
+				(length 2.54)
+				(name "DIN"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1398,7 +1452,7 @@
 				)
 			)
 			(pin power_in line
-				(at -7.62 -3.81 0)
+				(at -13.97 -7.62 0)
 				(length 2.54)
 				(name "GND"
 					(effects
