@@ -11,26 +11,24 @@
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U5"
-				(at 2.1433 27.94 0)
+			(property "Reference" "U"
+				(at -11.43 24.13 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify left)
 				)
 			)
 			(property "Value" "TAS5805MPWP"
-				(at 2.1433 25.4 0)
+				(at 8.89 24.13 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify left)
 				)
 			)
 			(property "Footprint" "Package_SO:TSSOP-28-1EP_4.4x9.7mm_P0.65mm_EP3.4x9.7mm_Mask3.1x4.05mm_ThermalVias"
@@ -103,7 +101,7 @@
 			)
 			(symbol "TAS5805MPWP_1_0"
 				(pin output line
-					(at 15.24 -12.7 180)
+					(at -15.24 -7.62 0)
 					(length 2.54)
 					(name "SDOUT"
 						(effects
@@ -139,7 +137,7 @@
 					)
 				)
 				(pin output line
-					(at 15.24 15.24 180)
+					(at 15.24 10.16 180)
 					(length 2.54)
 					(name "OUT_A-"
 						(effects
@@ -157,7 +155,7 @@
 					)
 				)
 				(pin passive line
-					(at 15.24 11.43 180)
+					(at 15.24 17.78 180)
 					(length 2.54)
 					(name "BST_A+"
 						(effects
@@ -177,7 +175,7 @@
 			)
 			(symbol "TAS5805MPWP_1_1"
 				(pin power_in line
-					(at -6.35 -25.4 90)
+					(at -2.54 -25.4 90)
 					(length 2.54)
 					(name "DGND"
 						(effects
@@ -195,7 +193,7 @@
 					)
 				)
 				(pin power_in line
-					(at -8.89 25.4 270)
+					(at -2.54 25.4 270)
 					(length 2.54)
 					(name "DVDD"
 						(effects
@@ -213,7 +211,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -15.24 6.35 0)
+					(at -15.24 12.7 0)
 					(length 2.54)
 					(name "ADR/~{FAULT}"
 						(effects
@@ -231,7 +229,7 @@
 					)
 				)
 				(pin power_out line
-					(at 15.24 -17.78 180)
+					(at 15.24 -12.7 180)
 					(length 2.54)
 					(name "VR_DIG"
 						(effects
@@ -249,7 +247,7 @@
 					)
 				)
 				(pin passive line
-					(at -6.35 -25.4 90)
+					(at -2.54 -25.4 90)
 					(length 2.54)
 					(hide yes)
 					(name "DGND"
@@ -268,7 +266,7 @@
 					)
 				)
 				(pin input line
-					(at -15.24 -8.89 0)
+					(at -15.24 0 0)
 					(length 2.54)
 					(name "LRCLK"
 						(effects
@@ -286,7 +284,7 @@
 					)
 				)
 				(pin input line
-					(at -15.24 -11.43 0)
+					(at -15.24 -2.54 0)
 					(length 2.54)
 					(name "SCLK"
 						(effects
@@ -304,7 +302,7 @@
 					)
 				)
 				(pin input line
-					(at -15.24 -13.97 0)
+					(at -15.24 -5.08 0)
 					(length 2.54)
 					(name "SDIN"
 						(effects
@@ -322,7 +320,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -15.24 1.27 0)
+					(at -15.24 5.08 0)
 					(length 2.54)
 					(name "SDA"
 						(effects
@@ -340,7 +338,7 @@
 					)
 				)
 				(pin input line
-					(at -15.24 3.81 0)
+					(at -15.24 7.62 0)
 					(length 2.54)
 					(name "SCL"
 						(effects
@@ -358,7 +356,7 @@
 					)
 				)
 				(pin input line
-					(at -15.24 8.89 0)
+					(at -15.24 15.24 0)
 					(length 2.54)
 					(name "~{PDN}"
 						(effects
@@ -376,7 +374,7 @@
 					)
 				)
 				(pin power_out line
-					(at 15.24 -20.32 180)
+					(at 15.24 -15.24 180)
 					(length 2.54)
 					(name "AVDD"
 						(effects
@@ -394,7 +392,7 @@
 					)
 				)
 				(pin power_in line
-					(at -3.81 -25.4 90)
+					(at 0 -25.4 90)
 					(length 2.54)
 					(name "AGND"
 						(effects
@@ -412,7 +410,7 @@
 					)
 				)
 				(pin power_in line
-					(at -3.81 25.4 270)
+					(at 0 25.4 270)
 					(length 2.54)
 					(name "PVDD"
 						(effects
@@ -430,7 +428,7 @@
 					)
 				)
 				(pin passive line
-					(at -3.81 25.4 270)
+					(at 0 25.4 270)
 					(length 2.54)
 					(hide yes)
 					(name "PVDD"
@@ -449,7 +447,7 @@
 					)
 				)
 				(pin output line
-					(at 15.24 2.54 180)
+					(at 15.24 0 180)
 					(length 2.54)
 					(name "OUT_B+"
 						(effects
@@ -467,7 +465,7 @@
 					)
 				)
 				(pin passive line
-					(at 15.24 -3.81 180)
+					(at 15.24 2.54 180)
 					(length 2.54)
 					(name "BST_B+"
 						(effects
@@ -485,7 +483,7 @@
 					)
 				)
 				(pin power_in line
-					(at -1.27 -25.4 90)
+					(at 2.54 -25.4 90)
 					(length 2.54)
 					(name "PGND"
 						(effects
@@ -503,7 +501,7 @@
 					)
 				)
 				(pin output line
-					(at 15.24 0 180)
+					(at 15.24 -5.08 180)
 					(length 2.54)
 					(name "OUT_B-"
 						(effects
@@ -539,7 +537,7 @@
 					)
 				)
 				(pin passive line
-					(at -1.27 -25.4 90)
+					(at 2.54 -25.4 90)
 					(length 2.54)
 					(hide yes)
 					(name "PGND"
@@ -558,7 +556,7 @@
 					)
 				)
 				(pin output line
-					(at 15.24 17.78 180)
+					(at 15.24 15.24 180)
 					(length 2.54)
 					(name "OUT_A+"
 						(effects
@@ -575,9 +573,10 @@
 						)
 					)
 				)
-				(pin power_in line
+				(pin passive line
 					(at 0 25.4 270)
 					(length 2.54)
+					(hide yes)
 					(name "PVDD"
 						(effects
 							(font
@@ -613,7 +612,7 @@
 					)
 				)
 				(pin passive line
-					(at 1.27 -25.4 90)
+					(at 5.08 -25.4 90)
 					(length 2.54)
 					(name "EP"
 						(effects
@@ -802,312 +801,6 @@
 				)
 			)
 			(symbol "_Lvl_shifter_1_1"
-				(pin power_in line
-					(at -8.89 11.43 0)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -8.89 8.89 0)
-					(length 2.54)
-					(name "B8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -8.89 6.35 0)
-					(length 2.54)
-					(name "B7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -8.89 3.81 0)
-					(length 2.54)
-					(name "B6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -8.89 1.27 0)
-					(length 2.54)
-					(name "B5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -8.89 -1.27 0)
-					(length 2.54)
-					(name "B4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -8.89 -3.81 0)
-					(length 2.54)
-					(name "B3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -8.89 -6.35 0)
-					(length 2.54)
-					(name "B2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -8.89 -8.89 0)
-					(length 2.54)
-					(name "B1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at 8.89 11.43 180)
-					(length 2.54)
-					(name "OE"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 8.89 8.89 180)
-					(length 2.54)
-					(name "A8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 8.89 6.35 180)
-					(length 2.54)
-					(name "A7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 8.89 3.81 180)
-					(length 2.54)
-					(name "A6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 8.89 1.27 180)
-					(length 2.54)
-					(name "A5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 8.89 -1.27 180)
-					(length 2.54)
-					(name "A4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 8.89 -3.81 180)
-					(length 2.54)
-					(name "A3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 8.89 -6.35 180)
-					(length 2.54)
-					(name "A2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
 				(pin output line
 					(at 8.89 -8.89 180)
 					(length 2.54)
@@ -1118,7 +811,7 @@
 							)
 						)
 					)
-					(number ""
+					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1136,7 +829,295 @@
 							)
 						)
 					)
-					(number "3.3V"
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 8.89 -6.35 180)
+					(length 2.54)
+					(name "A2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 8.89 -3.81 180)
+					(length 2.54)
+					(name "A3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 8.89 -1.27 180)
+					(length 2.54)
+					(name "A4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 8.89 1.27 180)
+					(length 2.54)
+					(name "A5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 8.89 3.81 180)
+					(length 2.54)
+					(name "A6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 8.89 6.35 180)
+					(length 2.54)
+					(name "A7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 8.89 8.89 180)
+					(length 2.54)
+					(name "A8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 8.89 11.43 180)
+					(length 2.54)
+					(name "OE"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -8.89 11.43 0)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -8.89 8.89 0)
+					(length 2.54)
+					(name "B8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -8.89 6.35 0)
+					(length 2.54)
+					(name "B7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -8.89 3.81 0)
+					(length 2.54)
+					(name "B6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -8.89 1.27 0)
+					(length 2.54)
+					(name "B5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -8.89 -1.27 0)
+					(length 2.54)
+					(name "B4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -8.89 -3.81 0)
+					(length 2.54)
+					(name "B3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "17"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -8.89 -6.35 0)
+					(length 2.54)
+					(name "B2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "18"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1154,7 +1135,25 @@
 							)
 						)
 					)
-					(number "5V"
+					(number "19"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -8.89 -8.89 0)
+					(length 2.54)
+					(name "B1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "20"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3411,442 +3410,6 @@
 						)
 					)
 					(number "44"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "_Lvl_shifter_1"
-			(exclude_from_sim no)
-			(in_bom no)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "Lvl_shifter"
-				(at 0 14.224 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "_Lvl_shifter_1_0_1"
-				(rectangle
-					(start -6.35 12.7)
-					(end 6.35 -12.7)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "_Lvl_shifter_1_1_1"
-				(pin power_in line
-					(at -8.89 11.43 0)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -8.89 8.89 0)
-					(length 2.54)
-					(name "B8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -8.89 6.35 0)
-					(length 2.54)
-					(name "B7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -8.89 3.81 0)
-					(length 2.54)
-					(name "B6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -8.89 1.27 0)
-					(length 2.54)
-					(name "B5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -8.89 -1.27 0)
-					(length 2.54)
-					(name "B4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -8.89 -3.81 0)
-					(length 2.54)
-					(name "B3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -8.89 -6.35 0)
-					(length 2.54)
-					(name "B2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -8.89 -8.89 0)
-					(length 2.54)
-					(name "B1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at 8.89 11.43 180)
-					(length 2.54)
-					(name "OE"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 8.89 8.89 180)
-					(length 2.54)
-					(name "A8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 8.89 6.35 180)
-					(length 2.54)
-					(name "A7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 8.89 3.81 180)
-					(length 2.54)
-					(name "A6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 8.89 1.27 180)
-					(length 2.54)
-					(name "A5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 8.89 -1.27 180)
-					(length 2.54)
-					(name "A4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 8.89 -3.81 180)
-					(length 2.54)
-					(name "A3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 8.89 -6.35 180)
-					(length 2.54)
-					(name "A2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 8.89 -8.89 180)
-					(length 2.54)
-					(name "A1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 8.89 -11.43 180)
-					(length 2.54)
-					(name "VA"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3.3V"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -8.89 -11.43 0)
-					(length 2.54)
-					(name "VB"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5V"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -8619,7 +8182,6 @@
 		)
 	)
 	(symbol
-		(lib_name "_Lvl_shifter_1")
 		(lib_id "Bernard_Library:_Lvl_shifter")
 		(at 214.63 133.35 0)
 		(unit 1)
@@ -8684,64 +8246,64 @@
 				)
 			)
 		)
-		(pin ""
+		(pin "18"
 			(uuid "ecaba8c7-31be-48ad-8e0f-93b8bbf36110")
 		)
-		(pin ""
+		(pin "13"
 			(uuid "e2ecbaa0-933a-4028-b8f3-9d6a5a58ce1f")
 		)
-		(pin ""
+		(pin "7"
 			(uuid "df6554a6-0360-4fed-9e92-b1c1b9e6c819")
 		)
-		(pin "3.3V"
+		(pin "3"
 			(uuid "94c838d9-a2d2-4e22-b499-eaff3dc25dfc")
 		)
-		(pin ""
+		(pin "9"
 			(uuid "a291b87e-f3de-4bb7-9fbe-440006cf6239")
 		)
-		(pin ""
+		(pin "5"
 			(uuid "f84b7e3d-eca3-40b9-b5f5-b23845adefff")
 		)
-		(pin ""
+		(pin "1"
 			(uuid "e25681b6-5676-4b53-af41-56d4cc1d8452")
 		)
-		(pin "5V"
+		(pin "2"
 			(uuid "e0e69157-5c7c-4cf6-9b12-445fc66a81d9")
 		)
-		(pin ""
+		(pin "12"
 			(uuid "244c2efa-7adc-4cb0-a68a-0d5591f6c698")
 		)
-		(pin ""
+		(pin "19"
 			(uuid "b0a17021-d0aa-4e26-9c00-6214328b6a91")
 		)
-		(pin ""
+		(pin "10"
 			(uuid "7c02200e-82cd-40d2-917f-f6adb9a2b10d")
 		)
-		(pin ""
+		(pin "8"
 			(uuid "21c3244f-e953-4a5c-a211-b59b7e917ac9")
 		)
-		(pin ""
+		(pin "4"
 			(uuid "01b82a08-d9cf-4a61-ad08-fe10ec8c1aa8")
 		)
-		(pin ""
+		(pin "14"
 			(uuid "05bd46eb-36d8-46f1-a547-2f180f728106")
 		)
-		(pin ""
+		(pin "20"
 			(uuid "15ff8154-0c4d-4774-a9b5-f9e8221f3403")
 		)
-		(pin ""
+		(pin "11"
 			(uuid "3a710738-dece-4c9c-a9f7-fa628acb8f07")
 		)
-		(pin ""
+		(pin "17"
 			(uuid "8ade97c0-ee7a-414b-bf27-444aa00f7a1e")
 		)
-		(pin ""
+		(pin "15"
 			(uuid "915c7862-9a6e-460d-b23f-0156e7976199")
 		)
-		(pin ""
+		(pin "6"
 			(uuid "9f20a8ab-a02f-4f53-aaee-ff8131beb9c2")
 		)
-		(pin ""
+		(pin "16"
 			(uuid "ea669efd-1a3d-4e55-92b9-3a6cc3f7c4cc")
 		)
 		(instances
@@ -9951,64 +9513,64 @@
 				)
 			)
 		)
-		(pin ""
+		(pin "11"
 			(uuid "ad5a078c-9d38-45e6-9ec7-d26fe6bbaf96")
 		)
-		(pin ""
+		(pin "15"
 			(uuid "b6f3c45a-7df7-42c4-975c-be640ecea8af")
 		)
-		(pin ""
+		(pin "10"
 			(uuid "2454cd28-5b41-411b-956f-04658f63af02")
 		)
-		(pin ""
+		(pin "18"
 			(uuid "cd3435c4-b735-4da7-9d93-d89865c9ce0a")
 		)
-		(pin ""
+		(pin "12"
 			(uuid "e3c705d9-cbcc-4127-a78c-82ca186e55cc")
 		)
-		(pin "3.3V"
+		(pin "2"
 			(uuid "b9de04da-d1cf-45c9-bdf9-e70728a0faa7")
 		)
-		(pin ""
+		(pin "13"
 			(uuid "effcb8b0-4b19-4fc0-a535-742d11ba00bd")
 		)
-		(pin ""
+		(pin "4"
 			(uuid "81411f98-5d38-4d22-b6ac-5179ac3b491e")
 		)
-		(pin ""
+		(pin "8"
 			(uuid "c4a88891-f024-4262-8d2b-170cb5c1a544")
 		)
-		(pin ""
+		(pin "16"
 			(uuid "465366fa-060c-4f6e-9d93-ead76abd3c28")
 		)
-		(pin ""
+		(pin "5"
 			(uuid "ee09a522-61c9-463d-a2f8-0b70ac324b94")
 		)
-		(pin ""
+		(pin "17"
 			(uuid "b6e5b07f-af18-4aed-a1d1-7aa319e3fb40")
 		)
-		(pin ""
+		(pin "14"
 			(uuid "ae9fa0be-1565-4905-afc5-a450909e7c91")
 		)
-		(pin ""
+		(pin "19"
 			(uuid "d8842957-ded2-4861-825c-e147361244d8")
 		)
-		(pin ""
+		(pin "9"
 			(uuid "84cfbcb2-fc1c-442c-9929-cea26ebc32bd")
 		)
-		(pin ""
+		(pin "3"
 			(uuid "b746667f-a107-4b06-9a93-ad8c345d0c68")
 		)
-		(pin "5V"
+		(pin "20"
 			(uuid "c1f94f7e-7b5b-49eb-9f60-ebf697495128")
 		)
-		(pin ""
+		(pin "6"
 			(uuid "54b73167-b09a-4e84-835e-8d9cfdd2f567")
 		)
-		(pin ""
+		(pin "1"
 			(uuid "2edd3424-726f-4550-9178-c07e1f68b054")
 		)
-		(pin ""
+		(pin "7"
 			(uuid "adf52534-c89b-40ec-8ef9-e7718596341d")
 		)
 		(instances
