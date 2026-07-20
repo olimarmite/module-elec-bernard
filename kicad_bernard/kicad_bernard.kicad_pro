@@ -648,7 +648,7 @@
         "uuid": "d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
       }
     ],
-    "used_designators": "Led_strip1-3,DVDD1-2,R5-6,Lvl_shifter1-3,Led_Driver1-2,L1-2,#PWR3,#PWR16,#PWR27,#PWR34-43,#PWR46-60,Y1-3,C7-28,J2,PVDD1-3,U4-7",
+    "used_designators": "Led_strip1-3,DVDD1-2,R5-6,Lvl_shifter1-3,Led_Driver1-2,#PWR3,#PWR16,#PWR27,#PWR34-43,#PWR46-60,Y1-3,L1-2,C7-28,J2,PVDD1-3,U4-7",
     "variants": []
   },
   "sheets": [
