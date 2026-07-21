@@ -4654,7 +4654,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "386dcaff-de70-4d8c-85b5-49c322a02c82")
 		(property "Reference" "RV1"
 			(at 262.89 142.2399 0)
@@ -4668,7 +4667,7 @@
 			)
 		)
 		(property "Value" "R_Potentiometer"
-			(at 262.89 144.7799 0)
+			(at 281.432 138.684 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

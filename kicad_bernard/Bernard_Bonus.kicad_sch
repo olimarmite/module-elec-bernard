@@ -4039,12 +4039,52 @@
 		(uuid "fc833fe3-391d-432c-8897-56371608b240")
 	)
 	(no_connect
+		(at 74.93 95.25)
+		(uuid "04a9c2aa-d67e-435c-8fab-6d65956d64a2")
+	)
+	(no_connect
+		(at 74.93 82.55)
+		(uuid "08ae7728-564a-4ac3-bffe-c57b068a2678")
+	)
+	(no_connect
+		(at 74.93 105.41)
+		(uuid "1acea63a-3bc1-4b52-9513-2ba4ecd293cb")
+	)
+	(no_connect
+		(at 74.93 146.05)
+		(uuid "1d2853fa-769d-4a5d-ac8d-e93a8ac491d0")
+	)
+	(no_connect
+		(at 74.93 85.09)
+		(uuid "21b98732-8579-46f4-bccd-868b6a9df302")
+	)
+	(no_connect
 		(at 237.49 132.08)
 		(uuid "241cc66a-b65d-4bd2-8a31-7b647cbcbb55")
 	)
 	(no_connect
+		(at 74.93 100.33)
+		(uuid "42984529-6f85-42f9-af2d-6dd0c3354005")
+	)
+	(no_connect
 		(at 237.49 129.54)
 		(uuid "59ac3c4c-2122-4892-a81d-f0c8799b4527")
+	)
+	(no_connect
+		(at 74.93 90.17)
+		(uuid "62a6b3ac-9f91-45af-b656-301837d0923b")
+	)
+	(no_connect
+		(at 74.93 138.43)
+		(uuid "6660d72e-e286-4ae7-99dc-0a5cda5e1989")
+	)
+	(no_connect
+		(at 74.93 110.49)
+		(uuid "7177a8eb-87c6-4d18-8645-190599207afc")
+	)
+	(no_connect
+		(at 74.93 115.57)
+		(uuid "83744cf2-1de6-4c90-b0cc-d6e29a7555a4")
 	)
 	(no_connect
 		(at 154.94 76.2)
@@ -4057,6 +4097,38 @@
 	(no_connect
 		(at 137.16 76.2)
 		(uuid "944d4f41-780e-4b75-8159-200e8a048eb4")
+	)
+	(no_connect
+		(at 74.93 113.03)
+		(uuid "982a6368-e1e0-42b5-b64b-330d3aef5a8e")
+	)
+	(no_connect
+		(at 74.93 97.79)
+		(uuid "9e1df0de-7b2e-4940-800f-7f22f58e8139")
+	)
+	(no_connect
+		(at 74.93 87.63)
+		(uuid "9e38a650-6830-4ec4-bdd5-da8635a72cbb")
+	)
+	(no_connect
+		(at 74.93 140.97)
+		(uuid "c477b21b-5bb4-4526-873c-8206920be8b3")
+	)
+	(no_connect
+		(at 74.93 92.71)
+		(uuid "cd3fec15-635e-4cf3-b8cf-eae8007a1b47")
+	)
+	(no_connect
+		(at 74.93 107.95)
+		(uuid "ce390263-4e8c-4793-8993-350b591741a5")
+	)
+	(no_connect
+		(at 74.93 143.51)
+		(uuid "dcd17d0d-de33-42ca-8ba8-90b45afd1683")
+	)
+	(no_connect
+		(at 74.93 93.98)
+		(uuid "f579b6b1-c4a0-435c-82ef-3303d5c9bf3f")
 	)
 	(wire
 		(pts
