@@ -648,7 +648,7 @@
         "uuid": "d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
       }
     ],
-    "used_designators": "#FLG1-3,Led_strip1-3,DVDD1-2,Lvl_shifter1-3,#PWR3,#PWR16,#PWR27,#PWR34-43,#PWR46-72,Y1-3,L1-2,R3-6,R10,R17,Led_Driver1-2,M1-2,C7-32,J2-5,PVDD1-3,U2,U4-10",
+    "used_designators": "PVDD1-3,U2,U4-10,#FLG1-3,Led_strip1-3,DVDD1-2,Lvl_shifter1-3,#PWR3,#PWR16,#PWR27,#PWR34-43,#PWR46-74,Y1-3,L1-2,Led_Driver1-2,M1-2,R3-6,R10,R17,C7-32,J2-5",
     "variants": []
   },
   "sheets": [
@@ -675,6 +675,10 @@
     [
       "0fdd2860-0964-4d3d-b9e2-ba1d0e65a5f8",
       "MAX7219_With_Matrix"
+    ],
+    [
+      "4556d2e4-ac16-4529-b1d8-47827ec41bf6",
+      "mmwave hlk-LD2450"
     ]
   ],
   "text_variables": {},
