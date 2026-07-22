@@ -6768,6 +6768,52 @@
 		)
 	)
 	(sheet
+		(at 128.27 85.09)
+		(size 36.83 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "8d7b020e-721d-49c5-ae4c-b67bca3aebb2")
+		(property "Sheetname" "level_shifter_with_capacitors"
+			(at 128.27 84.3784 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "level_shifter_with_capacitors.kicad_sch"
+			(at 128.27 105.9946 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "kicad_bernard"
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
 		(at 177.8 31.75)
 		(size 19.05 15.24)
 		(exclude_from_sim no)

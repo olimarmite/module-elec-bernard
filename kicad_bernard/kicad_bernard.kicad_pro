@@ -648,7 +648,7 @@
         "uuid": "d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
       }
     ],
-    "used_designators": "PVDD1-3,U2,U4-10,#FLG1-3,Led_strip1-3,DVDD1-2,Lvl_shifter1-3,#PWR3,#PWR16,#PWR27,#PWR34-43,#PWR46-74,Y1-3,L1-2,Led_Driver1-2,M1-2,R3-6,R10,R17,C7-32,J2-5",
+    "used_designators": "PVDD1-3,U2,U4-10,#FLG1-3,Led_strip1-3,DVDD1-2,Lvl_shifter1-4,C7-36,#PWR3,#PWR16,#PWR27,#PWR34-43,#PWR46-81,Y1-3,L1-2,Led_Driver1-2,M1-2,R3-6,R10,R17,J2-5",
     "variants": []
   },
   "sheets": [
@@ -679,6 +679,10 @@
     [
       "4556d2e4-ac16-4529-b1d8-47827ec41bf6",
       "mmwave hlk-LD2450"
+    ],
+    [
+      "8d7b020e-721d-49c5-ae4c-b67bca3aebb2",
+      "level_shifter_with_capacitors"
     ]
   ],
   "text_variables": {},
