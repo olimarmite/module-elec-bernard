@@ -425,7 +425,7 @@
         "uuid": "d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
       }
     ],
-    "used_designators": "#PWR27,#PWR40,ICSP1",
+    "used_designators": "#PWR27,#PWR40-42,ICSP1-2",
     "variants": []
   },
   "sheets": [
