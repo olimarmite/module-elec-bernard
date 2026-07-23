@@ -423,7 +423,7 @@
         "uuid": "d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
       }
     ],
-    "used_designators": "",
+    "used_designators": "Lvl_shifter4-6,C35-40,#PWR77-94",
     "variants": []
   },
   "sheets": [
@@ -456,8 +456,16 @@
       "mmwave hlk-LD2450"
     ],
     [
-      "8d7b020e-721d-49c5-ae4c-b67bca3aebb2",
+      "59fd7104-4573-4f93-b62b-52c4f837847f",
       "level_shifter_with_capacitors"
+    ],
+    [
+      "351c4099-7c3c-4372-ac85-80a7697c96c1",
+      "level_shifter_with_capacitors1"
+    ],
+    [
+      "d3a738fb-7ec5-4455-9094-5dc215c65755",
+      "level_shifter_with_capacitors1"
     ]
   ],
   "text_variables": {},

@@ -1094,17 +1094,6 @@
 		)
 		(uuid "04e8aa40-4231-4aca-8b4c-65bda5092fd1")
 	)
-	(hierarchical_label "OE"
-		(shape input)
-		(at 152.4 78.74 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "1fa7d630-9a96-4c9e-aaf4-100fddf58aef")
-	)
 	(hierarchical_label "B3"
 		(shape bidirectional)
 		(at 134.62 93.98 180)
@@ -1337,11 +1326,19 @@
 			)
 		)
 		(pin "1"
-			(uuid "a0087e13-0822-46d9-bcc5-4564ba8a799b")
+			(uuid "8b405111-a96a-4e01-acde-06829b098bbf")
 		)
 		(instances
 			(project "kicad_bernard"
-				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/8d7b020e-721d-49c5-ae4c-b67bca3aebb2"
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/149e8e90-7130-4981-9b47-226cb4cd988b/d3a738fb-7ec5-4455-9094-5dc215c65755"
+					(reference "#PWR091")
+					(unit 1)
+				)
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/74db1727-873d-45f8-9b30-04cc9b06f3d5/351c4099-7c3c-4372-ac85-80a7697c96c1"
+					(reference "#PWR086")
+					(unit 1)
+				)
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/74db1727-873d-45f8-9b30-04cc9b06f3d5/59fd7104-4573-4f93-b62b-52c4f837847f"
 					(reference "#PWR080")
 					(unit 1)
 				)
@@ -1416,14 +1413,22 @@
 			)
 		)
 		(pin "2"
-			(uuid "53ffeb22-c51b-45f2-9345-71f8f07768bb")
+			(uuid "8f50bc08-9f36-4c84-88b3-8e98d7f6f806")
 		)
 		(pin "1"
-			(uuid "e7ab1d92-8919-4c4b-8d3d-516d34d000ce")
+			(uuid "f3bc9618-dd8f-42b6-b06b-08cb8cb63b17")
 		)
 		(instances
 			(project "kicad_bernard"
-				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/8d7b020e-721d-49c5-ae4c-b67bca3aebb2"
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/149e8e90-7130-4981-9b47-226cb4cd988b/d3a738fb-7ec5-4455-9094-5dc215c65755"
+					(reference "C39")
+					(unit 1)
+				)
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/74db1727-873d-45f8-9b30-04cc9b06f3d5/351c4099-7c3c-4372-ac85-80a7697c96c1"
+					(reference "C37")
+					(unit 1)
+				)
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/74db1727-873d-45f8-9b30-04cc9b06f3d5/59fd7104-4573-4f93-b62b-52c4f837847f"
 					(reference "C35")
 					(unit 1)
 				)
@@ -1496,68 +1501,76 @@
 			)
 		)
 		(pin "11"
-			(uuid "07fa74e9-e9e8-4de8-8f80-5d3d0c113c13")
+			(uuid "265597fc-b5ce-4abc-ae1d-8bff0bb0c2d8")
 		)
 		(pin "15"
-			(uuid "3859fa0e-0d00-433b-9338-75d9c0927731")
+			(uuid "854d4b55-1605-47c7-9b73-6122b8be667e")
 		)
 		(pin "10"
-			(uuid "da5ac356-389b-4cbb-86cb-8b66b5fe2675")
+			(uuid "d33d812c-4596-460e-9a8a-16e68343de77")
 		)
 		(pin "18"
-			(uuid "6ee5f33e-e3d4-4424-88e4-7b8a81921ef6")
+			(uuid "bff95683-3747-4ef8-8545-a456708061e4")
 		)
 		(pin "12"
-			(uuid "808a20df-34b9-4e9f-87aa-dbdb80f58247")
+			(uuid "58e0f101-d0c8-4df8-b791-b0e6d552ba72")
 		)
 		(pin "2"
-			(uuid "5a561515-4908-4106-8bf0-6153ed66a941")
+			(uuid "8978c1a4-9584-4452-90b1-a76d65f1b81f")
 		)
 		(pin "13"
-			(uuid "29739d67-b404-41f3-8aac-a7a01f8e3f58")
+			(uuid "4d5562b2-d4aa-4e1f-b54a-c8eb1dcea39b")
 		)
 		(pin "4"
-			(uuid "6fd64863-3f30-41f4-a6ce-61b227f7d389")
+			(uuid "4a5eb1c1-774a-42de-a0dd-51681bf2fdcf")
 		)
 		(pin "8"
-			(uuid "c00792a6-72ad-4fb2-aa13-120ad84a9830")
+			(uuid "060cdc0c-6421-419d-b79e-ae0b378b426d")
 		)
 		(pin "16"
-			(uuid "a73b0c76-f95c-4613-9894-14f31113db2a")
+			(uuid "af03e378-4773-4ea7-83f4-28e6eb4c40cf")
 		)
 		(pin "5"
-			(uuid "cfbcf7bf-5b9d-481e-8337-788eb70c3855")
+			(uuid "cb6dc5a6-6c1b-4638-aeac-def0eaf37a79")
 		)
 		(pin "17"
-			(uuid "9bd2e561-557c-4520-9f0c-dfd817a151a8")
+			(uuid "26d705be-2fde-458b-b186-85e4f0809643")
 		)
 		(pin "14"
-			(uuid "84a20fcb-1fc6-423c-a814-5382c8fbca0a")
+			(uuid "5b8db28c-06e0-4031-9e02-febb4bf96cbf")
 		)
 		(pin "19"
-			(uuid "19cc626f-25c7-4473-80c9-ea282a19ff15")
+			(uuid "699d69a8-e1c9-4ad1-ae6d-cace66855b31")
 		)
 		(pin "9"
-			(uuid "6a57ccf9-b9d2-4ce5-b648-6291b58328c1")
+			(uuid "504dac14-3640-42d9-8334-499410169006")
 		)
 		(pin "3"
-			(uuid "55c871c7-1b8e-4414-a48b-91f8cbec3f4d")
+			(uuid "d3ffc28a-7d8d-435b-a1f6-bca47f8ca853")
 		)
 		(pin "20"
-			(uuid "3c0f62aa-dd91-4aae-b55a-26ceaa0205f2")
+			(uuid "b115df24-a81d-4d07-9aee-e4100fbcb43a")
 		)
 		(pin "6"
-			(uuid "68739f9f-ef97-47b4-822a-c31471ae4d7c")
+			(uuid "d34b1b94-c183-4ff7-a975-6692daf79243")
 		)
 		(pin "1"
-			(uuid "24d1349c-9a06-43f7-ba0b-e46f4464b3d7")
+			(uuid "809cf674-e427-4291-a6a3-ca17519af193")
 		)
 		(pin "7"
-			(uuid "8296a541-801f-4cd0-9c33-0e887f711306")
+			(uuid "86d87832-2ad2-491c-9305-232a304c83dc")
 		)
 		(instances
 			(project "kicad_bernard"
-				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/8d7b020e-721d-49c5-ae4c-b67bca3aebb2"
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/149e8e90-7130-4981-9b47-226cb4cd988b/d3a738fb-7ec5-4455-9094-5dc215c65755"
+					(reference "Lvl_shifter6")
+					(unit 1)
+				)
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/74db1727-873d-45f8-9b30-04cc9b06f3d5/351c4099-7c3c-4372-ac85-80a7697c96c1"
+					(reference "Lvl_shifter5")
+					(unit 1)
+				)
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/74db1727-873d-45f8-9b30-04cc9b06f3d5/59fd7104-4573-4f93-b62b-52c4f837847f"
 					(reference "Lvl_shifter4")
 					(unit 1)
 				)
@@ -1632,11 +1645,19 @@
 			)
 		)
 		(pin "1"
-			(uuid "5fdc950f-715a-4612-b1b0-ec0cccfce4f4")
+			(uuid "55f0cfc3-2499-47a3-9f27-d7ab8f3d8a79")
 		)
 		(instances
 			(project "kicad_bernard"
-				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/8d7b020e-721d-49c5-ae4c-b67bca3aebb2"
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/149e8e90-7130-4981-9b47-226cb4cd988b/d3a738fb-7ec5-4455-9094-5dc215c65755"
+					(reference "#PWR087")
+					(unit 1)
+				)
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/74db1727-873d-45f8-9b30-04cc9b06f3d5/351c4099-7c3c-4372-ac85-80a7697c96c1"
+					(reference "#PWR082")
+					(unit 1)
+				)
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/74db1727-873d-45f8-9b30-04cc9b06f3d5/59fd7104-4573-4f93-b62b-52c4f837847f"
 					(reference "#PWR077")
 					(unit 1)
 				)
@@ -1710,11 +1731,19 @@
 			)
 		)
 		(pin "1"
-			(uuid "336d25cd-96e7-4dba-b3c7-458200b61e67")
+			(uuid "7cabbe78-2f40-4d79-ba1f-1f2760b08ce0")
 		)
 		(instances
 			(project "kicad_bernard"
-				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/8d7b020e-721d-49c5-ae4c-b67bca3aebb2"
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/149e8e90-7130-4981-9b47-226cb4cd988b/d3a738fb-7ec5-4455-9094-5dc215c65755"
+					(reference "#PWR090")
+					(unit 1)
+				)
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/74db1727-873d-45f8-9b30-04cc9b06f3d5/351c4099-7c3c-4372-ac85-80a7697c96c1"
+					(reference "#PWR085")
+					(unit 1)
+				)
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/74db1727-873d-45f8-9b30-04cc9b06f3d5/59fd7104-4573-4f93-b62b-52c4f837847f"
 					(reference "#PWR079")
 					(unit 1)
 				)
@@ -1788,11 +1817,19 @@
 			)
 		)
 		(pin "1"
-			(uuid "47301c19-1467-401d-90b8-499b519959e9")
+			(uuid "bf705cb0-cc85-4c04-9987-eff750c3f438")
 		)
 		(instances
 			(project "kicad_bernard"
-				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/8d7b020e-721d-49c5-ae4c-b67bca3aebb2"
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/149e8e90-7130-4981-9b47-226cb4cd988b/d3a738fb-7ec5-4455-9094-5dc215c65755"
+					(reference "#PWR088")
+					(unit 1)
+				)
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/74db1727-873d-45f8-9b30-04cc9b06f3d5/351c4099-7c3c-4372-ac85-80a7697c96c1"
+					(reference "#PWR083")
+					(unit 1)
+				)
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/74db1727-873d-45f8-9b30-04cc9b06f3d5/59fd7104-4573-4f93-b62b-52c4f837847f"
 					(reference "#PWR078")
 					(unit 1)
 				)
@@ -1867,12 +1904,106 @@
 			)
 		)
 		(pin "1"
-			(uuid "8a9b8835-d751-401c-8e63-1161ac811632")
+			(uuid "a8758c06-f7b9-4ff7-8806-b6bf3bf9467d")
 		)
 		(instances
 			(project "kicad_bernard"
-				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/8d7b020e-721d-49c5-ae4c-b67bca3aebb2"
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/149e8e90-7130-4981-9b47-226cb4cd988b/d3a738fb-7ec5-4455-9094-5dc215c65755"
+					(reference "#PWR089")
+					(unit 1)
+				)
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/74db1727-873d-45f8-9b30-04cc9b06f3d5/351c4099-7c3c-4372-ac85-80a7697c96c1"
+					(reference "#PWR084")
+					(unit 1)
+				)
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/74db1727-873d-45f8-9b30-04cc9b06f3d5/59fd7104-4573-4f93-b62b-52c4f837847f"
 					(reference "#PWR081")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3.3V")
+		(at 152.4 78.74 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "eda26fbf-f94d-43ca-89dd-39bcad80747b")
+		(property "Reference" "#PWR092"
+			(at 148.59 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3.3V"
+			(at 151.638 77.216 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 152.4 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.4 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+			(at 152.4 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e0d3a57f-da6a-4dbc-8881-d8b6cd08d76c")
+		)
+		(instances
+			(project "kicad_bernard"
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/149e8e90-7130-4981-9b47-226cb4cd988b/d3a738fb-7ec5-4455-9094-5dc215c65755"
+					(reference "#PWR094")
+					(unit 1)
+				)
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/74db1727-873d-45f8-9b30-04cc9b06f3d5/351c4099-7c3c-4372-ac85-80a7697c96c1"
+					(reference "#PWR093")
+					(unit 1)
+				)
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/74db1727-873d-45f8-9b30-04cc9b06f3d5/59fd7104-4573-4f93-b62b-52c4f837847f"
+					(reference "#PWR092")
 					(unit 1)
 				)
 			)
@@ -1946,14 +2077,22 @@
 			)
 		)
 		(pin "2"
-			(uuid "fc847c52-67a6-4e75-8c7d-62f8a5298bc3")
+			(uuid "9035cb08-ae40-4db7-8588-0f7e3a9b8023")
 		)
 		(pin "1"
-			(uuid "6efd376f-afab-4105-b6a7-8902956a4aed")
+			(uuid "2944993b-f28e-4f7b-8c10-1ce2f44086e9")
 		)
 		(instances
 			(project "kicad_bernard"
-				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/8d7b020e-721d-49c5-ae4c-b67bca3aebb2"
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/149e8e90-7130-4981-9b47-226cb4cd988b/d3a738fb-7ec5-4455-9094-5dc215c65755"
+					(reference "C40")
+					(unit 1)
+				)
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/74db1727-873d-45f8-9b30-04cc9b06f3d5/351c4099-7c3c-4372-ac85-80a7697c96c1"
+					(reference "C38")
+					(unit 1)
+				)
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/74db1727-873d-45f8-9b30-04cc9b06f3d5/59fd7104-4573-4f93-b62b-52c4f837847f"
 					(reference "C36")
 					(unit 1)
 				)
