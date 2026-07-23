@@ -6636,6 +6636,72 @@
 		)
 	)
 	(sheet
+		(at 149.86 77.47)
+		(size 12.7 12.7)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "4556d2e4-ac16-4529-b1d8-47827ec41bf6")
+		(property "Sheetname" "mmwave hlk-LD2450"
+			(at 149.86 76.7584 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mmwave-HLK-LD2450.kicad_sch"
+			(at 149.86 90.7546 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "RX" input
+			(at 149.86 81.28 180)
+			(uuid "f36269c6-2b5d-4f71-9f49-7ade00622770")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "TX" output
+			(at 149.86 86.36 180)
+			(uuid "2ba88dc7-6cc6-4b1b-9e8b-9f573cbc933c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "kicad_bernard"
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
 		(at 255.27 15.24)
 		(size 27.94 8.89)
 		(exclude_from_sim no)
