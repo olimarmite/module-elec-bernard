@@ -260,7 +260,9 @@
   "legacy": [],
   "libraries": {
     "pinned_footprint_libs": [],
-    "pinned_symbol_libs": []
+    "pinned_symbol_libs": [
+      "Bernard_Library"
+    ]
   },
   "meta": {
     "filename": "kicad_bernard.kicad_pro",
@@ -423,7 +425,7 @@
         "uuid": "d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
       }
     ],
-    "used_designators": "Lvl_shifter4-6,C35-40,#PWR77-94",
+    "used_designators": "#PWR27,#PWR40,ICSP1",
     "variants": []
   },
   "sheets": [
