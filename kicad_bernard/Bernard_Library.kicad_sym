@@ -2771,7 +2771,7 @@
 				)
 			)
 			(pin output line
-				(at 15.24 -3.81 180)
+				(at 15.24 2.54 180)
 				(length 2.54)
 				(name "OUT_B+"
 					(effects
@@ -2789,7 +2789,7 @@
 				)
 			)
 			(pin passive line
-				(at 15.24 2.54 180)
+				(at 15.24 -3.81 180)
 				(length 2.54)
 				(name "BST_B+"
 					(effects
@@ -2825,7 +2825,7 @@
 				)
 			)
 			(pin output line
-				(at 15.24 -7.62 180)
+				(at 15.24 0 180)
 				(length 2.54)
 				(name "OUT_B-"
 					(effects
@@ -2843,7 +2843,7 @@
 				)
 			)
 			(pin passive line
-				(at 15.24 0 180)
+				(at 15.24 -7.62 180)
 				(length 2.54)
 				(name "BST_B-"
 					(effects
