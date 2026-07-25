@@ -1478,7 +1478,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C17206.pdf?spm=wm.sxq.inf.ggs___wm.fly.bg.0.xh&lcsc_vid=EVRcUVUCRVYIUFIDFAUMVVdWEVAPUwdQQgNdVAFRFlgxVlNeQ1hXUF1VT1ZcUTsOAxUeFF5JWBYZEEoKFBINSQcJGk4eFQsCAgIaSgADAwAHC0slRVdbVV1VQk8GEwkK"
 			(at 143.51 90.17 0)
 			(hide yes)
 			(show_name no)

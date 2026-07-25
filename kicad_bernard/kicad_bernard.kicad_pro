@@ -425,7 +425,7 @@
         "uuid": "d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
       }
     ],
-    "used_designators": "R3-4,R18-19,#FLG1-5,Lvl_shifter4-6,D1-2,C1,C29-32,C35-40,ICSP1-2,#PWR5,#PWR27,#PWR40-42,#PWR47,#PWR49-51,#PWR56-58,#PWR71-72,#PWR75-97",
+    "used_designators": "SW1-2,R3-4,R18-30,#FLG1-5,Lvl_shifter4-6,D1-4,C1,C3,C29-42,ICSP1-2,#PWR1,#PWR5,#PWR27,#PWR40-42,#PWR47,#PWR49-51,#PWR56-59,#PWR69,#PWR71-72,#PWR75-107",
     "variants": []
   },
   "sheets": [
