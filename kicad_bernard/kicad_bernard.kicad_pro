@@ -259,7 +259,9 @@
   },
   "legacy": [],
   "libraries": {
-    "pinned_footprint_libs": [],
+    "pinned_footprint_libs": [
+      "Bernard_Library"
+    ],
     "pinned_symbol_libs": [
       "Bernard_Library"
     ]
@@ -455,7 +457,7 @@
         "uuid": "d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
       }
     ],
-    "used_designators": "SW1-2,#FLG1-5,R3-4,R18-31,Lvl_shifter4-6,D1-4,#PWR1,#PWR5,#PWR27,#PWR40-42,#PWR47,#PWR49-51,#PWR56-59,#PWR69,#PWR71-72,#PWR75-110,C1,C3,C29-44,ICSP1-2,U4,J4",
+    "used_designators": "",
     "variants": []
   },
   "sheets": [
