@@ -4268,10 +4268,6 @@
 		(uuid "4c10a56d-8664-42f5-91ba-43b4fd375747")
 	)
 	(no_connect
-		(at 114.3 72.39)
-		(uuid "5ba23bd6-4ef4-4884-8fc3-a285251dff4b")
-	)
-	(no_connect
 		(at 73.66 158.75)
 		(uuid "607c60d0-b072-4af3-b919-f04f61d86f63")
 	)
@@ -4561,6 +4557,16 @@
 	)
 	(wire
 		(pts
+			(xy 245.11 21.59) (xy 246.38 21.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2626b8a8-f710-4e85-aa28-36b856811f28")
+	)
+	(wire
+		(pts
 			(xy 73.66 67.31) (xy 71.12 67.31)
 		)
 		(stroke
@@ -4718,6 +4724,16 @@
 			(type default)
 		)
 		(uuid "5ffc0f1a-e221-4770-9079-67fa3d4cb8af")
+	)
+	(wire
+		(pts
+			(xy 254 21.59) (xy 255.27 21.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6c46223a-a759-4ded-9e3a-e48ace3833a7")
 	)
 	(wire
 		(pts
@@ -4888,6 +4904,16 @@
 			(type default)
 		)
 		(uuid "b5867753-b541-4cca-be84-29ffe228e2de")
+	)
+	(wire
+		(pts
+			(xy 114.3 74.93) (xy 130.81 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b87caed7-3ef6-4bc0-82e8-82084884d635")
 	)
 	(wire
 		(pts
@@ -5159,16 +5185,6 @@
 		)
 		(uuid "462d6b6b-6a9f-4912-8f10-f3a1314f1aac")
 	)
-	(label "Capasitif_S"
-		(at 114.3 74.93 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4cc2ecd3-92c5-4bab-9a26-a40252ce3b33")
-	)
 	(label "CS2"
 		(at 167.64 147.32 180)
 		(effects
@@ -5198,6 +5214,16 @@
 			(justify left bottom)
 		)
 		(uuid "580a8839-f064-4843-9cf7-a51737046778")
+	)
+	(label "~{RESET} 1284P"
+		(at 114.3 72.39 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "591238de-0866-400f-9dc2-932d75fef7ed")
 	)
 	(label "CLK"
 		(at 114.3 82.55 0)
@@ -5260,7 +5286,7 @@
 		(uuid "7834862e-1ffe-4a15-860f-cf4eb4661e9b")
 	)
 	(label "TX_MCU"
-		(at 255.27 17.78 180)
+		(at 255.27 16.51 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5329,8 +5355,18 @@
 		)
 		(uuid "911b5cee-8afb-4e4a-b7a7-35ee8adce51e")
 	)
+	(label "~{RESET} 1284P"
+		(at 245.11 21.59 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "94c75c1b-88f9-4e51-aacb-8050c361cb75")
+	)
 	(label "RX_MCU"
-		(at 255.27 21.59 180)
+		(at 255.27 19.05 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7062,6 +7098,85 @@
 			(project "kicad_bernard"
 				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
 					(reference "C30")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 250.19 21.59 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "868fb716-3572-4605-b133-0f253906a26a")
+		(property "Reference" "R31"
+			(at 250.19 23.876 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "470Ω"
+			(at 250.19 25.908 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 250.19 23.368 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 250.19 21.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 250.19 21.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "b25ba7ab-2651-4a4b-8733-5c0f51c370fe")
+		)
+		(pin "1"
+			(uuid "80e80ee3-fd1d-4793-98cf-ea11145072dc")
+		)
+		(instances
+			(project "kicad_bernard"
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
+					(reference "R31")
 					(unit 1)
 				)
 			)
@@ -9033,8 +9148,9 @@
 	(group ""
 		(uuid "ef96200a-ecc8-4336-be9d-9a8e0229fbec")
 		(members "1f0dbce6-7feb-4a45-9950-4b1426aa9395" "2616fb9e-90c2-4e86-8b05-0c73abeb7d73"
-			"3b3ca55d-9103-4a94-bbbf-8d79fca6eb61" "70e3113e-a5b0-4313-904a-cfd9ed264604"
-			"d8c5423a-85ea-4be9-8684-de57c04e6951" "f8626aa7-11a9-45ef-8836-8606b4f074ea"
+			"3b3ca55d-9103-4a94-bbbf-8d79fca6eb61" "546e5436-6b20-4f22-9844-b910ffb381f7"
+			"70e3113e-a5b0-4313-904a-cfd9ed264604" "d8c5423a-85ea-4be9-8684-de57c04e6951"
+			"f8626aa7-11a9-45ef-8836-8606b4f074ea"
 		)
 	)
 	(sheet
@@ -9307,7 +9423,7 @@
 	)
 	(sheet
 		(at 255.27 15.24)
-		(size 27.94 8.89)
+		(size 27.94 7.62)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -9333,7 +9449,7 @@
 			)
 		)
 		(property "Sheetfile" "Bernard_Bonus.kicad_sch"
-			(at 255.27 24.7146 0)
+			(at 255.27 23.4446 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9344,7 +9460,7 @@
 			)
 		)
 		(pin "RXD0" input
-			(at 255.27 17.78 180)
+			(at 255.27 16.51 180)
 			(uuid "10ce1ac0-adde-4984-80e6-b60c72ade068")
 			(effects
 				(font
@@ -9354,8 +9470,18 @@
 			)
 		)
 		(pin "TXD0" output
-			(at 255.27 21.59 180)
+			(at 255.27 19.05 180)
 			(uuid "99c5ead7-18a6-481b-8e46-eb2f7c8a380a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "~{RESET} 1284P" input
+			(at 255.27 21.59 180)
+			(uuid "9a80415c-02ef-4b5d-b722-60eec070ba90")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9443,6 +9569,62 @@
 			(project "kicad_bernard"
 				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
 					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 130.81 72.39)
+		(size 21.59 3.81)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "fc5d767d-16c2-4dfd-9613-327ede02481a")
+		(property "Sheetname" "Capasitif S"
+			(at 130.81 71.6784 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Capasitif S.kicad_sch"
+			(at 130.81 76.7846 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "Capacitif_S" input
+			(at 130.81 74.93 180)
+			(uuid "21a91689-9bcf-4916-a607-50787718b619")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "kicad_bernard"
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
+					(page "11")
 				)
 			)
 		)
