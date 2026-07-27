@@ -4193,12 +4193,6 @@
 		(uuid "5043a2c1-b259-4a9d-a1a2-06da8c5ae38a")
 	)
 	(junction
-		(at 26.67 43.18)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "5431a878-58a9-49f7-8113-fad5a811222f")
-	)
-	(junction
 		(at 15.24 53.34)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4209,12 +4203,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "6c42043f-d888-474e-bdf8-8dac10f1ccc9")
-	)
-	(junction
-		(at 190.5 25.4)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "98a4beca-9230-431f-955e-ab2d07deb529")
 	)
 	(junction
 		(at 240.03 143.51)
@@ -4492,6 +4480,16 @@
 	)
 	(wire
 		(pts
+			(xy 80.01 134.62) (xy 91.44 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "01341bc7-16a8-488d-97a4-17a5e5a1960d")
+	)
+	(wire
+		(pts
 			(xy 203.2 26.67) (xy 203.2 25.4)
 		)
 		(stroke
@@ -4549,16 +4547,6 @@
 			(type default)
 		)
 		(uuid "170b233a-936d-4931-b83a-d7f79f76dc76")
-	)
-	(wire
-		(pts
-			(xy 26.67 43.18) (xy 36.83 43.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1da3f247-2242-48ec-9d0c-05eb04b457fa")
 	)
 	(wire
 		(pts
@@ -4629,16 +4617,6 @@
 			(type default)
 		)
 		(uuid "2779fb86-5627-43ec-bf02-34d2d714bf41")
-	)
-	(wire
-		(pts
-			(xy 80.01 134.62) (xy 91.44 134.62)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "27b43db1-c2b7-4658-8ef1-71e34ecd7a00")
 	)
 	(wire
 		(pts
@@ -4732,16 +4710,6 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 132.08) (xy 91.44 132.08)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4e0a0d7f-92b2-4b73-885b-6e4bbf158062")
-	)
-	(wire
-		(pts
 			(xy 39.37 45.72) (xy 36.83 45.72)
 		)
 		(stroke
@@ -4812,7 +4780,7 @@
 	)
 	(wire
 		(pts
-			(xy 22.86 43.18) (xy 26.67 43.18)
+			(xy 22.86 43.18) (xy 36.83 43.18)
 		)
 		(stroke
 			(width 0)
@@ -4902,37 +4870,7 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 114.3) (xy 115.57 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9bf1b812-6cf7-4ab4-ae39-e7ac57fef721")
-	)
-	(wire
-		(pts
-			(xy 185.42 25.4) (xy 190.5 25.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a50b113b-84d7-4e91-aa03-1ff7cfe4268a")
-	)
-	(wire
-		(pts
-			(xy 35.56 134.62) (xy 39.37 134.62)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a55f2d91-8d85-4be0-a787-f4bbfe07de69")
-	)
-	(wire
-		(pts
-			(xy 26.67 43.18) (xy 26.67 44.45)
+			(xy 60.96 59.69) (xy 60.96 60.96)
 		)
 		(stroke
 			(width 0)
@@ -5009,6 +4947,26 @@
 			(type default)
 		)
 		(uuid "bff68914-f30b-4f4d-ab78-bc71cd8ddbf5")
+	)
+	(wire
+		(pts
+			(xy 80.01 132.08) (xy 91.44 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c445cd62-31d6-43e4-8513-624a8b6bcb62")
+	)
+	(wire
+		(pts
+			(xy 35.56 134.62) (xy 39.37 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c54bb28d-6c3b-461f-a592-934a7f18341b")
 	)
 	(wire
 		(pts
@@ -8184,85 +8142,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 185.42 25.4 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "b923c139-8c13-4f06-b5f5-866dbf07e2ff")
-		(property "Reference" "#FLG04"
-			(at 183.515 25.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 181.61 25.3999 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 185.42 25.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 185.42 25.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 185.42 25.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "71da3ea9-4612-423a-82a1-92d3649c8368")
-		)
-		(instances
-			(project "kicad_bernard"
-				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
-					(reference "#FLG04")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 15.24 58.42 0)
 		(unit 1)
@@ -9084,11 +8963,9 @@
 			"6d59df5e-d668-4a70-a79e-43fae39393c4" "74921341-9425-4e84-9dcd-da054a1fe428"
 			"7cccea13-b0e3-4780-9ef2-c7fa21d5bd43" "819ebef6-c6a2-48e8-94d8-be44c838c727"
 			"86ddf922-3a55-495e-ba88-807a12153024" "92c44bab-6145-4185-94b0-a52be596e50a"
-			"98a4beca-9230-431f-955e-ab2d07deb529" "9bdc80f5-0143-4ec4-ad3e-c3c116426552"
-			"a50b113b-84d7-4e91-aa03-1ff7cfe4268a" "affab463-8254-41f8-affd-7ead98c52011"
-			"b923c139-8c13-4f06-b5f5-866dbf07e2ff" "dfe4a0f0-93a1-4fe5-9e3c-141d7df43847"
-			"e431ee7c-bb21-4fc0-93a6-47bb2e079f09" "f1556277-35d3-46b7-8604-9b0aa7f7f848"
-			"f9645b69-e3a2-41a5-81d0-3c5c351c9bd2"
+			"9bdc80f5-0143-4ec4-ad3e-c3c116426552" "affab463-8254-41f8-affd-7ead98c52011"
+			"dfe4a0f0-93a1-4fe5-9e3c-141d7df43847" "e431ee7c-bb21-4fc0-93a6-47bb2e079f09"
+			"f1556277-35d3-46b7-8604-9b0aa7f7f848" "f9645b69-e3a2-41a5-81d0-3c5c351c9bd2"
 		)
 	)
 	(group "ADC sensors"
@@ -9268,8 +9145,8 @@
 		)
 	)
 	(sheet
-		(at 91.44 128.27)
-		(size 15.24 7.62)
+		(at 149.86 64.77)
+		(size 41.91 24.13)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -9282,9 +9159,54 @@
 		(fill
 			(color 0 0 0 0)
 		)
+		(uuid "3b378cb2-d4f3-4fb1-8461-f1054a82c8e2")
+		(property "Sheetname" "power_card"
+			(at 149.86 64.0584 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power_card.kicad_sch"
+			(at 149.86 89.4846 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "kicad_bernard"
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
+					(page "11")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 91.44 128.27)
+		(size 15.24 7.62)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
 		(uuid "424a0ea4-dcbb-4856-84c7-5ef2ca30d56b")
 		(property "Sheetname" "CH340C"
-			(at 91.44 127.5584 0)
+			(at 91.44 128.016 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9295,7 +9217,7 @@
 			)
 		)
 		(property "Sheetfile" "PC_communication.kicad_sch"
-			(at 91.44 136.4746 0)
+			(at 91.44 136.144 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

@@ -259,9 +259,7 @@
   },
   "legacy": [],
   "libraries": {
-    "pinned_footprint_libs": [
-      "Bernard_Library"
-    ],
+    "pinned_footprint_libs": [],
     "pinned_symbol_libs": [
       "Bernard_Library"
     ]
@@ -377,42 +375,12 @@
           "label": "Datasheet",
           "name": "Datasheet",
           "show": true
-        },
-        {
-          "group_by": false,
-          "label": "Sim.Pins",
-          "name": "Sim.Pins",
-          "show": false
-        },
-        {
-          "group_by": false,
-          "label": "Sim.Type",
-          "name": "Sim.Type",
-          "show": false
-        },
-        {
-          "group_by": false,
-          "label": "Sim.Device",
-          "name": "Sim.Device",
-          "show": false
-        },
-        {
-          "group_by": false,
-          "label": "Description",
-          "name": "Description",
-          "show": false
-        },
-        {
-          "group_by": false,
-          "label": "#",
-          "name": "${ITEM_NUMBER}",
-          "show": false
         }
       ],
       "filter_string": "",
       "group_symbols": true,
       "include_excluded_from_bom": true,
-      "name": "",
+      "name": "Default Editing",
       "sort_asc": true,
       "sort_field": "Reference"
     },
@@ -457,7 +425,7 @@
         "uuid": "d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
       }
     ],
-    "used_designators": "",
+    "used_designators": "SW1-2,R3-4,R18-30,#FLG1-5,Lvl_shifter4-6,D1-4,C1,C3,C29-42,ICSP1-2,#PWR1,#PWR5,#PWR27,#PWR40-42,#PWR47,#PWR49-51,#PWR56-59,#PWR69,#PWR71-72,#PWR75-107",
     "variants": []
   },
   "sheets": [
@@ -504,6 +472,10 @@
     [
       "fc5d767d-16c2-4dfd-9613-327ede02481a",
       "Capasitif S"
+    ],
+    [
+      "3b378cb2-d4f3-4fb1-8461-f1054a82c8e2",
+      "power_card"
     ]
   ],
   "text_variables": {},
