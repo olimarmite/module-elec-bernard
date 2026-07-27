@@ -4186,12 +4186,6 @@
 		(uuid "6c42043f-d888-474e-bdf8-8dac10f1ccc9")
 	)
 	(junction
-		(at 153.67 25.4)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "98a4beca-9230-431f-955e-ab2d07deb529")
-	)
-	(junction
 		(at 240.03 143.51)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4838,16 +4832,6 @@
 			(type default)
 		)
 		(uuid "9bdc80f5-0143-4ec4-ad3e-c3c116426552")
-	)
-	(wire
-		(pts
-			(xy 148.59 25.4) (xy 153.67 25.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a50b113b-84d7-4e91-aa03-1ff7cfe4268a")
 	)
 	(wire
 		(pts
@@ -8084,85 +8068,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 148.59 25.4 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "b923c139-8c13-4f06-b5f5-866dbf07e2ff")
-		(property "Reference" "#FLG04"
-			(at 146.685 25.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 144.78 25.3999 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 148.59 25.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 148.59 25.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 148.59 25.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "71da3ea9-4612-423a-82a1-92d3649c8368")
-		)
-		(instances
-			(project "kicad_bernard"
-				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
-					(reference "#FLG04")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 49.53 74.93 0)
 		(unit 1)
@@ -8983,8 +8888,7 @@
 			"7cccea13-b0e3-4780-9ef2-c7fa21d5bd43" "819ebef6-c6a2-48e8-94d8-be44c838c727"
 			"86ddf922-3a55-495e-ba88-807a12153024" "92c44bab-6145-4185-94b0-a52be596e50a"
 			"98a4beca-9230-431f-955e-ab2d07deb529" "9bdc80f5-0143-4ec4-ad3e-c3c116426552"
-			"a50b113b-84d7-4e91-aa03-1ff7cfe4268a" "affab463-8254-41f8-affd-7ead98c52011"
-			"b923c139-8c13-4f06-b5f5-866dbf07e2ff" "dfe4a0f0-93a1-4fe5-9e3c-141d7df43847"
+			"affab463-8254-41f8-affd-7ead98c52011" "dfe4a0f0-93a1-4fe5-9e3c-141d7df43847"
 			"e431ee7c-bb21-4fc0-93a6-47bb2e079f09" "f1556277-35d3-46b7-8604-9b0aa7f7f848"
 			"f9645b69-e3a2-41a5-81d0-3c5c351c9bd2"
 		)
@@ -9159,6 +9063,52 @@
 			(project "kicad_bernard"
 				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
 					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 149.86 64.77)
+		(size 41.91 24.13)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "3b378cb2-d4f3-4fb1-8461-f1054a82c8e2")
+		(property "Sheetname" "power_card"
+			(at 149.86 64.0584 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power_card.kicad_sch"
+			(at 149.86 89.4846 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "kicad_bernard"
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
+					(page "11")
 				)
 			)
 		)
