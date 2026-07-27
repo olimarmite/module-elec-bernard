@@ -774,8 +774,8 @@
 		(uuid "13a30799-52ec-465c-bb59-5576c8de0156")
 	)
 	(symbol
-		(lib_id "power:+5V")
-		(at 80.01 86.36 90)
+		(lib_id "Bernard_Library:_Capacitif_sensor")
+		(at 95.25 71.12 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -784,10 +784,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "379a79ae-0023-435c-8d59-5d61b385c7a7")
-		(property "Reference" "#PWR0109"
-			(at 83.82 86.36 0)
-			(hide yes)
+		(uuid "626b1a02-d209-46a4-b425-25199e360821")
+		(property "Reference" "U8"
+			(at 95.25 62.23 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -796,19 +795,18 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
-			(at 76.2 86.3599 90)
+		(property "Value" ""
+			(at 95.25 71.12 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" ""
-			(at 80.01 86.36 0)
+			(at 95.25 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -819,7 +817,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 80.01 86.36 0)
+			(at 95.25 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -829,8 +827,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 80.01 86.36 0)
+		(property "Description" ""
+			(at 95.25 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -839,14 +837,29 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(pin "5"
+			(uuid "9c2ae10a-7c5c-4572-bab7-2362edb376c4")
 		)
 		(pin "1"
-			(uuid "a7e67013-bd84-4bd4-a646-06323c552e68")
+			(uuid "33d34061-1db0-42db-a4b8-c3560b377251")
+		)
+		(pin "2"
+			(uuid "9082d917-0496-4d63-87f3-e7b7692b67df")
+		)
+		(pin "3"
+			(uuid "d78c127c-11f4-4e90-8182-a2ba65bbc81e")
+		)
+		(pin "4"
+			(uuid "08a0eae6-70e8-462f-814d-9c8e41037523")
+		)
+		(pin "6"
+			(uuid "04eefc69-8340-4b86-86d0-667094d49c38")
 		)
 		(instances
 			(project "kicad_bernard"
 				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/fc5d767d-16c2-4dfd-9613-327ede02481a"
-					(reference "#PWR0109")
+					(reference "U8")
 					(unit 1)
 				)
 			)
@@ -1090,8 +1103,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Bernard_Library:_Capacitif_sensor")
-		(at 95.25 71.12 0)
+		(lib_id "power:+5V")
+		(at 80.01 86.36 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1100,9 +1113,10 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "e1af93e9-735d-4f1d-9783-9e4d353a38c8")
-		(property "Reference" "U4"
-			(at 95.25 62.23 0)
+		(uuid "d80ad4e4-c074-45fb-abc4-7c6dcbdd57a6")
+		(property "Reference" "#PWR0124"
+			(at 83.82 86.36 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1111,18 +1125,19 @@
 				)
 			)
 		)
-		(property "Value" ""
-			(at 95.25 71.12 0)
+		(property "Value" "+5V"
+			(at 76.2 86.3599 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
-			(at 95.25 71.12 0)
+			(at 80.01 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1133,7 +1148,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 95.25 71.12 0)
+			(at 80.01 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1143,8 +1158,8 @@
 				)
 			)
 		)
-		(property "Description" ""
-			(at 95.25 71.12 0)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 80.01 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1153,29 +1168,14 @@
 					(size 1.27 1.27)
 				)
 			)
-		)
-		(pin "5"
-			(uuid "f3119e40-c9ee-4ab6-a9e2-48a075a7381d")
 		)
 		(pin "1"
-			(uuid "be760161-c74f-4261-b303-b1864d55c765")
-		)
-		(pin "2"
-			(uuid "2e121bda-23c1-4428-b343-255baa53dfb5")
-		)
-		(pin "3"
-			(uuid "4e2ff497-cebe-44d3-a8fa-5c3a716b49ba")
-		)
-		(pin "4"
-			(uuid "2f04ac6e-d346-4cac-976f-114141d8ce1e")
-		)
-		(pin "6"
-			(uuid "9eb5fd5d-7f47-46d5-8de9-0c488e9adec6")
+			(uuid "b9d97b90-6c0c-4864-bf7d-784eeff7d044")
 		)
 		(instances
 			(project "kicad_bernard"
 				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/fc5d767d-16c2-4dfd-9613-327ede02481a"
-					(reference "U4")
+					(reference "#PWR0124")
 					(unit 1)
 				)
 			)

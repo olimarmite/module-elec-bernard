@@ -2669,7 +2669,7 @@
 				)
 			)
 		)
-		(property "Value" "5.1Kohm"
+		(property "Value" "5.1KΩ"
 			(at 66.04 81.026 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2749,7 +2749,7 @@
 				)
 			)
 		)
-		(property "Value" "5.1Kohm"
+		(property "Value" "5.1KΩ"
 			(at 66.04 72.39 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2829,7 +2829,7 @@
 				)
 			)
 		)
-		(property "Value" "0.1uf"
+		(property "Value" "100nf"
 			(at 113.0363 64.77 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2910,7 +2910,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0.1uf"
+		(property "Value" "100nf"
 			(at 96.52 74.9362 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3070,7 +3070,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1K5"
+		(property "Value" "1,5KΩ"
 			(at 152.4 54.6099 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3747,15 +3747,14 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1K5"
-			(at 137.16 54.61 0)
+		(property "Value" "1,5KΩ"
+			(at 137.16 54.6099 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
-					(thickness 0.254)
-					(bold yes)
+					(thickness 0.1588)
 				)
 				(justify left)
 			)

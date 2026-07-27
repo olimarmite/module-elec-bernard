@@ -3304,7 +3304,7 @@
 				)
 			)
 		)
-		(property "Value" "10K"
+		(property "Value" "10KΩ"
 			(at 168.91 72.39 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3462,7 +3462,7 @@
 				)
 			)
 		)
-		(property "Value" "10K"
+		(property "Value" "10KΩ"
 			(at 87.63 72.39 90)
 			(show_name no)
 			(do_not_autoplace no)

@@ -726,7 +726,7 @@
 				)
 			)
 			(pin power_out line
-				(at 11.43 0 180)
+				(at 11.43 -2.54 180)
 				(length 2.54)
 				(name "Vout"
 					(effects
@@ -776,8 +776,8 @@
 			)
 		)
 		(symbol "_LDO_5_to_3.3V_1_0"
-			(pin power_out line
-				(at 11.43 3.81 180)
+			(pin passive line
+				(at 11.43 2.54 180)
 				(length 2.54)
 				(name "Tab"
 					(effects

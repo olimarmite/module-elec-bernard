@@ -1175,10 +1175,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "213abf7a-2725-456f-9014-63b75f387f10")
 		(property "Reference" "C4"
-			(at 105.41 90.1699 0)
+			(at 101.854 89.408 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1188,8 +1187,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "C"
-			(at 105.41 92.7099 0)
+		(property "Value" "100nF"
+			(at 101.854 93.726 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1335,10 +1334,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "3c91a56d-c649-4558-a7dc-78ae620af968")
 		(property "Reference" "R12"
-			(at 93.98 78.74 90)
+			(at 93.98 81.28 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1347,8 +1345,8 @@
 				)
 			)
 		)
-		(property "Value" "R"
-			(at 93.98 81.28 90)
+		(property "Value" "1KΩ"
+			(at 93.98 83.058 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1571,10 +1569,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "6d38a57b-f300-4bd4-9841-6550e7f930e6")
 		(property "Reference" "C6"
-			(at 170.18 90.1699 0)
+			(at 166.37 89.662 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1584,8 +1581,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "C"
-			(at 170.18 92.7099 0)
+		(property "Value" "100nF"
+			(at 166.624 93.472 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1653,10 +1650,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "6f37b9d7-8e9b-4feb-9e1c-4d1785e315ea")
 		(property "Reference" "R13"
-			(at 118.11 73.6599 0)
+			(at 116.84 73.914 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1666,8 +1662,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "R"
-			(at 118.11 76.1999 0)
+		(property "Value" "10KΩ"
+			(at 116.84 76.2 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1735,10 +1731,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "7981f412-a1b1-4543-b9b2-cbe25a1341c0")
 		(property "Reference" "R14"
-			(at 124.46 78.74 90)
+			(at 124.46 81.28 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1747,8 +1742,8 @@
 				)
 			)
 		)
-		(property "Value" "R"
-			(at 124.46 81.28 90)
+		(property "Value" "1KΩ"
+			(at 124.46 83.058 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1815,10 +1810,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "9a4ec112-78ea-4faa-83d1-f526b7a0f4c4")
 		(property "Reference" "R11"
-			(at 87.63 73.6599 0)
+			(at 86.614 73.66 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1828,8 +1822,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "R"
-			(at 87.63 76.1999 0)
+		(property "Value" "10KΩ"
+			(at 86.614 76.2 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1979,7 +1973,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "9fcb1ca3-bec3-4056-8a64-06ad0a565d4c")
 		(property "Reference" "R15"
 			(at 152.4 73.6599 0)
@@ -1992,8 +1985,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "R"
-			(at 152.4 76.1999 0)
+		(property "Value" "10KΩ"
+			(at 151.384 76.2 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2303,10 +2296,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "c825c4ce-dcde-45b4-aec2-474ec3d3a65b")
 		(property "Reference" "R16"
-			(at 158.75 78.74 90)
+			(at 158.75 81.28 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2315,8 +2307,8 @@
 				)
 			)
 		)
-		(property "Value" "R"
-			(at 158.75 81.28 90)
+		(property "Value" "1KΩ"
+			(at 158.75 83.058 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2695,10 +2687,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "ec18ea4b-d5ac-49ab-827d-7ccc1a5a66c7")
 		(property "Reference" "C5"
-			(at 135.89 90.1699 0)
+			(at 132.08 89.662 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2708,8 +2699,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "C"
-			(at 135.89 92.7099 0)
+		(property "Value" "100nF"
+			(at 132.588 93.726 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2767,51 +2758,10 @@
 			)
 		)
 	)
-	(group ""
-		(uuid "505b2390-e7be-496c-a45e-f703a9a9c20d")
-		(members "26e72a09-f72f-420f-81dd-1d39944f2004" "2c88a18f-c3bf-4b11-8c13-99cd4ba99ef1"
-			"4c42debb-5a64-49ae-8505-1c2f257a9f4c" "5880f68d-27bc-4336-be4f-3d9c07e3f116"
-			"5a1d0860-267a-47ea-b7a3-2d4147f27e5d" "6d38a57b-f300-4bd4-9841-6550e7f930e6"
-			"7756368f-8311-44c6-bf61-8d14e00e0621" "8d8debac-d9ac-470a-adf1-d4d0e75ca8af"
-			"9fcb1ca3-bec3-4056-8a64-06ad0a565d4c" "a0c92050-0c6e-4acc-83dd-ebd5d1bf1cc6"
-			"b522bfa7-9920-4d0e-a114-a8f131f842f8" "c4937836-817f-4af0-9e9d-c4e9d739004c"
-			"c825c4ce-dcde-45b4-aec2-474ec3d3a65b" "d8704a76-f714-4695-9e1f-7b03a16f6323"
-			"e4aaef44-75c4-4e15-ab34-01edabe6141e" "ec8e3930-a728-473c-8c32-22862014a2dc"
-			"fa755151-d42d-4cc7-86a8-0133ec32175c"
-		)
-	)
 	(group "Controls Buttons"
 		(uuid "ca36bd36-18c6-44b2-9285-cc7148a635ba")
 		(members "04775e16-c072-4662-babc-4fea8bef48d3" "0f6cdebc-4424-4a30-83f0-6a33175e67d9"
-			"41aaa077-e2c1-420a-afd3-0128b9406f18" "42698d7e-f9ea-49be-878e-9752b8f89185"
-			"505b2390-e7be-496c-a45e-f703a9a9c20d" "cf2bc017-7dfa-48a5-8da9-8ce1fd90d4cb"
-			"d3aa2d26-e064-47a6-89f6-b901b90d3d26" "e72cbf1f-f913-4e41-b3ae-a657c9c15770"
-		)
-	)
-	(group ""
-		(uuid "cf2bc017-7dfa-48a5-8da9-8ce1fd90d4cb")
-		(members "056d7c55-e7ce-4f4f-9917-f233f6241c5c" "27b0b5e9-675a-4a23-9eb5-c6fa6f1a146b"
-			"2b89f077-f32f-4919-8d27-520d7ec672ca" "45b80384-25cc-4e28-bcab-2ff24db99f06"
-			"46701d50-97a2-4201-9004-f5496966f08d" "565477d1-06f0-4cbf-9715-f1a249ece21c"
-			"60eeaaae-cd2c-48bc-bfbf-d5de306a0192" "672dcccb-8f2e-4585-87db-570137549524"
-			"6f37b9d7-8e9b-4feb-9e1c-4d1785e315ea" "7981f412-a1b1-4543-b9b2-cbe25a1341c0"
-			"9e43b7ff-163c-4abf-9951-b5f4d3571dbc" "c2ba583c-e2bc-42ed-9686-5c9482975b89"
-			"c63eaf51-bb94-4496-94b5-4528fbdf9019" "e11cb96c-0a33-4c2b-a6e7-bc1b761549d7"
-			"e9b6a332-3cf5-4ee3-99f4-315073b59e0b" "ec18ea4b-d5ac-49ab-827d-7ccc1a5a66c7"
-			"fa79bda5-652e-4bce-a27c-eb2c1e5c255a"
-		)
-	)
-	(group ""
-		(uuid "e72cbf1f-f913-4e41-b3ae-a657c9c15770")
-		(members "11ec006d-babd-4a4c-a990-6dddded1ac31" "213abf7a-2725-456f-9014-63b75f387f10"
-			"3a3dc50d-b44b-4630-a977-f9bb6c324fc8" "3c91a56d-c649-4558-a7dc-78ae620af968"
-			"3e4d6b5a-9ecd-4bc9-a326-d331acfef81b" "4664b6de-28d5-4d54-8b20-91b769fd5bbb"
-			"6f533aef-a55f-4c75-b7a3-48788b714830" "6f6ccfe2-f309-4f47-a411-b57d01f53fc0"
-			"758ac551-6122-41cf-9f96-d3a7723d245a" "8252f192-0d05-4188-b80f-a4665987db96"
-			"82bf0c6f-10f9-42b9-bd89-1f291d576c53" "86037ebe-f6f5-4914-8475-877b68233c5e"
-			"9a4ec112-78ea-4faa-83d1-f526b7a0f4c4" "bbad4eb6-e75f-407d-a33a-6e652ea3793e"
-			"c4202923-dedf-4859-b01d-a52813083d7b" "c84be387-f1ba-4107-a126-d96efa2ea690"
-			"d0733975-0900-40c6-a8cf-2ae7bac1c4fa"
+			"41aaa077-e2c1-420a-afd3-0128b9406f18" "d3aa2d26-e064-47a6-89f6-b901b90d3d26"
 		)
 	)
 )
