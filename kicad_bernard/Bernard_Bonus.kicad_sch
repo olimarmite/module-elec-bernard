@@ -4879,10 +4879,6 @@
 		(uuid "62a6b3ac-9f91-45af-b656-301837d0923b")
 	)
 	(no_connect
-		(at 74.93 138.43)
-		(uuid "6660d72e-e286-4ae7-99dc-0a5cda5e1989")
-	)
-	(no_connect
 		(at 74.93 156.21)
 		(uuid "6dc88448-c122-40b2-ac61-9ef9ca27e130")
 	)
@@ -6194,6 +6190,16 @@
 	)
 	(wire
 		(pts
+			(xy 74.93 138.43) (xy 97.79 138.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "97fb1401-d0d3-4d6a-b5bd-5c360c1df774")
+	)
+	(wire
+		(pts
 			(xy 180.34 97.79) (xy 180.34 100.33)
 		)
 		(stroke
@@ -6691,6 +6697,16 @@
 			(type default)
 		)
 		(uuid "dae9949d-77ea-46bc-b9dd-15630e207151")
+	)
+	(wire
+		(pts
+			(xy 97.79 146.05) (xy 97.79 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "db580643-3379-4079-97aa-c659fb348181")
 	)
 	(wire
 		(pts
@@ -10113,25 +10129,25 @@
 		(fields_autoplaced yes)
 		(uuid "661a5ce0-8b87-41d4-b0a7-749c862de8f5")
 		(property "Reference" "R21"
-			(at 44.45 27.9401 0)
+			(at 49.53 25.3999 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
-		(property "Value" "R"
-			(at 44.45 25.4001 0)
+		(property "Value" "2KΩ"
+			(at 49.53 27.9399 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Footprint" ""
@@ -10511,6 +10527,88 @@
 			(project "kicad_bernard"
 				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/74db1727-873d-45f8-9b30-04cc9b06f3d5"
 					(reference "D7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 97.79 142.24 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "73250e39-6d29-462c-84ac-eace09d615e7")
+		(property "Reference" "R36"
+			(at 100.33 140.9699 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1.5KΩ"
+			(at 100.33 143.5099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 96.012 142.24 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 97.79 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 97.79 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "847e3731-992f-4270-a81d-3a908179f731")
+		)
+		(pin "1"
+			(uuid "e6a729ad-48e4-442e-b673-3a3f33d72e5f")
+		)
+		(instances
+			(project "kicad_bernard"
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/74db1727-873d-45f8-9b30-04cc9b06f3d5"
+					(reference "R36")
 					(unit 1)
 				)
 			)
@@ -13748,6 +13846,99 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:LED")
+		(at 97.79 151.13 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "da140f66-20f7-467b-bb83-29c11331eb53")
+		(property "Reference" "D9"
+			(at 101.6 151.4474 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "LED"
+			(at 101.6 153.9874 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 97.79 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 97.79 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 97.79 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 97.79 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cbd5da99-eb91-4f20-b08d-151fc1434110")
+		)
+		(pin "2"
+			(uuid "c8471359-1b64-4276-9453-f156f1805c12")
+		)
+		(instances
+			(project "kicad_bernard"
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/74db1727-873d-45f8-9b30-04cc9b06f3d5"
+					(reference "D9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 90.17 26.67 0)
 		(unit 1)
@@ -13904,6 +14095,84 @@
 			(project "kicad_bernard"
 				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/74db1727-873d-45f8-9b30-04cc9b06f3d5"
 					(reference "C23")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 97.79 154.94 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "e206a566-9fbb-4292-9514-71fe86ecbaf7")
+		(property "Reference" "#PWR0122"
+			(at 97.79 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 97.79 160.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 97.79 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 97.79 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 97.79 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "346e38ca-eab8-4217-b9a1-7d6d5e743e8d")
+		)
+		(instances
+			(project "kicad_bernard"
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/74db1727-873d-45f8-9b30-04cc9b06f3d5"
+					(reference "#PWR0122")
 					(unit 1)
 				)
 			)
