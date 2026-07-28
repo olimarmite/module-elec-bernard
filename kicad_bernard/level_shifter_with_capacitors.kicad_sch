@@ -1015,6 +1015,16 @@
 	)
 	(wire
 		(pts
+			(xy 152.4 78.74) (xy 156.21 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3edd813f-45bd-4e75-8b36-268dfb6cdc4e")
+	)
+	(wire
+		(pts
 			(xy 152.4 101.6) (xy 154.94 101.6)
 		)
 		(stroke
@@ -1052,6 +1062,16 @@
 			(type default)
 		)
 		(uuid "b0241e6e-1f4b-4a13-9813-fd0d4c8c52d6")
+	)
+	(wire
+		(pts
+			(xy 156.21 78.74) (xy 156.21 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c1021ab2-73d4-4653-a5b4-724c08cc282d")
 	)
 	(wire
 		(pts
@@ -1368,7 +1388,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0.1uF"
+		(property "Value" "100nF"
 			(at 134.62 107.9562 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1925,7 +1945,7 @@
 	)
 	(symbol
 		(lib_id "power:+3.3V")
-		(at 152.4 78.74 270)
+		(at 156.21 76.2 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1935,7 +1955,7 @@
 		(dnp no)
 		(uuid "eda26fbf-f94d-43ca-89dd-39bcad80747b")
 		(property "Reference" "#PWR092"
-			(at 148.59 78.74 0)
+			(at 156.21 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1946,7 +1966,7 @@
 			)
 		)
 		(property "Value" "+3.3V"
-			(at 151.638 77.216 90)
+			(at 154.686 76.962 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1957,7 +1977,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 152.4 78.74 0)
+			(at 156.21 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1968,7 +1988,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 152.4 78.74 0)
+			(at 156.21 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1979,7 +1999,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
-			(at 152.4 78.74 0)
+			(at 156.21 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2032,7 +2052,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0.1uF"
+		(property "Value" "100nF"
 			(at 157.48 107.9562 0)
 			(show_name no)
 			(do_not_autoplace no)
