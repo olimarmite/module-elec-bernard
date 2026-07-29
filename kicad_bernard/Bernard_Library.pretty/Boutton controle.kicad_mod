@@ -1,0 +1,110 @@
+(footprint "Boutton controle"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 -8.9 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "a5e53b0d-6603-4888-b560-7dfecaa5ee49")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Value" "Boutton controle"
+		(at 0 9.8 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "982d37c1-3dff-449d-ba79-697d6ad031e3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5311e1b6-64eb-4af3-a176-eafedc3a8cd7")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "630e7117-9222-4371-9dd8-a9640962a675")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -6 -6)
+		(end 6 6)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "27cdcda8-482a-4840-8a73-023de546f06c")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 11.3 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "1c6bbf32-48ed-4e38-b140-0db9175fd474")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -6 -2.5)
+		(size 1 1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "f2898e25-983f-4571-8c99-fad0b63fb784")
+	)
+	(pad "2" smd roundrect
+		(at 6 -2.5)
+		(size 1.27 1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "6764cc2b-d6ad-4cb1-830a-20a7c3100a3b")
+	)
+	(pad "3" smd roundrect
+		(at -6 2.5)
+		(size 1.27 1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "d304179e-4cde-4953-b19b-cbf446824bbb")
+	)
+	(pad "4" smd roundrect
+		(at 6 2.5)
+		(size 1.27 1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "99386a8e-d26a-4a6f-b152-66469de5f8b8")
+	)
+	(embedded_fonts no)
+)
