@@ -455,7 +455,7 @@
         "uuid": "d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
       }
     ],
-    "used_designators": "U1,U5,U8,U11-12,#PWR1,#PWR5,#PWR27,#PWR40-42,#PWR47,#PWR49-51,#PWR56-59,#PWR69,#PWR71-72,#PWR75-107,#PWR113,#PWR119-139,D1-9,ICSP1-2,C1,C3,C29-42,C45-50,Lvl_shifter4-6,#FLG1-5,R3-4,R18-30,R32-36,SW1-2,Osc1-2",
+    "used_designators": "U1,U5,U8,U11-12,#PWR1,#PWR5,#PWR27,#PWR40-42,#PWR47,#PWR49-51,#PWR56-59,#PWR69,#PWR71-72,#PWR75-107,#PWR113,#PWR119-139,D1-9,ICSP1-2,C1,C3,C29-42,C45-50,Lvl_shifter4-6,#FLG1-5,R3-4,R18-30,R32-36,SW1-2,Osc1-2,Cff1,Cout1,Rpg1,Renb1,Rent1,Rfbt1,Rffb1,Rrt1",
     "variants": []
   },
   "sheets": [

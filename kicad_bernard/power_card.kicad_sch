@@ -2561,7 +2561,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "110117eb-8424-40ad-9ba1-5b791dbc2d03")
-		(property "Reference" "Renb"
+		(property "Reference" "Renb1"
 			(at 54.61 59.6899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2625,7 +2625,7 @@
 		(instances
 			(project "kicad_bernard"
 				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/3b378cb2-d4f3-4fb1-8461-f1054a82c8e2"
-					(reference "Renb")
+					(reference "Renb1")
 					(unit 1)
 				)
 			)
@@ -3037,7 +3037,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "635cd12e-7d6b-4239-9543-e1a5c7507a5d")
-		(property "Reference" "Rfbt"
+		(property "Reference" "Rfbt1"
 			(at 121.92 64.7699 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3101,7 +3101,7 @@
 		(instances
 			(project "kicad_bernard"
 				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/3b378cb2-d4f3-4fb1-8461-f1054a82c8e2"
-					(reference "Rfbt")
+					(reference "Rfbt1")
 					(unit 1)
 				)
 			)
@@ -3253,7 +3253,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "810ea61a-c8ac-4e81-8da5-68343d891fb1")
-		(property "Reference" "Cff"
+		(property "Reference" "Cff1"
 			(at 137.16 64.7699 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3318,7 +3318,7 @@
 		(instances
 			(project "kicad_bernard"
 				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/3b378cb2-d4f3-4fb1-8461-f1054a82c8e2"
-					(reference "Cff")
+					(reference "Cff1")
 					(unit 1)
 				)
 			)
@@ -3336,7 +3336,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "83dfaa61-a869-42f1-8350-b741e318b38d")
-		(property "Reference" "Rpg"
+		(property "Reference" "Rpg1"
 			(at 72.39 68.5799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3400,7 +3400,7 @@
 		(instances
 			(project "kicad_bernard"
 				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/3b378cb2-d4f3-4fb1-8461-f1054a82c8e2"
-					(reference "Rpg")
+					(reference "Rpg1")
 					(unit 1)
 				)
 			)
@@ -3583,7 +3583,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9d067aa5-4ce2-436d-9f59-b6c572364b17")
-		(property "Reference" "Rffb"
+		(property "Reference" "Rffb1"
 			(at 118.11 92.7099 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3647,7 +3647,7 @@
 		(instances
 			(project "kicad_bernard"
 				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/3b378cb2-d4f3-4fb1-8461-f1054a82c8e2"
-					(reference "Rffb")
+					(reference "Rffb1")
 					(unit 1)
 				)
 			)
@@ -3912,7 +3912,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b683f305-f361-4e12-8fc7-ec3377c5b628")
-		(property "Reference" "Rent"
+		(property "Reference" "Rent1"
 			(at 54.61 38.0999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3976,7 +3976,7 @@
 		(instances
 			(project "kicad_bernard"
 				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/3b378cb2-d4f3-4fb1-8461-f1054a82c8e2"
-					(reference "Rent")
+					(reference "Rent1")
 					(unit 1)
 				)
 			)
@@ -4553,7 +4553,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d97d86b4-fc9d-4c8f-801b-1d416cfe6295")
-		(property "Reference" "Cout"
+		(property "Reference" "Cout1"
 			(at 147.32 64.7699 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4618,7 +4618,7 @@
 		(instances
 			(project "kicad_bernard"
 				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/3b378cb2-d4f3-4fb1-8461-f1054a82c8e2"
-					(reference "Cout")
+					(reference "Cout1")
 					(unit 1)
 				)
 			)
@@ -4714,7 +4714,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e4dddb12-36f5-42ba-88d6-c02cd291df14")
-		(property "Reference" "Rrt"
+		(property "Reference" "Rrt1"
 			(at 72.39 91.4399 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4778,7 +4778,7 @@
 		(instances
 			(project "kicad_bernard"
 				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/3b378cb2-d4f3-4fb1-8461-f1054a82c8e2"
-					(reference "Rrt")
+					(reference "Rrt1")
 					(unit 1)
 				)
 			)

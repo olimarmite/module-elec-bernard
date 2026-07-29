@@ -1,0 +1,71 @@
+(footprint "CH340C"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 -10.8 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "cf6c74ff-4866-4c18-b9f4-614fe7ac403a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Value" "CH340C"
+		(at 0 8.9 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "89de68e2-d16b-4e1c-91b0-8e82209d4031")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "37b53176-b3eb-40d5-b449-6e382a74f039")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "476c31cc-af4d-489e-92c4-1e173c0a8de5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_text user "${REFERENCE}"
+		(at 0 10.4 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "19c6c6f5-d09b-4c6a-b697-3e0afff77f9b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(embedded_fonts no)
+)
