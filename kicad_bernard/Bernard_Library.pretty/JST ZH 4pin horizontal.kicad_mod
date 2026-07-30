@@ -1,4 +1,4 @@
-(footprint "JST ZH vertical"
+(footprint "JST ZH 4pin horizontal"
 	(version 20260206)
 	(generator "pcbnew")
 	(generator_version "10.0")
@@ -7,7 +7,7 @@
 		(at 0 -2.5 0)
 		(unlocked yes)
 		(layer "F.SilkS")
-		(uuid "350dfc9a-e325-40b7-8d38-5e8ab7d4464e")
+		(uuid "ada7b835-8035-4980-a372-21256527967a")
 		(effects
 			(font
 				(size 1 1)
@@ -15,11 +15,11 @@
 			)
 		)
 	)
-	(property "Value" "JST ZH vertical"
+	(property "Value" "JST ZH 4pin horizontal"
 		(at 0 -5.5 0)
 		(unlocked yes)
 		(layer "F.Fab")
-		(uuid "461a9de1-4948-4ec9-b71e-bdf679cd5e87")
+		(uuid "df83a624-639f-4b05-b846-091e76ed61f6")
 		(effects
 			(font
 				(size 1 1)
@@ -32,7 +32,7 @@
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "10e386fa-4eab-4859-93a0-826438088ddf")
+		(uuid "9782057d-d9ab-4008-aeec-6912dbb400af")
 		(effects
 			(font
 				(size 1 1)
@@ -45,7 +45,7 @@
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "f5a5a2e1-ebd4-42fd-9bfe-cdb8bd8d85d6")
+		(uuid "70dded44-2ac2-4f5a-a636-df09a7695432")
 		(effects
 			(font
 				(size 1 1)
@@ -56,54 +56,76 @@
 	(attr smd)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_rect
-		(start -3.75 -1.3)
-		(end 3.75 2.2)
+		(start -3.75 -1.4)
+		(end 3.75 4.6)
 		(stroke
 			(width 0.1)
 			(type solid)
 		)
 		(fill no)
 		(layer "F.SilkS")
-		(uuid "f883d40f-80ff-4048-af98-6f76edf31bf2")
+		(uuid "a6ede550-0a26-49a8-865d-7a1dcc11dfc7")
 	)
 	(fp_rect
-		(start -3.75 -0.5)
-		(end -3.5 0.5)
+		(start -2.5 2.25)
+		(end -2 4.5)
 		(stroke
 			(width 0.1)
 			(type default)
 		)
 		(fill no)
 		(layer "F.SilkS")
-		(uuid "b9e61326-98de-45c0-9033-498651b0e903")
+		(uuid "b7c23d0f-c50c-42bf-9e96-c21440b73d49")
 	)
 	(fp_rect
-		(start 3.5 -0.5)
-		(end 3.75 0.5)
+		(start -1 2.25)
+		(end -0.5 4.5)
 		(stroke
 			(width 0.1)
 			(type default)
 		)
 		(fill no)
 		(layer "F.SilkS")
-		(uuid "60f61e0e-e867-4baa-8412-f0083415344e")
+		(uuid "f11ad35b-4645-4b0d-b9e4-c34d9310f3c4")
+	)
+	(fp_rect
+		(start 0.5 2.25)
+		(end 1 4.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "1a6bf441-312c-41e5-822e-8a3cddfc3e70")
+	)
+	(fp_rect
+		(start 2 2.25)
+		(end 2.5 4.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "94b1a743-572b-47b4-bc85-9eee7eaf525b")
 	)
 	(fp_rect
 		(start -4.5 -2)
-		(end 4.5 3)
+		(end 4.5 5.5)
 		(stroke
 			(width 0.05)
 			(type default)
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "721f741a-7fa4-419c-97b4-99ac6af3844c")
+		(uuid "ec06b0c6-aa62-4d62-9d93-9b4733aa944d")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 -4 0)
 		(unlocked yes)
 		(layer "F.Fab")
-		(uuid "f814d2da-7561-4b42-8aaa-3f78dfe8e542")
+		(uuid "41e28d59-8823-40ad-ad91-09196bcb3332")
 		(effects
 			(font
 				(size 1 1)
@@ -114,35 +136,35 @@
 	(pad "1" thru_hole roundrect
 		(at -2.25 0)
 		(size 1.27 1.27)
-		(drill 0.6)
+		(drill 0.73)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(roundrect_rratio 0.15)
-		(uuid "7497c2eb-4100-42b3-84e7-d78999f72291")
+		(uuid "efe0ee3c-3a31-4727-be13-37b00827a87a")
 	)
 	(pad "2" thru_hole circle
 		(at -0.75 0)
 		(size 1.27 1.27)
-		(drill 0.6)
+		(drill 0.73)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "5188edd6-5b32-44bc-bef0-bc8e334bd3c7")
+		(uuid "08ae74fe-a27e-4a48-9654-b618cf69c9df")
 	)
 	(pad "3" thru_hole circle
 		(at 0.75 0)
 		(size 1.27 1.27)
-		(drill 0.6)
+		(drill 0.73)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "a1867cd2-388a-4812-88f1-ecb8d79e4854")
+		(uuid "9eef3118-c7fd-4c02-acdd-8e1bbdf81bb8")
 	)
 	(pad "4" thru_hole circle
 		(at 2.25 0)
 		(size 1.27 1.27)
-		(drill 0.6)
+		(drill 0.73)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "306c56e2-c22b-4407-baee-64cdbd79958d")
+		(uuid "9aaeddf5-aecd-4438-aa1a-b85de4715409")
 	)
 	(embedded_fonts no)
 )
