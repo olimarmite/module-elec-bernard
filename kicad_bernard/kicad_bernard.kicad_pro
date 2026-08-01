@@ -39,9 +39,9 @@
         "other_text_thickness": 0.15,
         "other_text_upright": false,
         "pads": {
-          "drill": 0.8,
-          "height": 1.27,
-          "width": 1.27
+          "drill": 0.0,
+          "height": 1.5,
+          "width": 0.25
         },
         "silk_line_width": 0.1,
         "silk_text_italic": false,
@@ -534,7 +534,7 @@
         "clearance": 0.2,
         "name": "24V",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 0,
+        "priority": 1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 1.0,
         "tuning_profile": "",
@@ -545,7 +545,7 @@
         "clearance": 0.2,
         "name": "3.3V",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 2,
+        "priority": 3,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.4,
         "tuning_profile": "",
@@ -556,12 +556,23 @@
         "clearance": 0.2,
         "name": "5V",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 1,
+        "priority": 2,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.6,
         "tuning_profile": "",
-        "via_diameter": 0.8,
-        "via_drill": 0.4
+        "via_diameter": 1.0,
+        "via_drill": 0.5
+      },
+      {
+        "clearance": 0.2,
+        "name": "5V_mcu",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.3,
+        "tuning_profile": "",
+        "via_diameter": 0.5,
+        "via_drill": 0.5
       }
     ],
     "meta": {
@@ -572,15 +583,19 @@
     "netclass_patterns": [
       {
         "netclass": "3.3V",
-        "pattern": "3.3V"
+        "pattern": "+3.3V"
       },
       {
         "netclass": "5V",
-        "pattern": "5V"
+        "pattern": "+5V"
       },
       {
         "netclass": "24V",
-        "pattern": "24V"
+        "pattern": "+24V"
+      },
+      {
+        "netclass": "5V_mcu",
+        "pattern": "+5V_mcu"
       }
     ]
   },
@@ -761,7 +776,7 @@
         "uuid": "d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
       }
     ],
-    "used_designators": "Rrt1,#PWR1,#PWR5,#PWR27,#PWR40-42,#PWR47,#PWR49-51,#PWR56-59,#PWR69,#PWR71-72,#PWR75-107,#PWR113,#PWR119-139,Rffb1,Lvl_shifter4-6,#FLG1-5,R3-4,R18-30,R32-38,Cout1,Cff1,Rfbt1,Renb1,Rpg1,Osc1-2,SW1-2,C1,C3,C29-42,C45-50,ICSP1-2,D1-9,U1,U5,U8,U11-12,Rent1",
+    "used_designators": "Cff1,Cout1,Rfbt1,Rffb1,3.3V_bonus1-2,R3-4,R18-30,R32-36,#FLG1-5,Rrt1,Rent1,Renb1,Rpg1,Osc1-2,SW1-2,#PWR1,#PWR5,#PWR27,#PWR40-42,#PWR44,#PWR47,#PWR49-51,#PWR56-59,#PWR62,#PWR67-69,#PWR71-72,#PWR75-107,#PWR113,#PWR119-147,P1*1-3,U1,U5,U8,U11-12,D1-9,ICSP1-2,C1,C3,C29-42,C45-53,PH1-3,Lvl_shifter4-6,J6-7,P_1*1-2,H1,PH_1*8_#1-3,PH_1*8_1-2,PH_1*7_1,+5V1-2,PH_1*10_1,PH_1*9_1,AT42QT1",
     "variants": []
   },
   "sheets": [

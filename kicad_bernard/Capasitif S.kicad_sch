@@ -785,7 +785,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "626b1a02-d209-46a4-b425-25199e360821")
-		(property "Reference" "AT42QT"
+		(property "Reference" "AT42QT1"
 			(at 95.25 62.23 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -859,7 +859,7 @@
 		(instances
 			(project "kicad_bernard"
 				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/fc5d767d-16c2-4dfd-9613-327ede02481a"
-					(reference "AT42QT")
+					(reference "AT42QT1")
 					(unit 1)
 				)
 			)
