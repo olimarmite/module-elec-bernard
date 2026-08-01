@@ -1329,6 +1329,17 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "Plus d'info sur le choix des resistances"
+		(exclude_from_sim no)
+		(at 164.338 67.818 0)
+		(effects
+			(font
+				(size 0.762 0.762)
+			)
+			(href "https://github.com/olimarmite/module-elec-bernard/wiki/Choix-resistance-pour-pin-Rset-du-MAX7219")
+		)
+		(uuid "28d1b1d7-70a2-4db1-bcd3-ed1a45395cdd")
+	)
 	(junction
 		(at 175.26 76.2)
 		(diameter 0)
@@ -1509,6 +1520,16 @@
 	)
 	(wire
 		(pts
+			(xy 82.55 76.2) (xy 83.82 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "260b9627-e663-4b86-948d-7efa45d8b335")
+	)
+	(wire
+		(pts
 			(xy 116.84 99.06) (xy 104.14 99.06)
 		)
 		(stroke
@@ -1636,6 +1657,16 @@
 			(type default)
 		)
 		(uuid "3884e8db-a293-498f-ba03-f9e0f5d4fce7")
+	)
+	(wire
+		(pts
+			(xy 153.67 81.28) (xy 165.1 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "38895e03-bb8d-47ca-87d3-cece3b33a53c")
 	)
 	(wire
 		(pts
@@ -1899,16 +1930,6 @@
 	)
 	(wire
 		(pts
-			(xy 83.82 76.2) (xy 83.82 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7831cc27-947a-4f03-88bd-4be133282abb")
-	)
-	(wire
-		(pts
 			(xy 219.71 123.19) (xy 219.71 114.3)
 		)
 		(stroke
@@ -2129,6 +2150,16 @@
 	)
 	(wire
 		(pts
+			(xy 72.39 76.2) (xy 74.93 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "991412ac-c95c-4590-a97a-6cbb2c7c31f9")
+	)
+	(wire
+		(pts
 			(xy 212.09 81.28) (xy 212.09 86.36)
 		)
 		(stroke
@@ -2199,7 +2230,7 @@
 	)
 	(wire
 		(pts
-			(xy 165.1 76.2) (xy 165.1 81.28)
+			(xy 153.67 76.2) (xy 153.67 81.28)
 		)
 		(stroke
 			(width 0)
@@ -2289,6 +2320,16 @@
 	)
 	(wire
 		(pts
+			(xy 72.39 76.2) (xy 72.39 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b20fd0d7-a3c8-4fec-91bc-f0c26ca53fd6")
+	)
+	(wire
+		(pts
 			(xy 189.23 123.19) (xy 219.71 123.19)
 		)
 		(stroke
@@ -2296,6 +2337,16 @@
 			(type default)
 		)
 		(uuid "b33dadfa-446e-492a-a7a2-dc36d0e66e7e")
+	)
+	(wire
+		(pts
+			(xy 163.83 76.2) (xy 165.1 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b3bd5472-ec49-4382-a696-03b62b897543")
 	)
 	(wire
 		(pts
@@ -2639,6 +2690,16 @@
 	)
 	(wire
 		(pts
+			(xy 153.67 76.2) (xy 156.21 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eb000b83-3f69-4a8c-8caf-5035c52b171c")
+	)
+	(wire
+		(pts
 			(xy 115.57 96.52) (xy 104.14 96.52)
 		)
 		(stroke
@@ -2676,6 +2737,16 @@
 			(type default)
 		)
 		(uuid "f0b0e614-bf46-47de-b023-5d001786bf6e")
+	)
+	(wire
+		(pts
+			(xy 72.39 81.28) (xy 83.82 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f1dda411-7018-4d10-8107-263627f6a5d3")
 	)
 	(wire
 		(pts
@@ -3442,6 +3513,86 @@
 	)
 	(symbol
 		(lib_id "Device:R")
+		(at 78.74 76.2 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "aff3143c-09e6-4142-a443-189f0ee9a02d")
+		(property "Reference" "R38"
+			(at 78.74 69.85 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10KΩ"
+			(at 78.74 72.39 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 78.74 77.978 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 78.74 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 78.74 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "f74b2cae-1e3e-42a5-b113-895d436835c8")
+		)
+		(pin "1"
+			(uuid "113fbc47-7cec-4663-8b7c-6861ed5e1fa7")
+		)
+		(instances
+			(project "kicad_bernard"
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/149e8e90-7130-4981-9b47-226cb4cd988b/0fdd2860-0964-4d3d-b9e2-ba1d0e65a5f8"
+					(reference "R38")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
 		(at 87.63 76.2 90)
 		(unit 1)
 		(body_style 1)
@@ -3554,7 +3705,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:8x8 led matrix"
 			(at 210.82 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -3678,7 +3829,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:8x8 led matrix"
 			(at 129.54 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -3841,6 +3992,86 @@
 			(project "kicad_bernard"
 				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/149e8e90-7130-4981-9b47-226cb4cd988b/0fdd2860-0964-4d3d-b9e2-ba1d0e65a5f8"
 					(reference "#PWR063")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 160.02 76.2 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "df0758b2-f04a-4df7-964e-ce9c70ba4b67")
+		(property "Reference" "R37"
+			(at 160.02 69.85 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10KΩ"
+			(at 160.02 72.39 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 160.02 77.978 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 160.02 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 160.02 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "f93dae04-f105-4de5-b8cb-261216679a10")
+		)
+		(pin "1"
+			(uuid "2b9b8564-de7f-47c4-9103-98bbe5c62b9e")
+		)
+		(instances
+			(project "kicad_bernard"
+				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/149e8e90-7130-4981-9b47-226cb4cd988b/0fdd2860-0964-4d3d-b9e2-ba1d0e65a5f8"
+					(reference "R37")
 					(unit 1)
 				)
 			)
