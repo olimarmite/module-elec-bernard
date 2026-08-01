@@ -1198,7 +1198,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:Capacitor 0603"
 			(at 102.5652 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -1355,7 +1355,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:R_0603"
 			(at 93.98 86.868 90)
 			(hide yes)
 			(show_name no)
@@ -1592,7 +1592,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:Capacitor 0603"
 			(at 167.3352 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -1673,7 +1673,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:R_0603"
 			(at 113.792 74.93 90)
 			(hide yes)
 			(show_name no)
@@ -1752,7 +1752,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:R_0603"
 			(at 124.46 86.868 90)
 			(hide yes)
 			(show_name no)
@@ -1833,7 +1833,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:R_0603"
 			(at 83.312 74.93 90)
 			(hide yes)
 			(show_name no)
@@ -1915,7 +1915,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:Boutton controle"
 			(at 120.65 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -1996,7 +1996,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:R_0603"
 			(at 148.082 74.93 90)
 			(hide yes)
 			(show_name no)
@@ -2156,7 +2156,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:Boutton controle"
 			(at 90.17 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -2238,7 +2238,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:Boutton controle"
 			(at 154.94 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -2317,7 +2317,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:R_0603"
 			(at 158.75 86.868 90)
 			(hide yes)
 			(show_name no)
@@ -2710,7 +2710,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:Capacitor 0603"
 			(at 133.0452 95.25 0)
 			(hide yes)
 			(show_name no)
