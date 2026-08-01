@@ -2155,6 +2155,16 @@
 	)
 	(wire
 		(pts
+			(xy 132.08 161.29) (xy 142.24 161.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3960fc84-553d-4ed3-bb13-ef3418f3e637")
+	)
+	(wire
+		(pts
 			(xy 92.71 111.76) (xy 92.71 127)
 		)
 		(stroke
@@ -2352,16 +2362,6 @@
 			(type default)
 		)
 		(uuid "846f042c-2f16-4480-8f03-e4ca356a17c6")
-	)
-	(wire
-		(pts
-			(xy 142.24 161.29) (xy 132.08 161.29)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "861b9e4e-eabc-461e-96f2-5a0cd7d8693e")
 	)
 	(wire
 		(pts
@@ -3445,7 +3445,8 @@
 	)
 	(symbol
 		(lib_id "Connector:Conn_01x06_Socket")
-		(at 147.32 166.37 0)
+		(at 147.32 168.91 0)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3455,7 +3456,7 @@
 		(dnp no)
 		(uuid "56d70321-57a7-4e7f-856e-011fdd613e53")
 		(property "Reference" "J2"
-			(at 148.59 166.3699 0)
+			(at 148.59 168.9101 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3466,7 +3467,7 @@
 			)
 		)
 		(property "Value" "Conn_01x06_Socket"
-			(at 148.59 168.9099 0)
+			(at 148.59 166.3701 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3477,7 +3478,7 @@
 			)
 		)
 		(property "Footprint" "Connector_JST:JST_ZH_B6B-ZR_1x06_P1.50mm_Vertical"
-			(at 147.32 166.37 0)
+			(at 147.32 168.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3488,7 +3489,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 147.32 166.37 0)
+			(at 147.32 168.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3499,7 +3500,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x06, script generated"
-			(at 147.32 166.37 0)
+			(at 147.32 168.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
