@@ -5,7 +5,7 @@
 	(uuid "fc847bb3-f125-471b-bfd2-4e0a413aac0e")
 	(paper "A4")
 	(lib_symbols
-		(symbol "Connector:USB_C_Receptacle_USB2.0_14P"
+		(symbol "Connector:USB_C_Receptacle_USB2.0_16P"
 			(pin_names
 				(offset 1.016)
 			)
@@ -24,7 +24,7 @@
 					)
 				)
 			)
-			(property "Value" "USB_C_Receptacle_USB2.0_14P"
+			(property "Value" "USB_C_Receptacle_USB2.0_16P"
 				(at 0 19.685 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -56,7 +56,7 @@
 					)
 				)
 			)
-			(property "Description" "USB 2.0-only 14P Type-C Receptacle connector"
+			(property "Description" "USB 2.0-only 16P Type-C Receptacle connector"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -89,7 +89,7 @@
 					)
 				)
 			)
-			(symbol "USB_C_Receptacle_USB2.0_14P_0_0"
+			(symbol "USB_C_Receptacle_USB2.0_16P_0_0"
 				(rectangle
 					(start -0.254 -17.78)
 					(end 0.254 -16.764)
@@ -178,8 +178,30 @@
 						(type none)
 					)
 				)
+				(rectangle
+					(start 10.16 -12.446)
+					(end 9.144 -12.954)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 10.16 -14.986)
+					(end 9.144 -15.494)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
 			)
-			(symbol "USB_C_Receptacle_USB2.0_14P_0_1"
+			(symbol "USB_C_Receptacle_USB2.0_16P_0_1"
 				(rectangle
 					(start -10.16 17.78)
 					(end 10.16 -17.78)
@@ -380,7 +402,7 @@
 					)
 				)
 			)
-			(symbol "USB_C_Receptacle_USB2.0_14P_1_1"
+			(symbol "USB_C_Receptacle_USB2.0_16P_1_1"
 				(pin passive line
 					(at 0 -22.86 90)
 					(length 5.08)
@@ -464,6 +486,24 @@
 						)
 					)
 					(number "A7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 15.24 -12.7 180)
+					(length 5.08)
+					(name "SBU1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -594,6 +634,24 @@
 						)
 					)
 					(number "B7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 15.24 -15.24 180)
+					(length 5.08)
+					(name "SBU2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1979,6 +2037,10 @@
 		(uuid "1de2397c-5bb0-4531-8bef-b9acf0c89df1")
 	)
 	(no_connect
+		(at 62.23 100.33)
+		(uuid "26fbc8bc-ef6c-4969-9cfc-3d9d30c1adbc")
+	)
+	(no_connect
 		(at 116.84 92.71)
 		(uuid "44544d63-d171-4679-8498-4c55ba0d407b")
 	)
@@ -1997,6 +2059,10 @@
 	(no_connect
 		(at 62.23 69.85)
 		(uuid "98c0d038-ff53-46d8-b644-131758b408e4")
+	)
+	(no_connect
+		(at 62.23 97.79)
+		(uuid "d351f629-e472-4cf8-a281-dcc52de55449")
 	)
 	(no_connect
 		(at 96.52 80.01)
@@ -2339,7 +2405,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:Debug Led"
 			(at 149.86 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -2432,7 +2498,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:Debug Led"
 			(at 134.62 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -2679,7 +2745,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:R_0603"
 			(at 66.04 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -2759,7 +2825,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:R_0603"
 			(at 66.04 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -2839,7 +2905,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:Capacitor 0603"
 			(at 113.03 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -2921,7 +2987,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:Capacitor 0603"
 			(at 93.98 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -3081,7 +3147,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:R_0603"
 			(at 148.082 53.34 90)
 			(hide yes)
 			(show_name no)
@@ -3241,7 +3307,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"
+		(property "Footprint" "Bernard_Library:CH340C_"
 			(at 88.138 57.404 0)
 			(hide yes)
 			(show_name no)
@@ -3759,7 +3825,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:R_0603"
 			(at 132.842 53.34 90)
 			(hide yes)
 			(show_name no)
@@ -3886,7 +3952,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:USB_C_Receptacle_USB2.0_14P")
+		(lib_id "Connector:USB_C_Receptacle_USB2.0_16P")
 		(at 46.99 85.09 0)
 		(unit 1)
 		(body_style 1)
@@ -3895,8 +3961,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "de9b5fb6-0fbe-4ba6-b646-ecf0548fe6c2")
-		(property "Reference" "J1"
+		(fields_autoplaced yes)
+		(uuid "f109b06c-56a4-4866-80e3-e5f15de69859")
+		(property "Reference" "J6"
 			(at 46.99 62.23 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3906,8 +3973,8 @@
 				)
 			)
 		)
-		(property "Value" "USB_C_Receptacle_USB2.0_14P"
-			(at 42.418 65.278 0)
+		(property "Value" "USB_C_Receptacle_USB2.0_16P"
+			(at 46.99 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3916,7 +3983,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:type-C female 16pin"
 			(at 50.8 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -3928,7 +3995,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.usb.org/sites/default/files/documents/usb_type-c.zip"
-			(at 56.642 78.486 0)
+			(at 50.8 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3938,8 +4005,8 @@
 				)
 			)
 		)
-		(property "Description" "USB 2.0-only 14P Type-C Receptacle connector"
-			(at 58.42 77.47 0)
+		(property "Description" "USB 2.0-only 16P Type-C Receptacle connector"
+			(at 46.99 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3948,56 +4015,62 @@
 					(size 1.27 1.27)
 				)
 			)
-		)
-		(pin "A7"
-			(uuid "54f9ef0d-b2e8-461a-b77d-fc15ae72e5fe")
-		)
-		(pin "B1"
-			(uuid "ddb7082f-2dfa-4d48-80bb-1422f4aba60a")
-		)
-		(pin "A4"
-			(uuid "5a4b9c77-f8db-42f6-8eab-24abcb9cbab0")
-		)
-		(pin "A6"
-			(uuid "4fa86189-583a-4f86-943b-4ccfb3873a65")
-		)
-		(pin "A1"
-			(uuid "680b359c-47c1-4e10-bd04-9a1a69d991f6")
-		)
-		(pin "B4"
-			(uuid "1d7b42ff-b0b4-41bc-9c42-0e7913c83dd4")
-		)
-		(pin "B9"
-			(uuid "6981df47-05d6-476e-b71e-0d8317fd9c38")
-		)
-		(pin "A5"
-			(uuid "d3257ed2-b84c-4b85-a363-626ef606d13b")
-		)
-		(pin "A9"
-			(uuid "99e0a5d4-8a7c-4a7c-bae4-f5b9bd0240c2")
-		)
-		(pin "A12"
-			(uuid "1a169be4-25de-49c0-9ffe-8eaaef8e4d05")
-		)
-		(pin "B5"
-			(uuid "9c13b6cf-1608-4746-8bcd-cef7a9a88435")
-		)
-		(pin "B6"
-			(uuid "5b0030b4-2098-4191-b908-ef8c2e0760da")
 		)
 		(pin "B7"
-			(uuid "69338954-9cad-4a29-b2c4-10b68fb180a1")
+			(uuid "03c8f064-1037-4598-87a8-aabcf09399d5")
 		)
 		(pin "B12"
-			(uuid "5375de3d-c31a-4545-8edd-1b8ee8900a8d")
+			(uuid "9b6b660b-ee0d-472d-a31a-4b6f8eae37f6")
+		)
+		(pin "B6"
+			(uuid "40151ed8-1f66-4c37-be91-e09e36275a08")
+		)
+		(pin "B9"
+			(uuid "4890eafb-7659-43c6-ad6f-e093fbdb4bf2")
 		)
 		(pin "SH"
-			(uuid "c2f50342-0945-4df2-8339-785adc06cac3")
+			(uuid "77b14edb-438d-459a-86af-bd20cf834b56")
+		)
+		(pin "B8"
+			(uuid "ea06a7e1-8166-4b5f-aa46-a5be74ca8da7")
+		)
+		(pin "A7"
+			(uuid "3ec9915d-7c8c-42ec-9f00-eeabff33a61a")
+		)
+		(pin "B5"
+			(uuid "e0b5a274-3b2d-4f9b-a8e9-80b3861cafab")
+		)
+		(pin "B4"
+			(uuid "b20da1c0-1448-46ce-a78e-ee4dfeb93405")
+		)
+		(pin "A6"
+			(uuid "cb88de47-7374-42b5-ac4f-7e1044d399f2")
+		)
+		(pin "A5"
+			(uuid "4f9f1797-0312-4d15-bd9c-ac22cbddb5c4")
+		)
+		(pin "A9"
+			(uuid "bda9fcb6-e82a-4529-9e6c-8645527495ba")
+		)
+		(pin "B1"
+			(uuid "c8112c44-d627-4943-bb5d-a7924ee9ed3a")
+		)
+		(pin "A1"
+			(uuid "3e41edd1-330e-450e-8398-4030166ba1f5")
+		)
+		(pin "A8"
+			(uuid "de482f62-077e-4639-a892-9264faba5cd7")
+		)
+		(pin "A12"
+			(uuid "d721dd11-e388-4748-ac55-8f4fc3fed45e")
+		)
+		(pin "A4"
+			(uuid "40288856-f7da-408e-95e0-02088432efc3")
 		)
 		(instances
 			(project "kicad_bernard"
 				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc/424a0ea4-dcbb-4856-84c7-5ef2ca30d56b"
-					(reference "J1")
+					(reference "J6")
 					(unit 1)
 				)
 			)

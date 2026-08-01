@@ -3314,7 +3314,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:R_0603"
 			(at 168.91 77.978 90)
 			(hide yes)
 			(show_name no)
@@ -3472,7 +3472,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:R_0603"
 			(at 87.63 77.978 90)
 			(hide yes)
 			(show_name no)

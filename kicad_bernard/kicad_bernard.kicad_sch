@@ -8303,7 +8303,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:R_0603"
 			(at 241.808 137.16 90)
 			(hide yes)
 			(show_name no)
@@ -8633,7 +8633,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:Debug Led"
 			(at 218.44 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -8724,7 +8724,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:Capacitor 0603"
 			(at 134.62 35.8648 0)
 			(hide yes)
 			(show_name no)
@@ -8885,7 +8885,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_QFP:TQFP-100_14x14mm_P0.5mm"
+		(property "Footprint" "Bernard_Library:ATmega2560"
 			(at 59.69 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -9260,7 +9260,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:Capacitor 0603"
 			(at 20.32 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -9459,7 +9459,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:R_0603"
 			(at 216.662 40.64 90)
 			(hide yes)
 			(show_name no)
@@ -9540,7 +9540,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:PinHeader_1x11_2.54mm"
 			(at 231.14 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -9804,7 +9804,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-223-3_TabPin2"
+		(property "Footprint" "Bernard_Library:LDO 5V to 3.3V"
 			(at 256.54 53.086 0)
 			(hide yes)
 			(show_name no)
@@ -9968,7 +9968,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:Capacitor 0603"
 			(at 20.32 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -10288,7 +10288,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:PinHeader_1x8_2.54mm"
 			(at 173.99 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -10385,7 +10385,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:PinHeader_1x9_2.54mm"
 			(at 107.95 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -10566,7 +10566,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:Capacitor 0603"
 			(at 274.0152 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -10804,7 +10804,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:Capacitor 0603"
 			(at 204.1652 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -10883,7 +10883,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:R_0603"
 			(at 110.49 121.158 90)
 			(hide yes)
 			(show_name no)
@@ -10965,7 +10965,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:Capacitor 0603"
 			(at 191.4652 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -11125,7 +11125,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:R_0603"
 			(at 216.408 137.16 90)
 			(hide yes)
 			(show_name no)
@@ -11285,7 +11285,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:Capacitor 0603"
 			(at 240.9952 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -11445,7 +11445,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:R_0603"
 			(at 14.732 111.76 90)
 			(hide yes)
 			(show_name no)
@@ -11527,7 +11527,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:R_0603"
 			(at 150.622 27.94 90)
 			(hide yes)
 			(show_name no)
@@ -11765,7 +11765,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:PinHeader_1x10_2.54mm"
 			(at 123.19 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -12262,7 +12262,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:Capacitor 0603"
 			(at 25.4 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -12341,7 +12341,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:Crystal"
 			(at 27.94 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -12427,7 +12427,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:PinHeader_1x8_2.54mm"
 			(at 133.35 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -12917,7 +12917,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:Capacitor 0603"
 			(at 153.3652 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -12999,7 +12999,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:R_0603"
 			(at 240.03 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -13332,7 +13332,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:Debug Led"
 			(at 16.51 102.87 0)
 			(hide yes)
 			(show_name no)
