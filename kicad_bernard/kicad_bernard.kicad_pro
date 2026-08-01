@@ -761,7 +761,7 @@
         "uuid": "d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
       }
     ],
-    "used_designators": "U1,U5,U8,U11-12,D1-9,Cff1,ICSP1-2,C1,C3,C29-42,C45-50,Renb1,Osc1-2,#FLG1-5,Rrt1,Rffb1,Rfbt1,Cout1,Rpg1,SW1-2,Rent1,#PWR1,#PWR5,#PWR27,#PWR40-42,#PWR47,#PWR49-51,#PWR56-59,#PWR69,#PWR71-72,#PWR75-107,#PWR113,#PWR119-139,R3-4,R18-30,R32-36,Lvl_shifter4-6",
+    "used_designators": "ICSP1-2,D1-9,U1,U5,U8,U11-12,Rpg1,SW1-2,#FLG1-5,Osc1-2,Renb1,Cff1,C1,C3,C29-42,C45-50,Rent1,Cout1,Rffb1,Rrt1,Rfbt1,Lvl_shifter4-6,R3-4,R18-30,R32-38,#PWR1,#PWR5,#PWR27,#PWR40-42,#PWR47,#PWR49-51,#PWR56-59,#PWR69,#PWR71-72,#PWR75-107,#PWR113,#PWR119-139",
     "variants": []
   },
   "sheets": [
@@ -806,12 +806,12 @@
       "level_shifter_with_capacitors1"
     ],
     [
-      "3b378cb2-d4f3-4fb1-8461-f1054a82c8e2",
-      "power_card"
-    ],
-    [
       "fc5d767d-16c2-4dfd-9613-327ede02481a",
       "Capasitif S"
+    ],
+    [
+      "3b378cb2-d4f3-4fb1-8461-f1054a82c8e2",
+      "power_card"
     ]
   ],
   "text_variables": {},
