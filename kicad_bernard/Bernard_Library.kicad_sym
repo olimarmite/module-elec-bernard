@@ -4331,7 +4331,7 @@
 				)
 			)
 			(pin input line
-				(at 13.97 -6.35 180)
+				(at 13.97 -8.89 180)
 				(length 2.54)
 				(name "SEG_B"
 					(effects
@@ -4349,7 +4349,7 @@
 				)
 			)
 			(pin input line
-				(at 13.97 -3.81 180)
+				(at 13.97 -6.35 180)
 				(length 2.54)
 				(name "SEG_C"
 					(effects
@@ -4385,7 +4385,7 @@
 				)
 			)
 			(pin input line
-				(at 13.97 1.27 180)
+				(at 13.97 -1.27 180)
 				(length 2.54)
 				(name "SEG_E"
 					(effects
@@ -4457,7 +4457,7 @@
 				)
 			)
 			(pin input line
-				(at 13.97 -1.27 180)
+				(at 13.97 -3.81 180)
 				(length 2.54)
 				(name "SEG_D"
 					(effects
@@ -4475,7 +4475,7 @@
 				)
 			)
 			(pin input line
-				(at 13.97 3.81 180)
+				(at 13.97 1.27 180)
 				(length 2.54)
 				(name "SEG_F"
 					(effects
@@ -4511,7 +4511,7 @@
 				)
 			)
 			(pin input line
-				(at 13.97 -8.89 180)
+				(at 13.97 8.89 180)
 				(length 2.54)
 				(name "SEG_A"
 					(effects
@@ -4547,7 +4547,7 @@
 				)
 			)
 			(pin input line
-				(at 13.97 6.35 180)
+				(at 13.97 3.81 180)
 				(length 2.54)
 				(name "SEG_G"
 					(effects
@@ -4565,7 +4565,7 @@
 				)
 			)
 			(pin input line
-				(at 13.97 8.89 180)
+				(at 13.97 6.35 180)
 				(length 2.54)
 				(name "SEG_DP"
 					(effects
