@@ -1584,7 +1584,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:Lvl_shifter_ti"
 			(at 143.51 90.17 0)
 			(hide yes)
 			(show_name no)
