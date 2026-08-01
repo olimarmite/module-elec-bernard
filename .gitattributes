@@ -1,0 +1,13 @@
+# Normalize line endings for KiCad text-based files so that saves from
+# different OS/editors don't cause spurious full-file conflicts.
+*.kicad_sch text eol=lf
+*.kicad_pcb text eol=lf
+*.kicad_pro text eol=lf
+*.kicad_mod text eol=lf
+*.kicad_sym text eol=lf
+*.kicad_dru text eol=lf
+*.kicad_prl text eol=lf
+sym-lib-table text eol=lf
+fp-lib-table text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
