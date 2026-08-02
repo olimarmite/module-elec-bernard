@@ -24,4 +24,5 @@ fp-info-cache
 *.dsn
 *.ses
 /kicad_bernard/.history
+/kicad_led_matrix/.history
 *.lck
