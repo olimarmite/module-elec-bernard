@@ -776,7 +776,7 @@
         "uuid": "d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
       }
     ],
-    "used_designators": "Cff1,Cout1,Rfbt1,Rffb1,3.3V_bonus1-2,R3-4,R18-30,R32-36,#FLG1-5,Rrt1,Rent1,Renb1,Rpg1,Osc1-2,SW1-2,#PWR1,#PWR5,#PWR27,#PWR40-42,#PWR44,#PWR47,#PWR49-51,#PWR56-59,#PWR62,#PWR67-69,#PWR71-72,#PWR75-107,#PWR113,#PWR119-147,P1*1-3,U1,U5,U8,U11-12,D1-9,ICSP1-2,C1,C3,C29-42,C45-53,PH1-3,Lvl_shifter4-6,J6-7,P_1*1-2,H1,PH_1*8_#1-3,PH_1*8_1-2,PH_1*7_1,+5V1-2,PH_1*10_1,PH_1*9_1,AT42QT1",
+    "used_designators": "Cff1,Cout1,Rfbt1,Rffb1,3.3V_bonus1-2,R3-4,R18-36,#FLG1-5,Rrt1,Rent1,Renb1,Rpg1,Osc1-2,SW1-2,#PWR1,#PWR5,#PWR27,#PWR40-42,#PWR44,#PWR47,#PWR49-51,#PWR56-59,#PWR62,#PWR67-69,#PWR71-72,#PWR75-107,#PWR113,#PWR119-148,P1*1-3,U1,U5,U8,U11-12,D1-9,ICSP1-2,C1,C3,C29-42,C45-53,PH1-3,Lvl_shifter4-6,J1,J6-11,P_1*1-2,H1,PH_1*8_#1-3,PH_1*8_1-2,PH_1*7_1,+5V1-2,PH_1*10_1,PH_1*9_1,AT42QT1",
     "variants": []
   },
   "sheets": [
@@ -818,7 +818,7 @@
     ],
     [
       "d3a738fb-7ec5-4455-9094-5dc215c65755",
-      "level_shifter_with_capacitors1"
+      "level_shifter_with_capacitors1_M"
     ],
     [
       "fc5d767d-16c2-4dfd-9613-327ede02481a",
