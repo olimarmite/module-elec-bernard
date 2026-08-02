@@ -528,6 +528,7 @@
       "netlist": "",
       "plot": "",
       "specctra_dsn": "",
+      "step": "",
       "vrml": ""
     },
     "page_layout_descr_file": ""
@@ -650,7 +651,7 @@
         "uuid": "f67f9c36-d906-4959-928d-c99ec0335e82"
       }
     ],
-    "used_designators": "H1-4,#FLG1-4,J1-3,U9-10,R10,R17,R37-38,M1-2,#PWR1-8,#PWR63-66",
+    "used_designators": "H1-4,#FLG1-4,J1-3,R10,R17,R37-38,U9-10,M1-2,#PWR1-8,#PWR63-66,C1",
     "variants": []
   },
   "sheets": [
