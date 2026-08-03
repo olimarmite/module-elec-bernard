@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "Bernard_Library") (type "KiCad") (uri "/home/vchakhno/Documents/module_elec/design/kicad_bernard/Bernard_Library.pretty") (options "") (descr ""))
+)
