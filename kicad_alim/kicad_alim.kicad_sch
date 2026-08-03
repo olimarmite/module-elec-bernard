@@ -1895,6 +1895,16 @@
 		)
 		(uuid "1296620c-9e53-492a-975d-723ede4af9d0")
 	)
+	(text "PG = pin de status"
+		(exclude_from_sim no)
+		(at 108.966 83.058 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "1fc2b09a-3f35-402a-b16b-007fc7df1dfb")
+	)
 	(text "From the doc https://www.ti.com/lit/ds/symlink/tlvm13660.pdf 9.2.1 Design 1"
 		(exclude_from_sim no)
 		(at 138.176 24.638 0)
@@ -1952,12 +1962,6 @@
 		(uuid "2ee49a79-8508-4741-9d67-69b2244e13de")
 	)
 	(junction
-		(at 180.34 77.47)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "2fd0a660-482d-4984-a0b8-06a91b66ca16")
-	)
-	(junction
 		(at 105.41 35.56)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1988,16 +1992,40 @@
 		(uuid "66098052-8cdc-4ad8-9bc0-761a9b111c75")
 	)
 	(junction
+		(at 127 109.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6a11da2e-5201-4bb5-821d-d85664d4a55e")
+	)
+	(junction
+		(at 180.34 63.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6d19e99d-47b9-4012-b769-8e8f1cafb587")
+	)
+	(junction
 		(at 156.21 78.74)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8071ffba-e8f2-4d15-ba81-8374f5cebf94")
 	)
 	(junction
+		(at 187.96 63.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "894b90f8-b1d5-4d41-86df-ad959e78afb4")
+	)
+	(junction
 		(at 88.9 55.88)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "900c5b35-4ca0-4867-ab73-56998f096074")
+	)
+	(junction
+		(at 180.34 77.47)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "99527686-ffc0-4463-bd0e-f766d9f3ca94")
 	)
 	(junction
 		(at 148.59 63.5)
@@ -2012,16 +2040,16 @@
 		(uuid "a43b7513-c39e-438c-b4f1-cc9ef22c195e")
 	)
 	(junction
+		(at 88.9 26.67)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "bb8dda6a-7c8b-4b27-b50e-8ee096c627ca")
+	)
+	(junction
 		(at 105.41 43.18)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "cb1ea48d-ee9d-4db7-bc73-60adecca4adb")
-	)
-	(junction
-		(at 180.34 63.5)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "effda345-1ae1-4647-8466-ec901be903a8")
 	)
 	(no_connect
 		(at 134.62 104.14)
@@ -2069,6 +2097,16 @@
 	)
 	(wire
 		(pts
+			(xy 106.68 81.28) (xy 111.76 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0bd4d7c7-1df0-475a-b33e-3653b6d4e4c5")
+	)
+	(wire
+		(pts
 			(xy 105.41 48.26) (xy 105.41 43.18)
 		)
 		(stroke
@@ -2096,6 +2134,16 @@
 			(type default)
 		)
 		(uuid "1a8f8005-f2bc-4ec6-834a-e29fe728528e")
+	)
+	(wire
+		(pts
+			(xy 106.68 67.31) (xy 111.76 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1b68229b-f54b-4243-99f1-dd8a54efafb4")
 	)
 	(wire
 		(pts
@@ -2169,16 +2217,6 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 67.31) (xy 106.68 67.31)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "30a45f7b-9bae-45de-8430-970342de2bc2")
-	)
-	(wire
-		(pts
 			(xy 88.9 67.31) (xy 88.9 74.93)
 		)
 		(stroke
@@ -2206,6 +2244,16 @@
 			(type default)
 		)
 		(uuid "3f5a6fec-fbef-4650-9364-4f6a2a62fbfb")
+	)
+	(wire
+		(pts
+			(xy 207.01 63.5) (xy 207.01 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3fc5fff3-3751-48ac-b9ee-9b6f54923400")
 	)
 	(wire
 		(pts
@@ -2419,6 +2467,16 @@
 	)
 	(wire
 		(pts
+			(xy 81.28 26.67) (xy 88.9 26.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9105b979-9dbb-4974-a30a-d85aa98c1959")
+	)
+	(wire
+		(pts
 			(xy 170.18 63.5) (xy 180.34 63.5)
 		)
 		(stroke
@@ -2519,6 +2577,16 @@
 	)
 	(wire
 		(pts
+			(xy 143.51 109.22) (xy 143.51 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aa72717e-e42f-4e28-bfb0-cd50d7eb0adc")
+	)
+	(wire
+		(pts
 			(xy 148.59 67.31) (xy 148.59 63.5)
 		)
 		(stroke
@@ -2579,16 +2647,6 @@
 	)
 	(wire
 		(pts
-			(xy 106.68 81.28) (xy 114.3 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bf0ddbe9-5dbe-4aaa-9d1a-822991c5a9d7")
-	)
-	(wire
-		(pts
 			(xy 232.41 57.15) (xy 240.03 57.15)
 		)
 		(stroke
@@ -2619,6 +2677,26 @@
 	)
 	(wire
 		(pts
+			(xy 127 109.22) (xy 143.51 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d014dd80-e8e3-46aa-86ed-646bbcd33780")
+	)
+	(wire
+		(pts
+			(xy 187.96 63.5) (xy 207.01 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d133a88d-ecbd-4c2e-8a71-6f1bade181eb")
+	)
+	(wire
+		(pts
 			(xy 152.4 78.74) (xy 156.21 78.74)
 		)
 		(stroke
@@ -2636,6 +2714,16 @@
 			(type default)
 		)
 		(uuid "d477ce44-48ec-42b4-b295-d962c06ccaa0")
+	)
+	(wire
+		(pts
+			(xy 81.28 25.4) (xy 81.28 26.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d656176a-2781-429d-aa7d-1ef943dc5008")
 	)
 	(wire
 		(pts
@@ -2862,7 +2950,7 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "R32")
 					(unit 1)
 				)
@@ -2903,7 +2991,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:JST VH 2pin 3.96 horizontal"
 			(at 133.35 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -2944,7 +3032,7 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "J4")
 					(unit 1)
 				)
@@ -3022,7 +3110,7 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "#FLG01")
 					(unit 1)
 				)
@@ -3104,7 +3192,7 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "Rfbt1")
 					(unit 1)
 				)
@@ -3182,7 +3270,7 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "#PWR0111")
 					(unit 1)
 				)
@@ -3264,7 +3352,7 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "Rent1")
 					(unit 1)
 				)
@@ -3281,10 +3369,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "2b5c2cae-e2f7-4c89-b4f3-9ddb93218c0c")
 		(property "Reference" "Cout1"
-			(at 184.15 68.5799 0)
+			(at 181.356 67.564 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3295,8 +3382,7 @@
 			)
 		)
 		(property "Value" "47uF"
-			(at 184.15 71.1199 0)
-			(hide yes)
+			(at 181.864 72.136 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3347,7 +3433,7 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "Cout1")
 					(unit 1)
 				)
@@ -3425,7 +3511,7 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "#PWR0118")
 					(unit 1)
 				)
@@ -3503,7 +3589,7 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "#PWR0117")
 					(unit 1)
 				)
@@ -3580,7 +3666,7 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "#PWR0109")
 					(unit 1)
 				)
@@ -3658,7 +3744,7 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "#PWR0114")
 					(unit 1)
 				)
@@ -3675,7 +3761,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "4867b40a-0372-49d0-bffd-6209092a29a7")
 		(property "Reference" "Cff1"
 			(at 173.99 68.5799 0)
@@ -3689,8 +3774,7 @@
 			)
 		)
 		(property "Value" "22pF"
-			(at 173.99 71.1199 0)
-			(hide yes)
+			(at 173.99 71.628 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3741,7 +3825,7 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "Cff1")
 					(unit 1)
 				)
@@ -3819,7 +3903,7 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "#PWR0112")
 					(unit 1)
 				)
@@ -3897,7 +3981,7 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "#PWR0113")
 					(unit 1)
 				)
@@ -3938,7 +4022,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:Resistor 0805 13K"
 			(at 104.902 96.52 90)
 			(hide yes)
 			(show_name no)
@@ -3979,7 +4063,7 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "Rrt1")
 					(unit 1)
 				)
@@ -4072,7 +4156,7 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "D5")
 					(unit 1)
 				)
@@ -4086,7 +4170,7 @@
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
+		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
@@ -4154,7 +4238,7 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "Rpg1")
 					(unit 1)
 				)
@@ -4288,7 +4372,7 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "U4")
 					(unit 1)
 				)
@@ -4365,7 +4449,7 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "#PWR0126")
 					(unit 1)
 				)
@@ -4443,8 +4527,86 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "#FLG03")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+24V")
+		(at 81.28 25.4 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "86707ff0-cad6-48a5-9bd6-f3a6d7165fb9")
+		(property "Reference" "#PWR0128"
+			(at 81.28 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+24V"
+			(at 81.28 20.32 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 81.28 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 81.28 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+24V\""
+			(at 81.28 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8d3dd6d3-71ce-4fa8-bfac-987eb2046c4f")
+		)
+		(instances
+			(project "kicad_alim"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
+					(reference "#PWR0128")
 					(unit 1)
 				)
 			)
@@ -4536,7 +4698,7 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "D6")
 					(unit 1)
 				)
@@ -4616,87 +4778,8 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "J1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 127 107.95 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "9e254f72-614f-441a-9459-3c2eb4823d13")
-		(property "Reference" "#FLG02"
-			(at 125.095 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 123.19 107.9499 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 127 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 127 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 127 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "eef67e74-ae22-49f9-b847-b77bb159f797")
-		)
-		(instances
-			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
-					(reference "#FLG02")
 					(unit 1)
 				)
 			)
@@ -4773,7 +4856,7 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "#PWR0127")
 					(unit 1)
 				)
@@ -4851,7 +4934,7 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "#PWR0116")
 					(unit 1)
 				)
@@ -4929,7 +5012,7 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "#PWR0125")
 					(unit 1)
 				)
@@ -4961,7 +5044,6 @@
 		)
 		(property "Value" "10uF"
 			(at 162.56 40.6399 0)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5012,7 +5094,7 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "Cin2")
 					(unit 1)
 				)
@@ -5029,7 +5111,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "bb6ad90c-ea8b-4e87-aee8-c72722607b38")
 		(property "Reference" "Renb1"
 			(at 91.44 63.4999 0)
@@ -5043,7 +5124,7 @@
 			)
 		)
 		(property "Value" "100kohm"
-			(at 91.44 64.7699 0)
+			(at 91.44 65.532 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5094,7 +5175,7 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "Renb1")
 					(unit 1)
 				)
@@ -5172,7 +5253,7 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "#PWR0120")
 					(unit 1)
 				)
@@ -5213,7 +5294,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:JST VH 2pin 3.96 horizontal"
 			(at 133.35 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -5254,7 +5335,7 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "J5")
 					(unit 1)
 				)
@@ -5286,7 +5367,6 @@
 		)
 		(property "Value" "10uF"
 			(at 109.22 40.6399 0)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5337,7 +5417,7 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "Cin1")
 					(unit 1)
 				)
@@ -5415,7 +5495,7 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "#PWR0119")
 					(unit 1)
 				)
@@ -5432,10 +5512,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "e1e96578-283e-433e-a2cd-7f4da49a4820")
 		(property "Reference" "Cout2"
-			(at 191.77 68.5799 0)
+			(at 188.468 67.564 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5446,8 +5525,7 @@
 			)
 		)
 		(property "Value" "47uF"
-			(at 191.77 71.1199 0)
-			(hide yes)
+			(at 189.992 72.39 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5498,7 +5576,7 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "Cout2")
 					(unit 1)
 				)
@@ -5580,7 +5658,7 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "R33")
 					(unit 1)
 				)
@@ -5662,8 +5740,86 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "Rffb1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 143.51 110.49 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f55acf2e-e449-4878-9e90-59535344ccec")
+		(property "Reference" "#PWR01"
+			(at 143.51 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 143.51 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 143.51 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 143.51 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 143.51 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "35187b01-bfcd-45bc-83d9-f51099deaad5")
+		)
+		(instances
+			(project "kicad_alim"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
+					(reference "#PWR01")
 					(unit 1)
 				)
 			)
@@ -5740,7 +5896,7 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "#PWR071")
 					(unit 1)
 				)
@@ -5818,7 +5974,7 @@
 		)
 		(instances
 			(project "kicad_alim"
-				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+				(path "/69a20e6c-8b82-4da9-a534-b5934f74c338"
 					(reference "#PWR0115")
 					(unit 1)
 				)
