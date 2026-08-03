@@ -1952,6 +1952,12 @@
 		(uuid "2ee49a79-8508-4741-9d67-69b2244e13de")
 	)
 	(junction
+		(at 180.34 77.47)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2fd0a660-482d-4984-a0b8-06a91b66ca16")
+	)
+	(junction
 		(at 105.41 35.56)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2010,6 +2016,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "cb1ea48d-ee9d-4db7-bc73-60adecca4adb")
+	)
+	(junction
+		(at 180.34 63.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "effda345-1ae1-4647-8466-ec901be903a8")
 	)
 	(no_connect
 		(at 134.62 104.14)
@@ -2104,6 +2116,16 @@
 			(type default)
 		)
 		(uuid "22af9869-c5fb-4149-9f0b-cdd10eafce7f")
+	)
+	(wire
+		(pts
+			(xy 187.96 77.47) (xy 180.34 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "22d2031f-e3a6-486b-8bca-0b58787ae794")
 	)
 	(wire
 		(pts
@@ -2247,7 +2269,7 @@
 	)
 	(wire
 		(pts
-			(xy 180.34 73.66) (xy 180.34 72.39)
+			(xy 180.34 73.66) (xy 180.34 77.47)
 		)
 		(stroke
 			(width 0)
@@ -2264,6 +2286,16 @@
 			(type default)
 		)
 		(uuid "6110b845-e75c-4d03-9a9e-388cf80441b6")
+	)
+	(wire
+		(pts
+			(xy 187.96 63.5) (xy 187.96 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "69359445-4850-4581-a72b-825083cb5d6a")
 	)
 	(wire
 		(pts
@@ -2304,6 +2336,16 @@
 			(type default)
 		)
 		(uuid "7258163a-62c0-45d4-8482-9b3548d38391")
+	)
+	(wire
+		(pts
+			(xy 180.34 63.5) (xy 187.96 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "74e59ec4-c74d-499c-a4c7-33fd84e6175b")
 	)
 	(wire
 		(pts
@@ -2424,6 +2466,16 @@
 			(type default)
 		)
 		(uuid "99e0c556-5672-475c-9030-e66bcc0fe16c")
+	)
+	(wire
+		(pts
+			(xy 180.34 77.47) (xy 180.34 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9ac469a5-bf35-4c3f-b8e3-4af7ce486b66")
 	)
 	(wire
 		(pts
@@ -2624,6 +2676,16 @@
 			(type default)
 		)
 		(uuid "e54adb24-e3ea-4607-b34b-4e3a8bd2c229")
+	)
+	(wire
+		(pts
+			(xy 187.96 73.66) (xy 187.96 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e87907b9-ff40-4577-824b-67beb12c49e4")
 	)
 	(wire
 		(pts
@@ -3688,7 +3750,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 180.34 72.39 0)
+		(at 180.34 81.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3699,7 +3761,7 @@
 		(fields_autoplaced yes)
 		(uuid "4a92ef19-8527-440d-b2cb-a7405ffbb07e")
 		(property "Reference" "#PWR0112"
-			(at 180.34 78.74 0)
+			(at 180.34 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3710,7 +3772,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 180.34 77.47 0)
+			(at 180.34 86.36 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3720,7 +3782,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 180.34 72.39 0)
+			(at 180.34 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3731,7 +3793,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 180.34 72.39 0)
+			(at 180.34 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3742,7 +3804,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 180.34 72.39 0)
+			(at 180.34 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5355,6 +5417,89 @@
 			(project "kicad_alim"
 				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
 					(reference "#PWR0119")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 187.96 69.85 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "e1e96578-283e-433e-a2cd-7f4da49a4820")
+		(property "Reference" "Cout2"
+			(at 191.77 68.5799 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "47uF"
+			(at 191.77 71.1199 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Bernard_Library:Capacitor 0603"
+			(at 188.9252 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 187.96 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 187.96 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ad1ffa40-24b4-4b16-9d0f-0b8e47007028")
+		)
+		(pin "2"
+			(uuid "175f6ac6-8e1e-4d14-8e0f-5d11d3e57b98")
+		)
+		(instances
+			(project "kicad_alim"
+				(path "/f8e105b9-a83b-4ea3-ab52-9c77018f6974"
+					(reference "Cout2")
 					(unit 1)
 				)
 			)

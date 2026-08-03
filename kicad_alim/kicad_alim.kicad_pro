@@ -663,7 +663,7 @@
         "uuid": "f8e105b9-a83b-4ea3-ab52-9c77018f6974"
       }
     ],
-    "used_designators": "#FLG1-3,R32-33,Cin1-2,J1,J4-5,D5-6,#PWR71,#PWR109,#PWR111-120,#PWR125-127,Cout1,Cff1,Rpg1,Renb1,Rent1,Rfbt1,Rffb1,Rrt1,U4",
+    "used_designators": "#FLG1-3,R32-33,Cin1-2,J1,J4-5,D5-6,#PWR71,#PWR109,#PWR111-120,#PWR125-127,Cout1-2,Cff1,Rpg1,Renb1,Rent1,Rfbt1,Rffb1,Rrt1,U4",
     "variants": []
   },
   "sheets": [
