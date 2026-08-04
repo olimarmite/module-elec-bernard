@@ -191,6 +191,228 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Bernard_Library:_pin header_1*8"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "PH_1*8_"
+				(at -1.778 11.938 0)
+				(show_name no)
+				(do_not_autoplace yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "_pin header_1*8_0_0"
+				(pin bidirectional line
+					(at -2.54 8.89 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -2.54 3.81 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -2.54 1.27 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -2.54 -1.27 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -2.54 -3.81 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -2.54 -6.35 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -2.54 -8.89 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "_pin header_1*8_0_1"
+				(rectangle
+					(start 0 10.16)
+					(end 2.54 -10.16)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "_pin header_1*8_1_0"
+				(pin bidirectional line
+					(at -2.54 6.35 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:C"
 			(pin_numbers
 				(hide yes)
@@ -1117,6 +1339,121 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "power:PWR_FLAG"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#FLG"
+				(at 0 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "PWR_FLAG"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Special symbol for telling ERC where power comes from"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "flag power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_0"
+				(pin power_out line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(text "Controls Button"
 		(exclude_from_sim no)
@@ -1153,10 +1490,22 @@
 		(uuid "861e35d8-cacf-4e91-bb5a-cae938377984")
 	)
 	(junction
+		(at 176.53 91.44)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b00819d3-7810-4663-83bf-0bd63a8abaa1")
+	)
+	(junction
 		(at 120.65 81.28)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "bfec741e-5be4-4c27-9abd-6c6cdf5ad66c")
+	)
+	(junction
+		(at 176.53 68.58)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d07abbd7-a01c-4b10-9e8b-f3a88f9685aa")
 	)
 	(junction
 		(at 154.94 81.28)
@@ -1256,6 +1605,16 @@
 	)
 	(wire
 		(pts
+			(xy 176.53 68.58) (xy 176.53 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "44b8364b-2f14-4c67-8ae8-b72bd8650f67")
+	)
+	(wire
+		(pts
 			(xy 104.14 92.71) (xy 104.14 93.98)
 		)
 		(stroke
@@ -1296,7 +1655,7 @@
 	)
 	(wire
 		(pts
-			(xy 176.53 85.09) (xy 176.53 93.98)
+			(xy 176.53 85.09) (xy 176.53 91.44)
 		)
 		(stroke
 			(width 0)
@@ -1356,7 +1715,7 @@
 	)
 	(wire
 		(pts
-			(xy 176.53 67.31) (xy 176.53 77.47)
+			(xy 176.53 67.31) (xy 176.53 68.58)
 		)
 		(stroke
 			(width 0)
@@ -1373,6 +1732,16 @@
 			(type default)
 		)
 		(uuid "9d59df3d-c302-4c74-8b1a-2590a1edcfb5")
+	)
+	(wire
+		(pts
+			(xy 176.53 91.44) (xy 176.53 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9ddb4c64-a85d-43e8-8aa0-5723ca68f26e")
 	)
 	(wire
 		(pts
@@ -1473,6 +1842,16 @@
 			(justify right bottom)
 		)
 		(uuid "0bf67c26-96c1-44b7-b6d8-d7a05fd173ca")
+	)
+	(label "droite paire"
+		(at 119.38 149.86 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "12660f7e-1c5e-46d1-a73e-e6cfb3f23bfe")
 	)
 	(label "Pause_BTN"
 		(at 97.79 105.41 180)
@@ -2026,6 +2405,85 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+5V")
+		(at 110.49 142.24 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "28b2bbfc-f1e5-44b0-8b8b-2b55dd725fae")
+		(property "Reference" "#PWR01"
+			(at 114.3 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 106.68 142.2399 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 110.49 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 110.49 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 110.49 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d8db2f04-0fee-418a-9ab6-47e4c6898ccc")
+		)
+		(instances
+			(project "kicad_front_panel"
+				(path "/0af3b1b4-8f59-45fb-a08d-a854aba7039b"
+					(reference "#PWR01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 138.43 71.12 0)
 		(unit 1)
@@ -2417,6 +2875,98 @@
 			(project "kicad_front_panel"
 				(path "/0af3b1b4-8f59-45fb-a08d-a854aba7039b"
 					(reference "#PWR023")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Bernard_Library:_JST_6")
+		(at 167.64 147.32 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "604aadab-cc4d-441b-ba49-b18250de99be")
+		(property "Reference" "JST_2"
+			(at 168.402 137.16 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" ""
+			(at 167.64 147.32 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Bernard_Library:JST_1x5_1.5mm_V"
+			(at 167.64 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 167.64 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 167.64 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "5"
+			(uuid "792ea4e4-5729-434b-94c6-24e5c3cec5dc")
+		)
+		(pin "1"
+			(uuid "44ff462b-c664-481e-9c18-dd13ef1c7143")
+		)
+		(pin "3"
+			(uuid "2e2b351c-e294-4451-a415-551dbaba01e3")
+		)
+		(pin "6"
+			(uuid "58cf9737-ecb1-491a-bf03-ad054e4fe55c")
+		)
+		(pin "4"
+			(uuid "ca423fa8-4ea2-41c5-99be-e980ad5a35a8")
+		)
+		(pin "2"
+			(uuid "d810ec6c-01bc-445f-8f0d-dc105fff0b93")
+		)
+		(instances
+			(project "kicad_front_panel"
+				(path "/0af3b1b4-8f59-45fb-a08d-a854aba7039b"
+					(reference "JST_2")
 					(unit 1)
 				)
 			)
@@ -2978,6 +3528,104 @@
 		)
 	)
 	(symbol
+		(lib_id "Bernard_Library:_pin header_1*8")
+		(at 113.03 151.13 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ad3342af-0be6-47f9-8170-e26f8fc3042f")
+		(property "Reference" "PH_1*8_2"
+			(at 111.252 139.192 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" ""
+			(at 113.03 151.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Bernard_Library:PinHeader_1x8_2.54mm"
+			(at 113.03 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 113.03 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 113.03 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "1b2da726-2e35-485e-b46c-7eeb47b618f3")
+		)
+		(pin "5"
+			(uuid "5075e324-4aaa-4b47-9f5e-61f5198a5080")
+		)
+		(pin "7"
+			(uuid "36bc38c5-7f19-47d3-a742-3aff1347e90a")
+		)
+		(pin "8"
+			(uuid "3dc13601-91c4-44bc-b591-8278cea064c3")
+		)
+		(pin "6"
+			(uuid "a41deb69-aa7b-48c5-8f22-747118a41871")
+		)
+		(pin "4"
+			(uuid "c75f0d3d-327b-4017-85a6-9a8f5c3c976a")
+		)
+		(pin "3"
+			(uuid "dea3df7b-8e4d-4285-958c-dd2efb3ad852")
+		)
+		(pin "1"
+			(uuid "7fb54ce7-4aec-4600-8ee1-5c97817f0e1f")
+		)
+		(instances
+			(project "kicad_front_panel"
+				(path "/0af3b1b4-8f59-45fb-a08d-a854aba7039b"
+					(reference "PH_1*8_2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R_Potentiometer")
 		(at 176.53 81.28 0)
 		(unit 1)
@@ -3010,7 +3658,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:Potentiometer"
 			(at 176.53 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -3089,6 +3737,85 @@
 			(project "kicad_front_panel"
 				(path "/0af3b1b4-8f59-45fb-a08d-a854aba7039b"
 					(reference "RV1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 176.53 68.58 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c253461e-a12e-41b5-a958-4c6896c2089c")
+		(property "Reference" "#FLG01"
+			(at 174.625 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 172.72 68.5799 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 176.53 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 176.53 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 176.53 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4d19a1cc-1e99-4219-803e-375a7911ba24")
+		)
+		(instances
+			(project "kicad_front_panel"
+				(path "/0af3b1b4-8f59-45fb-a08d-a854aba7039b"
+					(reference "#FLG01")
 					(unit 1)
 				)
 			)
@@ -3509,6 +4236,104 @@
 		)
 	)
 	(symbol
+		(lib_id "Bernard_Library:_pin header_1*8")
+		(at 91.44 151.13 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d78a3080-3458-40e6-b433-1668449cd8c5")
+		(property "Reference" "PH_1*8_1"
+			(at 89.662 139.192 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" ""
+			(at 91.44 151.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Bernard_Library:PinHeader_1x8_2.54mm"
+			(at 91.44 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 91.44 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 91.44 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "1eec1558-23c1-489d-ad56-815c33ba463c")
+		)
+		(pin "5"
+			(uuid "e2477a5c-f2ca-4f34-84dd-f82628749ff4")
+		)
+		(pin "7"
+			(uuid "b0d701b3-21f4-4783-bf09-57a3b76c287e")
+		)
+		(pin "8"
+			(uuid "6877d1c1-0442-4ef3-a71a-c90ad0e1e831")
+		)
+		(pin "6"
+			(uuid "9a963368-ea27-45e8-a43b-2be6fb8cb373")
+		)
+		(pin "4"
+			(uuid "145840cd-c488-4527-9bb0-38c0d87c008b")
+		)
+		(pin "3"
+			(uuid "ffda046b-a8ab-453a-9e89-6d8b44eea503")
+		)
+		(pin "1"
+			(uuid "d569e095-4db5-4732-84e4-67d385e05348")
+		)
+		(instances
+			(project "kicad_front_panel"
+				(path "/0af3b1b4-8f59-45fb-a08d-a854aba7039b"
+					(reference "PH_1*8_1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 138.43 93.98 0)
 		(unit 1)
@@ -3581,6 +4406,85 @@
 			(project "kicad_front_panel"
 				(path "/0af3b1b4-8f59-45fb-a08d-a854aba7039b"
 					(reference "#PWR024")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 176.53 91.44 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "e27564dc-1435-4653-ab74-498e8dccc5d7")
+		(property "Reference" "#FLG02"
+			(at 174.625 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 172.72 91.4399 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 176.53 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 176.53 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 176.53 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "657536ff-cc7a-478e-9c97-ea586ec12fde")
+		)
+		(instances
+			(project "kicad_front_panel"
+				(path "/0af3b1b4-8f59-45fb-a08d-a854aba7039b"
+					(reference "#FLG02")
 					(unit 1)
 				)
 			)
@@ -3750,10 +4654,6 @@
 		(members "332abde9-744e-4240-b879-e1fab556ec2a" "670d6788-8d59-4ebe-a212-cdd00994086b"
 			"e42b9025-0020-4552-853e-2815a008ddc1" "e72d9878-3be4-46a4-ab77-1117f04bb607"
 		)
-	)
-	(group "ADC Sensor"
-		(uuid "f5761383-5946-41a1-9b16-757ddece725e")
-		(members "c69a1fc2-3413-4a28-9550-1535b6a3f3b8")
 	)
 	(sheet_instances
 		(path "/"
