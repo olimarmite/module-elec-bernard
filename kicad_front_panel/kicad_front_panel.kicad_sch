@@ -1513,6 +1513,46 @@
 		(color 0 0 0 0)
 		(uuid "f50491e9-833a-4d65-a8d4-171c0cf8ea98")
 	)
+	(no_connect
+		(at 110.49 154.94)
+		(uuid "34a1f81a-5d58-481f-9899-597aee02b112")
+	)
+	(no_connect
+		(at 88.9 154.94)
+		(uuid "42166fef-22a1-4c82-a97f-5f1daf201132")
+	)
+	(no_connect
+		(at 100.33 181.61)
+		(uuid "61594834-a9d8-46cd-b02d-1063ff7fde12")
+	)
+	(no_connect
+		(at 110.49 152.4)
+		(uuid "6ee0f75e-0d84-4d30-b2e0-29b38e1765c5")
+	)
+	(no_connect
+		(at 88.9 152.4)
+		(uuid "71a004f2-4116-4a46-acf5-d5a3bc6ec65a")
+	)
+	(no_connect
+		(at 110.49 147.32)
+		(uuid "72573e15-6166-44db-a2fc-1a6831f8f1f1")
+	)
+	(no_connect
+		(at 88.9 157.48)
+		(uuid "8d156ff6-149c-40ab-840a-6feaf634b848")
+	)
+	(no_connect
+		(at 88.9 144.78)
+		(uuid "981ea92b-eec9-4a8e-aa06-d6ae00eb1e61")
+	)
+	(no_connect
+		(at 88.9 149.86)
+		(uuid "b597b5a8-91a2-4275-a895-006fa49f8047")
+	)
+	(no_connect
+		(at 110.49 149.86)
+		(uuid "b919734d-1b01-4bfc-a897-3380c7ef08a8")
+	)
 	(wire
 		(pts
 			(xy 154.94 83.82) (xy 154.94 81.28)
@@ -1843,15 +1883,15 @@
 		)
 		(uuid "0bf67c26-96c1-44b7-b6d8-d7a05fd173ca")
 	)
-	(label "droite paire"
-		(at 119.38 149.86 0)
+	(label "D{slash}C"
+		(at 100.33 173.99 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
-		(uuid "12660f7e-1c5e-46d1-a73e-e6cfb3f23bfe")
+		(uuid "18a0e37d-39a8-4b22-90aa-95b46030207b")
 	)
 	(label "Pause_BTN"
 		(at 97.79 105.41 180)
@@ -1863,6 +1903,16 @@
 		)
 		(uuid "21e1c570-9a18-4a3f-a9c5-24b7237f18b4")
 	)
+	(label "DIN"
+		(at 88.9 147.32 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2b57b7df-b698-4918-81f1-0e99f5ea0253")
+	)
 	(label "ADC2_Volume"
 		(at 180.34 81.28 0)
 		(effects
@@ -1872,6 +1922,16 @@
 			(justify left bottom)
 		)
 		(uuid "31ad49c4-60f0-4aac-a82e-0edb9e8e0452")
+	)
+	(label "RESET"
+		(at 100.33 171.45 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3e96065d-c88f-4c83-a506-7fa3b8791180")
 	)
 	(label "Prev_BTN"
 		(at 210.82 87.63 180)
@@ -1883,6 +1943,56 @@
 		)
 		(uuid "49274bad-c383-44a6-ae3e-014a0e94aa9c")
 	)
+	(label "DIN"
+		(at 100.33 179.07 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "4a5e007b-0393-4056-807d-a83aa8806893")
+	)
+	(label "CLK"
+		(at 110.49 144.78 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5e73c42c-bcdc-42be-baf8-4334afc43cde")
+	)
+	(label "CS"
+		(at 100.33 168.91 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6343163f-301e-413e-a858-311ddce7e6aa")
+	)
+	(label "D{slash}C"
+		(at 110.49 157.48 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "65e2a9b1-b299-45fd-8c9b-d9e2482df412")
+	)
+	(label "RESET"
+		(at 88.9 160.02 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6eac6625-bda0-4a96-bfde-aac3c94a58b6")
+	)
 	(label "ADC2_Volume"
 		(at 210.82 95.25 180)
 		(effects
@@ -1892,6 +2002,16 @@
 			(justify right bottom)
 		)
 		(uuid "7514f393-8bb0-4ea6-a657-c57e01e01555")
+	)
+	(label "CLK"
+		(at 100.33 176.53 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "96a71945-dd4d-40d6-96d2-46d5fabd7abb")
 	)
 	(label "Next_BTN"
 		(at 210.82 90.17 180)
@@ -1912,6 +2032,16 @@
 			(justify right bottom)
 		)
 		(uuid "b39a6a96-7bc4-4346-bc05-617399d4d748")
+	)
+	(label "CS"
+		(at 110.49 160.02 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e7f49263-d5e9-4958-9224-62385fc1a8da")
 	)
 	(rule_area
 		(exclude_from_sim no)
@@ -2882,7 +3012,7 @@
 	)
 	(symbol
 		(lib_id "Bernard_Library:_JST_6")
-		(at 167.64 147.32 0)
+		(at 102.87 175.26 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2893,7 +3023,7 @@
 		(fields_autoplaced yes)
 		(uuid "604aadab-cc4d-441b-ba49-b18250de99be")
 		(property "Reference" "JST_2"
-			(at 168.402 137.16 0)
+			(at 103.632 165.1 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -2903,7 +3033,7 @@
 			)
 		)
 		(property "Value" ""
-			(at 167.64 147.32 0)
+			(at 102.87 175.26 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2912,8 +3042,8 @@
 				)
 			)
 		)
-		(property "Footprint" "Bernard_Library:JST_1x5_1.5mm_V"
-			(at 167.64 147.32 0)
+		(property "Footprint" "Bernard_Library:JST_1x6_1.5mm_V"
+			(at 102.87 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2924,7 +3054,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 167.64 147.32 0)
+			(at 102.87 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2935,7 +3065,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 167.64 147.32 0)
+			(at 102.87 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3046,6 +3176,85 @@
 			(project "kicad_front_panel"
 				(path "/0af3b1b4-8f59-45fb-a08d-a854aba7039b"
 					(reference "R14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 88.9 142.24 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8c7497e6-461c-4b5c-aaf5-3beb3ed71fe2")
+		(property "Reference" "#PWR02"
+			(at 82.55 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 85.09 142.2399 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 88.9 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 88.9 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 88.9 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "25a06345-de5f-422c-850d-1cb7687fc1a2")
+		)
+		(instances
+			(project "kicad_front_panel"
+				(path "/0af3b1b4-8f59-45fb-a08d-a854aba7039b"
+					(reference "#PWR02")
 					(unit 1)
 				)
 			)
