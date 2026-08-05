@@ -63,7 +63,7 @@
           "min_clearance": 0.5,
           "min_island_area": 10.0,
           "min_thickness": 0.25,
-          "pad_connection": 1,
+          "pad_connection": 3,
           "remove_islands": 0,
           "thermal_relief_gap": 0.5,
           "thermal_relief_spoke_width": 0.5
@@ -515,6 +515,14 @@
         "via_diameter": 0.6,
         "via_drill": 0.3,
         "wire_width": 6
+      },
+      {
+        "name": "24V, 2mm",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 2.0,
+        "tuning_profile": ""
       }
     ],
     "meta": {
@@ -524,8 +532,8 @@
     "netclass_assignments": null,
     "netclass_patterns": [
       {
-        "netclass": "Default",
-        "pattern": ""
+        "netclass": "24V, 2mm",
+        "pattern": "+24V"
       }
     ]
   },
@@ -658,7 +666,7 @@
         "uuid": "6ac723e1-596d-42a8-8320-f31e3d92be2f"
       }
     ],
-    "used_designators": "C37-40,#PWR82-89,#PWR93-94,#PWR99,#PWR102,R19,J1,#FLG1-3,Lvl_shifter5-6,U1",
+    "used_designators": "C37-40,#PWR17,#PWR40-41,#PWR82-89,#PWR93-94,#PWR99,#PWR102,R19,J1,J4-5,#FLG1-6,Lvl_shifter5-6,U1",
     "variants": []
   },
   "sheets": [
