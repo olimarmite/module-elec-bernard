@@ -25,6 +25,7 @@ fp-info-cache
 *.ses
 /kicad_bernard/.history
 /kicad_led_matrix/.history
+.history/
 *.lck
 
 # KiCad crash/session recovery snapshots (full project copies, shouldn't be versioned)
