@@ -3039,7 +3039,7 @@
 			)
 		)
 		(symbol "_JST_6_0_0"
-			(pin bidirectional line
+			(pin passive line
 				(at -2.54 6.35 0)
 				(length 2.54)
 				(name ""
@@ -3057,7 +3057,7 @@
 					)
 				)
 			)
-			(pin bidirectional line
+			(pin passive line
 				(at -2.54 1.27 0)
 				(length 2.54)
 				(name ""
@@ -3075,7 +3075,7 @@
 					)
 				)
 			)
-			(pin bidirectional line
+			(pin passive line
 				(at -2.54 -1.27 0)
 				(length 2.54)
 				(name ""
@@ -3093,7 +3093,7 @@
 					)
 				)
 			)
-			(pin bidirectional line
+			(pin passive line
 				(at -2.54 -3.81 0)
 				(length 2.54)
 				(name ""
@@ -3111,7 +3111,7 @@
 					)
 				)
 			)
-			(pin bidirectional line
+			(pin passive line
 				(at -2.54 -6.35 0)
 				(length 2.54)
 				(name ""
@@ -3144,7 +3144,7 @@
 			)
 		)
 		(symbol "_JST_6_1_0"
-			(pin bidirectional line
+			(pin passive line
 				(at -2.54 3.81 0)
 				(length 2.54)
 				(name ""
