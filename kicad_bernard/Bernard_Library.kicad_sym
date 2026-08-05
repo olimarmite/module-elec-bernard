@@ -3005,7 +3005,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Bernard_Library:JST_1x5_1.5mm_V"
+		(property "Footprint" "Bernard_Library:JST_1x6_1.5mm_V"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
