@@ -6791,6 +6791,12 @@
 		(uuid "5043a2c1-b259-4a9d-a1a2-06da8c5ae38a")
 	)
 	(junction
+		(at 144.78 21.59)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "54b51616-75f6-4380-8262-7164420fe6d5")
+	)
+	(junction
 		(at 15.24 53.34)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6855,12 +6861,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e714a394-b175-42a4-9474-c2277705360f")
-	)
-	(junction
-		(at 60.96 27.94)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "edbd7e70-8d3d-49b8-89ec-86ec06547026")
 	)
 	(junction
 		(at 214.63 143.51)
@@ -7050,7 +7050,7 @@
 	)
 	(wire
 		(pts
-			(xy 60.96 29.21) (xy 60.96 27.94)
+			(xy 60.96 26.67) (xy 60.96 29.21)
 		)
 		(stroke
 			(width 0)
@@ -7307,16 +7307,6 @@
 			(type default)
 		)
 		(uuid "604a8c91-6b20-4849-80d0-9b7ab837b78f")
-	)
-	(wire
-		(pts
-			(xy 60.96 27.94) (xy 60.96 26.67)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "64b4d1af-650d-4eaa-8777-847ec481a592")
 	)
 	(wire
 		(pts
@@ -15208,7 +15198,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 60.96 27.94 90)
+		(at 144.78 21.59 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15219,7 +15209,7 @@
 		(fields_autoplaced yes)
 		(uuid "e5512f75-b912-4119-8da6-a6ebe905add8")
 		(property "Reference" "#FLG01"
-			(at 59.055 27.94 0)
+			(at 146.685 21.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15230,7 +15220,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 57.15 27.9399 90)
+			(at 148.59 21.5899 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15241,7 +15231,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 60.96 27.94 0)
+			(at 144.78 21.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15252,7 +15242,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 60.96 27.94 0)
+			(at 144.78 21.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15263,7 +15253,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 60.96 27.94 0)
+			(at 144.78 21.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
