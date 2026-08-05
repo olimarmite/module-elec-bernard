@@ -1,0 +1,90 @@
+(footprint "THT_test_1.5mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 -13 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "b4fbf0c2-3ad1-4a6c-91f5-bb831ee22b49")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Value" "THT_test_1.5mm"
+		(at 0 8.8 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "d0888e31-026c-40d4-a6e7-1fa043ede3d1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "c218bf1f-c30b-4a08-a464-16a0a5ff4e50")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ab5cb995-de09-4557-bd8e-4ae552a787de")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_circle
+		(center 0 0)
+		(end 0.65 -0.6)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "3786be72-43aa-4902-9dee-ebc34c2cb27a")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 10.3 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "8e95f349-6972-4b74-bbdd-07e10297f4cb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 1.5 1.5)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "bf8759e9-653b-4ecc-b444-a23f68467dfe")
+	)
+	(embedded_fonts no)
+)
