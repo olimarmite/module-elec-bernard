@@ -1303,73 +1303,73 @@
 			)
 		)
 		(pin "11"
-			(uuid "b55cd99a-d744-44b6-9508-2e83434d7c6f")
+			(uuid "40c66f0a-89a8-484c-85a8-dff9978e4635")
 		)
 		(pin "15"
-			(uuid "f7e3e94e-1ca3-4bed-a7d6-453eee387b62")
+			(uuid "a0eedbf9-bc43-4562-b806-c5afba54f5cb")
 		)
 		(pin "10"
-			(uuid "96d1e510-aff1-449d-a81a-88351920870e")
+			(uuid "2396c452-0f77-421e-a678-105266764616")
 		)
 		(pin "18"
-			(uuid "1e58833d-4b8e-4c2e-b41a-16a01156393a")
+			(uuid "25a927f8-7004-4abb-8018-537e97807319")
 		)
 		(pin "12"
-			(uuid "d4c2689b-4b37-41c2-90dd-b0e587c74381")
+			(uuid "e6244a9f-7f73-40b1-8fb6-3e436d0bb971")
 		)
 		(pin "2"
-			(uuid "eba9b3b7-5d6e-430a-8cd5-356356e9dfde")
+			(uuid "fff60462-ef0e-459e-b5ef-f5d260d18d63")
 		)
 		(pin "13"
-			(uuid "0ac6b720-c04f-4202-88a2-0444cd8fc86d")
+			(uuid "e6ed2957-c8c7-4f5c-8c1a-f8e61e31e1d5")
 		)
 		(pin "4"
-			(uuid "d7e4e288-f701-451f-bcf1-7603e5e2976a")
+			(uuid "4af0196b-4ee4-4a13-adc7-21944d901bca")
 		)
 		(pin "8"
-			(uuid "48ee67d8-4375-4c3f-8bdc-f72e6cee02e2")
+			(uuid "f42ff900-5511-412f-94ff-98dc2cd8e49b")
 		)
 		(pin "16"
-			(uuid "7853389d-75fa-4b78-87c7-8f317d71219c")
+			(uuid "c663f51f-030f-4f3c-af28-e594d8fd1ebb")
 		)
 		(pin "5"
-			(uuid "865108ec-841e-467b-86bd-830e2eab0692")
+			(uuid "25dbfa02-5b5c-49e0-a5f6-c2cce0c96baf")
 		)
 		(pin "17"
-			(uuid "4114e868-70e2-478a-b0e8-3f752e00461f")
+			(uuid "1b3fe36a-ae73-450e-8ed8-c19a23389a44")
 		)
 		(pin "14"
-			(uuid "adcc210b-555d-4227-a4a0-75d6d4dce3fb")
+			(uuid "e2117924-bd74-4446-81d0-fdfd914e5f05")
 		)
 		(pin "19"
-			(uuid "3884cdd8-dc67-45ae-9e60-48cb922ca305")
+			(uuid "6ff512f9-ec7a-474e-9760-bbadfe40ed35")
 		)
 		(pin "9"
-			(uuid "2c9922a2-ba82-4f48-9761-959b3f99be4c")
+			(uuid "3fe7af4e-50f0-4e5e-958b-b3f578d1120d")
 		)
 		(pin "3"
-			(uuid "cbac1229-ec76-47ec-b40a-bf4d72818018")
+			(uuid "ede7f814-e03c-4e2e-89c1-cd276c85359b")
 		)
 		(pin "20"
-			(uuid "6a8e763c-a882-40e2-afc4-38ec602c2868")
+			(uuid "7dab6ed0-1db6-4955-a801-847f8bf7f713")
 		)
 		(pin "6"
-			(uuid "446c4024-5877-44e3-81ed-17829cf5e5d4")
+			(uuid "80df1cc7-6dd8-47f1-966b-c51b674f39e6")
 		)
 		(pin "1"
-			(uuid "f1673162-ca5b-4403-a89c-de29992be02c")
+			(uuid "ede0e256-55c6-47b2-9962-5c180031c01e")
 		)
 		(pin "7"
-			(uuid "0e665fc8-ffa5-4926-b7c8-bcadbde220e1")
+			(uuid "00ec0f78-5b8e-45aa-be95-3ed90f362a11")
 		)
 		(instances
 			(project "Bernard_Bonus"
-				(path "/6ac723e1-596d-42a8-8320-f31e3d92be2f/351c4099-7c3c-4372-ac85-80a7697c96c1"
-					(reference "Lvl_shifter6")
-					(unit 1)
-				)
 				(path "/6ac723e1-596d-42a8-8320-f31e3d92be2f/59fd7104-4573-4f93-b62b-52c4f837847f"
 					(reference "Lvl_shifter5")
+					(unit 1)
+				)
+				(path "/6ac723e1-596d-42a8-8320-f31e3d92be2f/e68db588-1f03-45ad-b5c8-e2c84ecbd960"
+					(reference "Lvl_shifter1")
 					(unit 1)
 				)
 			)
@@ -1442,102 +1442,16 @@
 			)
 		)
 		(pin ""
-			(uuid "c532713e-7ebb-46e2-ab77-352b1b32d7d9")
+			(uuid "6969fcee-4bbe-49a7-b0c7-89c62fa96c99")
 		)
 		(instances
 			(project "Bernard_Bonus"
-				(path "/6ac723e1-596d-42a8-8320-f31e3d92be2f/351c4099-7c3c-4372-ac85-80a7697c96c1"
-					(reference "#PWR094")
-					(unit 1)
-				)
 				(path "/6ac723e1-596d-42a8-8320-f31e3d92be2f/59fd7104-4573-4f93-b62b-52c4f837847f"
 					(reference "#PWR093")
 					(unit 1)
 				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C_Small")
-		(at 154.94 106.68 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "353a2d63-5cf7-458f-bf7b-33d6968f6143")
-		(property "Reference" "C38"
-			(at 157.48 105.4162 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100nF"
-			(at 157.48 107.9562 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Bernard_Library:Capacitor 0603"
-			(at 154.94 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 154.94 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Unpolarized capacitor, small symbol"
-			(at 154.94 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "5e7ce9c1-b45c-4371-92cb-264ec75fce4d")
-		)
-		(pin "1"
-			(uuid "c7b90190-3adc-4694-a18a-28612901e829")
-		)
-		(instances
-			(project "Bernard_Bonus"
-				(path "/6ac723e1-596d-42a8-8320-f31e3d92be2f/351c4099-7c3c-4372-ac85-80a7697c96c1"
-					(reference "C40")
-					(unit 1)
-				)
-				(path "/6ac723e1-596d-42a8-8320-f31e3d92be2f/59fd7104-4573-4f93-b62b-52c4f837847f"
-					(reference "C38")
+				(path "/6ac723e1-596d-42a8-8320-f31e3d92be2f/e68db588-1f03-45ad-b5c8-e2c84ecbd960"
+					(reference "#PWR09")
 					(unit 1)
 				)
 			)
@@ -1611,16 +1525,16 @@
 			)
 		)
 		(pin ""
-			(uuid "59d99f52-d892-444b-b5bf-494191fb1077")
+			(uuid "6f4c0fc6-0edc-4f48-8ce3-3da56490f411")
 		)
 		(instances
 			(project "Bernard_Bonus"
-				(path "/6ac723e1-596d-42a8-8320-f31e3d92be2f/351c4099-7c3c-4372-ac85-80a7697c96c1"
-					(reference "#PWR0102")
-					(unit 1)
-				)
 				(path "/6ac723e1-596d-42a8-8320-f31e3d92be2f/59fd7104-4573-4f93-b62b-52c4f837847f"
 					(reference "#PWR099")
+					(unit 1)
+				)
+				(path "/6ac723e1-596d-42a8-8320-f31e3d92be2f/e68db588-1f03-45ad-b5c8-e2c84ecbd960"
+					(reference "#PWR010")
 					(unit 1)
 				)
 			)
@@ -1693,16 +1607,102 @@
 			)
 		)
 		(pin "1"
-			(uuid "621587d3-4bb2-45f8-a45f-280556c63f8b")
+			(uuid "b5548960-ccf1-4668-a7c0-ba9bbdb2bdd4")
 		)
 		(instances
 			(project "Bernard_Bonus"
-				(path "/6ac723e1-596d-42a8-8320-f31e3d92be2f/351c4099-7c3c-4372-ac85-80a7697c96c1"
-					(reference "#PWR088")
-					(unit 1)
-				)
 				(path "/6ac723e1-596d-42a8-8320-f31e3d92be2f/59fd7104-4573-4f93-b62b-52c4f837847f"
 					(reference "#PWR083")
+					(unit 1)
+				)
+				(path "/6ac723e1-596d-42a8-8320-f31e3d92be2f/e68db588-1f03-45ad-b5c8-e2c84ecbd960"
+					(reference "#PWR06")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 154.94 106.68 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "7ead75c9-ad70-431f-b936-3b7a63fd3890")
+		(property "Reference" "C2"
+			(at 157.48 105.4162 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 157.48 107.9562 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Bernard_Library:Capacitor 0603"
+			(at 154.94 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 154.94 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 154.94 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "2a5d9773-4e72-4a03-9bae-f559f8fe211d")
+		)
+		(pin "1"
+			(uuid "23cf5d97-eef5-492f-bebc-f407f36fb2b7")
+		)
+		(instances
+			(project "Bernard_Bonus"
+				(path "/6ac723e1-596d-42a8-8320-f31e3d92be2f/59fd7104-4573-4f93-b62b-52c4f837847f"
+					(reference "C2")
+					(unit 1)
+				)
+				(path "/6ac723e1-596d-42a8-8320-f31e3d92be2f/e68db588-1f03-45ad-b5c8-e2c84ecbd960"
+					(reference "C4")
 					(unit 1)
 				)
 			)
@@ -1719,8 +1719,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "94f35313-42e9-42d1-8af9-ca19f2e4c30e")
-		(property "Reference" "C37"
+		(uuid "8326e604-fb8a-43ae-9894-ab051bc144be")
+		(property "Reference" "C1"
 			(at 134.62 105.4162 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1776,19 +1776,19 @@
 			)
 		)
 		(pin "2"
-			(uuid "967094b2-37ea-427a-94e3-b9db25fd4653")
+			(uuid "c472493f-6241-4513-a339-6cd7c56737d4")
 		)
 		(pin "1"
-			(uuid "d5cd8e81-70fc-49f0-9364-834dce7fd406")
+			(uuid "97b37718-1b8b-44c9-8df4-2817782e3a5c")
 		)
 		(instances
 			(project "Bernard_Bonus"
-				(path "/6ac723e1-596d-42a8-8320-f31e3d92be2f/351c4099-7c3c-4372-ac85-80a7697c96c1"
-					(reference "C39")
+				(path "/6ac723e1-596d-42a8-8320-f31e3d92be2f/59fd7104-4573-4f93-b62b-52c4f837847f"
+					(reference "C1")
 					(unit 1)
 				)
-				(path "/6ac723e1-596d-42a8-8320-f31e3d92be2f/59fd7104-4573-4f93-b62b-52c4f837847f"
-					(reference "C37")
+				(path "/6ac723e1-596d-42a8-8320-f31e3d92be2f/e68db588-1f03-45ad-b5c8-e2c84ecbd960"
+					(reference "C3")
 					(unit 1)
 				)
 			)
@@ -1862,16 +1862,16 @@
 			)
 		)
 		(pin "1"
-			(uuid "16291b49-e625-4d32-93b4-029dd50fbe31")
+			(uuid "707c6e27-bdcf-469a-abfb-f9525fb042e7")
 		)
 		(instances
 			(project "Bernard_Bonus"
-				(path "/6ac723e1-596d-42a8-8320-f31e3d92be2f/351c4099-7c3c-4372-ac85-80a7697c96c1"
-					(reference "#PWR086")
-					(unit 1)
-				)
 				(path "/6ac723e1-596d-42a8-8320-f31e3d92be2f/59fd7104-4573-4f93-b62b-52c4f837847f"
 					(reference "#PWR084")
+					(unit 1)
+				)
+				(path "/6ac723e1-596d-42a8-8320-f31e3d92be2f/e68db588-1f03-45ad-b5c8-e2c84ecbd960"
+					(reference "#PWR07")
 					(unit 1)
 				)
 			)
@@ -1945,16 +1945,16 @@
 			)
 		)
 		(pin "1"
-			(uuid "be337dbb-598c-4c01-8d33-e8cc4f8fa93c")
+			(uuid "2592f7a9-3a62-40a4-b46b-95a222252895")
 		)
 		(instances
 			(project "Bernard_Bonus"
-				(path "/6ac723e1-596d-42a8-8320-f31e3d92be2f/351c4099-7c3c-4372-ac85-80a7697c96c1"
-					(reference "#PWR089")
-					(unit 1)
-				)
 				(path "/6ac723e1-596d-42a8-8320-f31e3d92be2f/59fd7104-4573-4f93-b62b-52c4f837847f"
 					(reference "#PWR082")
+					(unit 1)
+				)
+				(path "/6ac723e1-596d-42a8-8320-f31e3d92be2f/e68db588-1f03-45ad-b5c8-e2c84ecbd960"
+					(reference "#PWR05")
 					(unit 1)
 				)
 			)
@@ -2027,16 +2027,16 @@
 			)
 		)
 		(pin "1"
-			(uuid "315e6cbe-ff3b-4b78-b8b2-8bafdc7dabde")
+			(uuid "a637945a-6443-4f5a-87f6-756fc2141f8b")
 		)
 		(instances
 			(project "Bernard_Bonus"
-				(path "/6ac723e1-596d-42a8-8320-f31e3d92be2f/351c4099-7c3c-4372-ac85-80a7697c96c1"
-					(reference "#PWR087")
-					(unit 1)
-				)
 				(path "/6ac723e1-596d-42a8-8320-f31e3d92be2f/59fd7104-4573-4f93-b62b-52c4f837847f"
 					(reference "#PWR085")
+					(unit 1)
+				)
+				(path "/6ac723e1-596d-42a8-8320-f31e3d92be2f/e68db588-1f03-45ad-b5c8-e2c84ecbd960"
+					(reference "#PWR08")
 					(unit 1)
 				)
 			)
