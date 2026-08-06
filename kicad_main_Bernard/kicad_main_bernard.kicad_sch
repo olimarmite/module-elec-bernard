@@ -11468,7 +11468,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Bernard_Library:JST_1x4_1.5mm_V"
+		(property "Footprint" "Bernard_Library:JST ZH 4pin vertical"
 			(at 106.68 105.41 0)
 			(hide yes)
 			(show_name no)
