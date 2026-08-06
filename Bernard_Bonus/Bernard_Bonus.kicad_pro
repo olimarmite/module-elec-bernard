@@ -517,6 +517,7 @@
         "wire_width": 6
       },
       {
+        "clearance": 0.2,
         "name": "24V, 2mm",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 0,
@@ -666,7 +667,7 @@
         "uuid": "6ac723e1-596d-42a8-8320-f31e3d92be2f"
       }
     ],
-    "used_designators": "C37-40,#PWR17,#PWR40-41,#PWR82-89,#PWR93-94,#PWR99,#PWR102,R19,J1,J4-5,#FLG1-6,Lvl_shifter5-6,U1",
+    "used_designators": "C37-40,#PWR1-2,#PWR4-10,#PWR17,#PWR40-41,#PWR82-89,#PWR93-94,#PWR99,#PWR102,R19,J1,J4-5,#FLG1-6,Lvl_shifter5-6,U1",
     "variants": []
   },
   "sheets": [
@@ -679,7 +680,7 @@
       "level_shifter_with_capacitors"
     ],
     [
-      "351c4099-7c3c-4372-ac85-80a7697c96c1",
+      "e68db588-1f03-45ad-b5c8-e2c84ecbd960",
       "level_shifter_with_capacitors1"
     ]
   ],

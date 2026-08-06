@@ -206,6 +206,7 @@
 			(at 72.39 13.208 0)
 			(show_name no)
 			(do_not_autoplace no)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -255,9 +256,94 @@
 				)
 			)
 		)
-		(symbol "ATmega1284P_0_0"
+		(symbol "ATmega1284P_0_1"
+			(rectangle
+				(start 0 45.72)
+				(end 34.29 -50.8)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "ATmega1284P_1_1"
+			(pin bidirectional line
+				(at 36.83 5.08 180)
+				(length 2.54)
+				(name "PB5_(PCINT13/MOSI)"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 36.83 2.54 180)
+				(length 2.54)
+				(name "PB6_(PCINT14/OC3A/MISO)"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 36.83 0 180)
+				(length 2.54)
+				(name "PB7_(PCINT15/OC3B/SCK)"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -2.54 40.64 0)
+				(length 2.54)
+				(name "~{RESET}"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
 			(pin power_in line
-				(at -1.27 113.03 0)
+				(at 8.89 48.26 270)
 				(length 2.54)
 				(name "VCC"
 					(effects
@@ -275,7 +361,7 @@
 				)
 			)
 			(pin power_in line
-				(at 25.4 -48.26 0)
+				(at 8.89 -53.34 90)
 				(length 2.54)
 				(name "GND"
 					(effects
@@ -292,131 +378,8 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at 55.88 52.07 0)
-				(length 2.54)
-				(name "VCC"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "17"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-		)
-		(symbol "ATmega1284P_0_1"
-			(rectangle
-				(start -41.91 109.22)
-				(end 45.72 -46.99)
-				(stroke
-					(width 0)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-		)
-		(symbol "ATmega1284P_1_0"
-			(pin bidirectional line
-				(at 69.85 92.71 0)
-				(length 2.54)
-				(name ""
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number ""
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at -44.45 53.34 0)
-				(length 2.54)
-				(name "(PCINT13/MOSI)_PB5"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at 72.39 27.94 0)
-				(length 2.54)
-				(name "(PCINT14/OC3A/MISO)_PB6"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at 72.39 30.48 0)
-				(length 2.54)
-				(name "(PCINT15/OC3B/SCK)_PB7"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "3"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at 72.39 33.02 0)
-				(length 2.54)
-				(name "RESET"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "4"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
 			(pin output line
-				(at 72.39 10.16 0)
+				(at -2.54 30.48 0)
 				(length 2.54)
 				(name "XTAL2"
 					(effects
@@ -434,7 +397,7 @@
 				)
 			)
 			(pin input line
-				(at 72.39 7.62 0)
+				(at -2.54 35.56 0)
 				(length 2.54)
 				(name "XTAL1"
 					(effects
@@ -452,9 +415,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at 72.39 35.56 0)
+				(at 36.83 -27.94 180)
 				(length 2.54)
-				(name "(PCINT24/RXD0/T3)_PD0"
+				(name "PD0_(PCINT24/RXD0/T3)"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -470,9 +433,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at 72.39 38.1 0)
+				(at 36.83 -30.48 180)
 				(length 2.54)
-				(name "(PCINT25/TXD0)_PD1"
+				(name "PD1_(PCINT25/TXD0)"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -488,9 +451,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at 69.85 77.47 0)
+				(at 36.83 -33.02 180)
 				(length 2.54)
-				(name "(PCINT26/RXD1/INT0)_PD2"
+				(name "PD2_(PCINT26/RXD1/INT0)"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -506,9 +469,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at 69.85 80.01 0)
+				(at 36.83 -35.56 180)
 				(length 2.54)
-				(name "(PCINT27/TXD1/INT1)_PD3"
+				(name "PD3_(PCINT27/TXD1/INT1)"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -524,9 +487,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at 69.85 82.55 0)
+				(at 36.83 -38.1 180)
 				(length 2.54)
-				(name "(PCINT28/XCK1/OC1B)_PD4"
+				(name "PD4_(PCINT28/XCK1/OC1B)"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -542,9 +505,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at 69.85 85.09 0)
+				(at 36.83 -40.64 180)
 				(length 2.54)
-				(name "(PCINT29/OC1A)_PD5"
+				(name "PD5_(PCINT29/OC1A)"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -560,9 +523,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at 69.85 87.63 0)
+				(at 36.83 -43.18 180)
 				(length 2.54)
-				(name "(PCINT30/OC2B/ICP1)_PD6"
+				(name "PD6_(PCINT30/OC2B/ICP1)"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -578,9 +541,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at 69.85 90.17 0)
+				(at 36.83 -45.72 180)
 				(length 2.54)
-				(name "(PCINT31/OC2A)_PD7"
+				(name "PD7_(PCINT31/OC2A)"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -595,9 +558,29 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at 43.18 -48.26 0)
+			(pin passive line
+				(at 8.89 48.26 270)
 				(length 2.54)
+				(hide yes)
+				(name "VCC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "17"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 8.89 -53.34 90)
+				(length 2.54)
+				(hide yes)
 				(name "GND"
 					(effects
 						(font
@@ -614,9 +597,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at 72.39 25.4 0)
+				(at 36.83 -5.08 180)
 				(length 2.54)
-				(name "(PCINT16/SCL)_PC0"
+				(name "PC0_(PCINT16/SCL)"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -632,9 +615,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at 72.39 27.94 0)
+				(at 36.83 -7.62 180)
 				(length 2.54)
-				(name "(PCINT17/SDA)_PC1"
+				(name "PC1_(PCINT17/SDA)"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -650,9 +633,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at 72.39 30.48 0)
+				(at 36.83 -10.16 180)
 				(length 2.54)
-				(name "(PCINT18/TCK)_PC2"
+				(name "PC2_(PCINT18/TCK)"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -668,9 +651,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at 72.39 33.02 0)
+				(at 36.83 -12.7 180)
 				(length 2.54)
-				(name "(PCINT19/TMS)_PC3"
+				(name "PC3_(PCINT19/TMS)"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -686,7 +669,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 72.39 35.56 0)
+				(at 36.83 -15.24 180)
 				(length 2.54)
 				(name "PC4_(TDO/PCINT20)"
 					(effects
@@ -704,7 +687,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 72.39 38.1 0)
+				(at 36.83 -17.78 180)
 				(length 2.54)
 				(name "PC5_(TDI/PCINT21)"
 					(effects
@@ -722,7 +705,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 69.85 77.47 0)
+				(at 36.83 -20.32 180)
 				(length 2.54)
 				(name "PC6_(TOSC1/PCINT22)"
 					(effects
@@ -740,7 +723,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 69.85 80.01 0)
+				(at 36.83 -22.86 180)
 				(length 2.54)
 				(name "PC7_(TOSC2/PCINT23)"
 					(effects
@@ -758,7 +741,7 @@
 				)
 			)
 			(pin power_in line
-				(at 16.51 102.87 0)
+				(at 11.43 48.26 270)
 				(length 2.54)
 				(name "AVCC"
 					(effects
@@ -775,9 +758,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at 6.35 -48.26 0)
+			(pin passive line
+				(at 8.89 -53.34 90)
 				(length 2.54)
+				(hide yes)
 				(name "GND"
 					(effects
 						(font
@@ -793,8 +777,26 @@
 					)
 				)
 			)
+			(pin passive line
+				(at -2.54 25.4 0)
+				(length 2.54)
+				(name "AREF"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "29"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
 			(pin bidirectional line
-				(at 69.85 82.55 0)
+				(at 36.83 22.86 180)
 				(length 2.54)
 				(name "PA7_(ADC7/PCINT7)"
 					(effects
@@ -812,7 +814,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 69.85 85.09 0)
+				(at 36.83 25.4 180)
 				(length 2.54)
 				(name "PA6_(ADC6/PCINT6)"
 					(effects
@@ -830,7 +832,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 69.85 87.63 0)
+				(at 36.83 27.94 180)
 				(length 2.54)
 				(name "PA5_(ADC5/PCINT5)"
 					(effects
@@ -848,7 +850,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 69.85 90.17 0)
+				(at 36.83 30.48 180)
 				(length 2.54)
 				(name "PA4_(ADC4/PCINT4)"
 					(effects
@@ -866,7 +868,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 69.85 92.71 0)
+				(at 36.83 33.02 180)
 				(length 2.54)
 				(name "PA3_(ADC3/PCINT3)"
 					(effects
@@ -884,7 +886,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 69.85 95.25 0)
+				(at 36.83 35.56 180)
 				(length 2.54)
 				(name "PA2_(ADC2/PCINT2)"
 					(effects
@@ -902,7 +904,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 69.85 97.79 0)
+				(at 36.83 38.1 180)
 				(length 2.54)
 				(name "PA1_(ADC1/PCINT1)"
 					(effects
@@ -920,7 +922,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 69.85 100.33 0)
+				(at 36.83 40.64 180)
 				(length 2.54)
 				(name "PA0_(ADC0/PCINT0)"
 					(effects
@@ -937,9 +939,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at -3.81 104.14 0)
+			(pin passive line
+				(at 8.89 48.26 270)
 				(length 2.54)
+				(hide yes)
 				(name "VCC"
 					(effects
 						(font
@@ -955,9 +958,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at -6.35 -43.18 0)
+			(pin passive line
+				(at 8.89 -53.34 90)
 				(length 2.54)
+				(hide yes)
 				(name "GND"
 					(effects
 						(font
@@ -974,7 +978,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 69.85 102.87 0)
+				(at 36.83 17.78 180)
 				(length 2.54)
 				(name "PB0_(XCK0/T0/PCINT8)"
 					(effects
@@ -992,7 +996,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 69.85 105.41 0)
+				(at 36.83 15.24 180)
 				(length 2.54)
 				(name "PB1_(T1/CLKO/PCINT9)"
 					(effects
@@ -1010,7 +1014,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 69.85 107.95 0)
+				(at 36.83 12.7 180)
 				(length 2.54)
 				(name "PB2_(AIN0/INT2/PCINT10)"
 					(effects
@@ -1028,7 +1032,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 69.85 110.49 0)
+				(at 36.83 10.16 180)
 				(length 2.54)
 				(name "PB3_(AIN1/OC0A/PCINT11)"
 					(effects
@@ -1046,7 +1050,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 69.85 113.03 0)
+				(at 36.83 7.62 180)
 				(length 2.54)
 				(name "PB4_(SS/OC0B/PCINT12)"
 					(effects

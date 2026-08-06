@@ -4303,7 +4303,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Bernard_Library:JST_1x5_1.5mm_V"
+		(property "Footprint" "Bernard_Library:JST_1x6_1.5mm_V"
 			(at 213.36 91.44 0)
 			(hide yes)
 			(show_name no)

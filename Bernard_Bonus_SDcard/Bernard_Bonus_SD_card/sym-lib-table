@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "Bernard_Library") (type "KiCad") (uri "//wsl.localhost/Ubuntu/home/paul/module-elec-bernard/Bernard_Library/Bernard_Library.kicad_sym") (options "") (descr ""))
+)
