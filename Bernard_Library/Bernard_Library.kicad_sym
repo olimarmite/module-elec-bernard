@@ -4224,7 +4224,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-223-3_TabPin2"
+		(property "Footprint" "Bernard_Library:LDO 5V to 3.3V"
 			(at -1.27 10.414 0)
 			(show_name no)
 			(do_not_autoplace no)
