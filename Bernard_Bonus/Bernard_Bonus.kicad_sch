@@ -102,48 +102,46 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Bernard_Library:ATmega_1284P"
+		(symbol "Bernard_Library:ATmega1284P"
 			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
+			(in_bom no)
+			(on_board no)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at -12.7 49.53 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left bottom)
-				)
-			)
-			(property "Value" "ATmega_1284P"
-				(at -1.27 -49.53 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left top)
-				)
-			)
-			(property "Footprint" "Package_DFN_QFN:QFN-44-1EP_7x7mm_P0.5mm_EP5.2x5.2mm"
-				(at 0 -66.548 0)
+				(at 72.39 13.208 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
-						(italic yes)
+					)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
 					)
 				)
 			)
 			(property "Datasheet" ""
-				(at 0 -67.31 0)
+				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -164,32 +162,10 @@
 					)
 				)
 			)
-			(property "ki_keywords" "AVR 8bit Microcontroller MegaAVR PicoPower"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "QFN*1EP*7x7mm*P0.5mm*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "ATmega_1284P_0_1"
+			(symbol "ATmega1284P_0_1"
 				(rectangle
-					(start -12.7 48.26)
-					(end 21.59 -48.26)
+					(start 0 45.72)
+					(end 34.29 -50.8)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -199,9 +175,9 @@
 					)
 				)
 			)
-			(symbol "ATmega_1284P_1_1"
+			(symbol "ATmega1284P_1_1"
 				(pin bidirectional line
-					(at 24.13 7.62 180)
+					(at 36.83 5.08 180)
 					(length 2.54)
 					(name "PB5_(PCINT13/MOSI)"
 						(effects
@@ -219,7 +195,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 24.13 5.08 180)
+					(at 36.83 2.54 180)
 					(length 2.54)
 					(name "PB6_(PCINT14/OC3A/MISO)"
 						(effects
@@ -237,7 +213,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 24.13 2.54 180)
+					(at 36.83 0 180)
 					(length 2.54)
 					(name "PB7_(PCINT15/OC3B/SCK)"
 						(effects
@@ -255,7 +231,7 @@
 					)
 				)
 				(pin input line
-					(at -15.24 43.18 0)
+					(at -2.54 40.64 0)
 					(length 2.54)
 					(name "~{RESET}"
 						(effects
@@ -273,7 +249,7 @@
 					)
 				)
 				(pin power_in line
-					(at -3.81 50.8 270)
+					(at 8.89 48.26 270)
 					(length 2.54)
 					(name "VCC"
 						(effects
@@ -291,7 +267,7 @@
 					)
 				)
 				(pin power_in line
-					(at -3.81 -50.8 90)
+					(at 8.89 -53.34 90)
 					(length 2.54)
 					(name "GND"
 						(effects
@@ -309,7 +285,7 @@
 					)
 				)
 				(pin output line
-					(at -15.24 33.02 0)
+					(at -2.54 30.48 0)
 					(length 2.54)
 					(name "XTAL2"
 						(effects
@@ -327,7 +303,7 @@
 					)
 				)
 				(pin input line
-					(at -15.24 38.1 0)
+					(at -2.54 35.56 0)
 					(length 2.54)
 					(name "XTAL1"
 						(effects
@@ -345,7 +321,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 24.13 -25.4 180)
+					(at 36.83 -27.94 180)
 					(length 2.54)
 					(name "PD0_(PCINT24/RXD0/T3)"
 						(effects
@@ -363,7 +339,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 24.13 -27.94 180)
+					(at 36.83 -30.48 180)
 					(length 2.54)
 					(name "PD1_(PCINT25/TXD0)"
 						(effects
@@ -381,7 +357,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 24.13 -30.48 180)
+					(at 36.83 -33.02 180)
 					(length 2.54)
 					(name "PD2_(PCINT26/RXD1/INT0)"
 						(effects
@@ -399,7 +375,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 24.13 -33.02 180)
+					(at 36.83 -35.56 180)
 					(length 2.54)
 					(name "PD3_(PCINT27/TXD1/INT1)"
 						(effects
@@ -417,7 +393,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 24.13 -35.56 180)
+					(at 36.83 -38.1 180)
 					(length 2.54)
 					(name "PD4_(PCINT28/XCK1/OC1B)"
 						(effects
@@ -435,7 +411,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 24.13 -38.1 180)
+					(at 36.83 -40.64 180)
 					(length 2.54)
 					(name "PD5_(PCINT29/OC1A)"
 						(effects
@@ -453,7 +429,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 24.13 -40.64 180)
+					(at 36.83 -43.18 180)
 					(length 2.54)
 					(name "PD6_(PCINT30/OC2B/ICP1)"
 						(effects
@@ -471,7 +447,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 24.13 -43.18 180)
+					(at 36.83 -45.72 180)
 					(length 2.54)
 					(name "PD7_(PCINT31/OC2A)"
 						(effects
@@ -489,7 +465,7 @@
 					)
 				)
 				(pin passive line
-					(at -3.81 50.8 270)
+					(at 8.89 48.26 270)
 					(length 2.54)
 					(hide yes)
 					(name "VCC"
@@ -508,7 +484,7 @@
 					)
 				)
 				(pin passive line
-					(at -3.81 -50.8 90)
+					(at 8.89 -53.34 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -527,7 +503,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 24.13 -2.54 180)
+					(at 36.83 -5.08 180)
 					(length 2.54)
 					(name "PC0_(PCINT16/SCL)"
 						(effects
@@ -545,7 +521,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 24.13 -5.08 180)
+					(at 36.83 -7.62 180)
 					(length 2.54)
 					(name "PC1_(PCINT17/SDA)"
 						(effects
@@ -563,7 +539,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 24.13 -7.62 180)
+					(at 36.83 -10.16 180)
 					(length 2.54)
 					(name "PC2_(PCINT18/TCK)"
 						(effects
@@ -581,7 +557,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 24.13 -10.16 180)
+					(at 36.83 -12.7 180)
 					(length 2.54)
 					(name "PC3_(PCINT19/TMS)"
 						(effects
@@ -599,7 +575,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 24.13 -12.7 180)
+					(at 36.83 -15.24 180)
 					(length 2.54)
 					(name "PC4_(TDO/PCINT20)"
 						(effects
@@ -617,7 +593,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 24.13 -15.24 180)
+					(at 36.83 -17.78 180)
 					(length 2.54)
 					(name "PC5_(TDI/PCINT21)"
 						(effects
@@ -635,7 +611,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 24.13 -17.78 180)
+					(at 36.83 -20.32 180)
 					(length 2.54)
 					(name "PC6_(TOSC1/PCINT22)"
 						(effects
@@ -653,7 +629,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 24.13 -20.32 180)
+					(at 36.83 -22.86 180)
 					(length 2.54)
 					(name "PC7_(TOSC2/PCINT23)"
 						(effects
@@ -671,7 +647,7 @@
 					)
 				)
 				(pin power_in line
-					(at -1.27 50.8 270)
+					(at 11.43 48.26 270)
 					(length 2.54)
 					(name "AVCC"
 						(effects
@@ -689,7 +665,7 @@
 					)
 				)
 				(pin passive line
-					(at -3.81 -50.8 90)
+					(at 8.89 -53.34 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -708,7 +684,7 @@
 					)
 				)
 				(pin passive line
-					(at -15.24 27.94 0)
+					(at -2.54 25.4 0)
 					(length 2.54)
 					(name "AREF"
 						(effects
@@ -726,7 +702,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 24.13 25.4 180)
+					(at 36.83 22.86 180)
 					(length 2.54)
 					(name "PA7_(ADC7/PCINT7)"
 						(effects
@@ -744,7 +720,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 24.13 27.94 180)
+					(at 36.83 25.4 180)
 					(length 2.54)
 					(name "PA6_(ADC6/PCINT6)"
 						(effects
@@ -762,7 +738,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 24.13 30.48 180)
+					(at 36.83 27.94 180)
 					(length 2.54)
 					(name "PA5_(ADC5/PCINT5)"
 						(effects
@@ -780,7 +756,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 24.13 33.02 180)
+					(at 36.83 30.48 180)
 					(length 2.54)
 					(name "PA4_(ADC4/PCINT4)"
 						(effects
@@ -798,7 +774,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 24.13 35.56 180)
+					(at 36.83 33.02 180)
 					(length 2.54)
 					(name "PA3_(ADC3/PCINT3)"
 						(effects
@@ -816,7 +792,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 24.13 38.1 180)
+					(at 36.83 35.56 180)
 					(length 2.54)
 					(name "PA2_(ADC2/PCINT2)"
 						(effects
@@ -834,7 +810,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 24.13 40.64 180)
+					(at 36.83 38.1 180)
 					(length 2.54)
 					(name "PA1_(ADC1/PCINT1)"
 						(effects
@@ -852,7 +828,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 24.13 43.18 180)
+					(at 36.83 40.64 180)
 					(length 2.54)
 					(name "PA0_(ADC0/PCINT0)"
 						(effects
@@ -870,7 +846,7 @@
 					)
 				)
 				(pin passive line
-					(at -3.81 50.8 270)
+					(at 8.89 48.26 270)
 					(length 2.54)
 					(hide yes)
 					(name "VCC"
@@ -889,7 +865,7 @@
 					)
 				)
 				(pin passive line
-					(at -3.81 -50.8 90)
+					(at 8.89 -53.34 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -908,7 +884,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 24.13 20.32 180)
+					(at 36.83 17.78 180)
 					(length 2.54)
 					(name "PB0_(XCK0/T0/PCINT8)"
 						(effects
@@ -926,7 +902,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 24.13 17.78 180)
+					(at 36.83 15.24 180)
 					(length 2.54)
 					(name "PB1_(T1/CLKO/PCINT9)"
 						(effects
@@ -944,7 +920,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 24.13 15.24 180)
+					(at 36.83 12.7 180)
 					(length 2.54)
 					(name "PB2_(AIN0/INT2/PCINT10)"
 						(effects
@@ -962,7 +938,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 24.13 12.7 180)
+					(at 36.83 10.16 180)
 					(length 2.54)
 					(name "PB3_(AIN1/OC0A/PCINT11)"
 						(effects
@@ -980,7 +956,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 24.13 10.16 180)
+					(at 36.83 7.62 180)
 					(length 2.54)
 					(name "PB4_(SS/OC0B/PCINT12)"
 						(effects
@@ -1411,7 +1387,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Package_TO_SOT_SMD:SOT-223-3_TabPin2"
+			(property "Footprint" "Bernard_Library:LDO 5V to 3.3V"
 				(at -1.27 10.414 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5053,6 +5029,12 @@
 		(uuid "613dd4f2-fe94-4c62-9152-8058be503112")
 	)
 	(junction
+		(at 41.91 95.25)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "634f5cfc-932c-46a7-b390-ca8b15fde4fe")
+	)
+	(junction
 		(at 139.7 68.58)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5107,6 +5089,12 @@
 		(uuid "98ab07eb-bc2f-46bb-af89-74f6f5869bb7")
 	)
 	(junction
+		(at 44.45 92.71)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9de0cee8-9b96-4f94-a831-161132d93bd4")
+	)
+	(junction
 		(at 162.56 73.66)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5117,12 +5105,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "b71f5a06-1c8c-4fdc-a317-97e073a3f974")
-	)
-	(junction
-		(at 95.25 130.81)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "cf717455-d42e-4a09-99bf-d95e13a06c1e")
 	)
 	(junction
 		(at 30.48 95.25)
@@ -5159,6 +5141,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "eaac930b-682c-42fa-903c-ad3ac951a298")
+	)
+	(junction
+		(at 95.25 130.81)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f4862587-230e-4e33-9467-c7688d7d165a")
 	)
 	(junction
 		(at 259.08 36.83)
@@ -5630,6 +5618,16 @@
 	)
 	(wire
 		(pts
+			(xy 30.48 96.52) (xy 41.91 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "36d5f3aa-a368-4d44-942c-08509251287c")
+	)
+	(wire
+		(pts
 			(xy 15.24 95.25) (xy 15.24 100.33)
 		)
 		(stroke
@@ -5907,6 +5905,16 @@
 			(type default)
 		)
 		(uuid "5f421dfb-2f5f-4685-9391-33961c73b8fb")
+	)
+	(wire
+		(pts
+			(xy 44.45 95.25) (xy 44.45 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "62d24144-3d7d-4ae4-a8aa-a06c0a574207")
 	)
 	(wire
 		(pts
@@ -6250,16 +6258,6 @@
 	)
 	(wire
 		(pts
-			(xy 96.52 130.81) (xy 95.25 130.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "81d2d466-36b8-46a4-94cf-d952608e9d2f")
-	)
-	(wire
-		(pts
 			(xy 236.22 36.83) (xy 236.22 55.88)
 		)
 		(stroke
@@ -6287,6 +6285,16 @@
 			(type default)
 		)
 		(uuid "8550f426-4f2d-44c9-bfca-a62a30239eef")
+	)
+	(wire
+		(pts
+			(xy 30.48 95.25) (xy 30.48 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "85fa6d25-92b8-4c63-86b9-79ff842f47b3")
 	)
 	(wire
 		(pts
@@ -6600,6 +6608,16 @@
 	)
 	(wire
 		(pts
+			(xy 41.91 95.25) (xy 44.45 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c27fc7ec-8ed3-4839-a4bd-e83274b57e32")
+	)
+	(wire
+		(pts
 			(xy 15.24 85.09) (xy 15.24 95.25)
 		)
 		(stroke
@@ -6820,6 +6838,16 @@
 	)
 	(wire
 		(pts
+			(xy 95.25 130.81) (xy 99.06 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "de34efd8-63f8-4e02-9d58-a175ac692a19")
+	)
+	(wire
+		(pts
 			(xy 201.93 69.85) (xy 209.55 69.85)
 		)
 		(stroke
@@ -6857,6 +6885,16 @@
 			(type default)
 		)
 		(uuid "e856c141-7f99-4ae4-ac2a-4c48af4aee1b")
+	)
+	(wire
+		(pts
+			(xy 41.91 96.52) (xy 41.91 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e87e63e5-0b88-4aa3-9a0d-9f2bb68ad23b")
 	)
 	(wire
 		(pts
@@ -7279,7 +7317,7 @@
 		(uuid "cd3727e4-20aa-45fb-9d7c-007bc12c8e4c")
 	)
 	(label "SDA"
-		(at 96.52 130.81 0)
+		(at 99.06 130.81 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14176,8 +14214,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Bernard_Library:ATmega_1284P")
-		(at 59.69 125.73 0)
+		(lib_id "Bernard_Library:ATmega1284P")
+		(at 46.99 123.19 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14187,7 +14225,7 @@
 		(dnp no)
 		(uuid "d20e66d0-513c-4fba-a5ff-bf4c359195f3")
 		(property "Reference" "U1"
-			(at 62.738 175.26 0)
+			(at 50.038 172.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14198,7 +14236,7 @@
 			)
 		)
 		(property "Value" "ATmega_1284P"
-			(at 67.056 175.26 0)
+			(at 54.356 172.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14208,20 +14246,19 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Bernard_Library:ATmega_1284P_44pin_TQFP"
-			(at 59.69 192.278 0)
+		(property "Footprint" "Bernard_Library:atmega 1284P"
+			(at 46.99 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
-					(italic yes)
 				)
 			)
 		)
 		(property "Datasheet" ""
-			(at 59.69 193.04 0)
+			(at 46.99 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14232,7 +14269,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 59.69 125.73 0)
+			(at 46.99 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
