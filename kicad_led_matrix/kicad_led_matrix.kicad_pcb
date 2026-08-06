@@ -89,7 +89,6 @@
 		)
 		(capping no)
 		(filling no)
-		(zone_defaults)
 		(pcbplotparams
 			(layerselection 0x00000000_00000000_55555555_5755f5ff)
 			(plot_on_all_layers_selection 0x00000000_00000000_00000000_00000000)
@@ -185,6 +184,12 @@
 		(path "/60dbaf3a-0378-48d3-93bf-07465250d246")
 		(sheetname "/")
 		(sheetfile "kicad_led_matrix.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
@@ -299,6 +304,12 @@
 		(path "/56d70321-57a7-4e7f-856e-011fdd613e53")
 		(sheetname "/")
 		(sheetfile "kicad_led_matrix.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -476,6 +487,12 @@
 		(path "/ea4aabe7-f357-4f51-92e1-706071d93791")
 		(sheetname "/")
 		(sheetfile "kicad_led_matrix.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -579,6 +596,12 @@
 		(path "/6427fb15-1b79-46f5-ba62-0a2b202556f1")
 		(sheetname "/")
 		(sheetfile "kicad_led_matrix.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
@@ -635,15 +658,16 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Bernard_Library:Capacitor"
+	(footprint "Bernard_Library:Capacitor 0603"
 		(layer "F.Cu")
 		(uuid "976b25e8-09eb-4007-9b6a-0c224c909a60")
 		(at 108.25 107.25 180)
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor handsolder")
 		(property "Reference" "C1"
-			(at 0 -1.43 0)
+			(at 0 -1.43 180)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "a787cba9-7295-4c5b-811b-c732ea7f8a74")
 			(effects
 				(font
@@ -653,7 +677,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 0 1.43 0)
+			(at 0 1.43 180)
 			(layer "F.Fab")
 			(uuid "b928f830-9137-49f7-8397-3721fae9f73a")
 			(effects
@@ -664,7 +688,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "4dd7065a-ba27-46e4-bc6b-957b3b94517f")
@@ -675,7 +699,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "c091cc5a-60ea-4bba-a9d5-8166b0aeee8d")
@@ -686,7 +710,7 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "37ca279c-0cd0-461d-b9f4-3a927fa7daf5")
@@ -841,6 +865,14 @@
 		(path "/0d061ec5-7f91-4109-9c73-2ed60d1f4ec8")
 		(sheetname "/")
 		(sheetfile "kicad_led_matrix.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "9" "14" "8" "12" "1" "7" "2" "5" "13" "16" "15" "11" "6" "10"
+					"4" "3"
+				)
+			)
+		)
 		(attr smd exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1484,6 +1516,12 @@
 		(path "/5897b7cd-ce74-4632-a833-2fa4070e49d3")
 		(sheetname "/")
 		(sheetfile "kicad_led_matrix.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -1587,6 +1625,12 @@
 		(path "/3f182e7e-a25e-4985-8b0a-5aa8524b4d5f")
 		(sheetname "/")
 		(sheetfile "kicad_led_matrix.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1764,6 +1808,12 @@
 		(path "/6b8be81c-a78f-4b85-92bd-92c08e70a837")
 		(sheetname "/")
 		(sheetfile "kicad_led_matrix.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -1867,6 +1917,12 @@
 		(path "/b10506c0-18b8-417e-af69-a6fa6038a585")
 		(sheetname "/")
 		(sheetfile "kicad_led_matrix.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -1970,28 +2026,12 @@
 		(uuid "0c3e0397-6c62-41d0-bb51-5788a125d1f2")
 	)
 	(segment
-		(start 97.2 109.95)
-		(end 97.19425 109.94425)
-		(width 0.5)
-		(layer "F.Cu")
-		(net "+5V")
-		(uuid "0e2de209-3b77-4576-b30d-84591ee24155")
-	)
-	(segment
 		(start 104.6865 99.365)
 		(end 107.765 99.365)
 		(width 0.5)
 		(layer "F.Cu")
 		(net "+5V")
 		(uuid "11336b53-9be2-483b-8535-673a315f136a")
-	)
-	(segment
-		(start 106 110.25)
-		(end 96.8885 110.25)
-		(width 0.5)
-		(layer "F.Cu")
-		(net "+5V")
-		(uuid "191a59b3-e60a-4d7c-9050-78a11c51ed82")
 	)
 	(segment
 		(start 108.225 99.825)
@@ -2002,20 +2042,12 @@
 		(uuid "1e86e57a-0570-48cc-918b-95afc7ac88d7")
 	)
 	(segment
-		(start 96.25 112.8635)
-		(end 96.25 110.8885)
+		(start 105.93075 110.31925)
+		(end 96.81925 110.31925)
 		(width 0.5)
 		(layer "F.Cu")
 		(net "+5V")
-		(uuid "21c1395d-6e5c-42a7-a0f7-997fa2a01236")
-	)
-	(segment
-		(start 96.8885 110.25)
-		(end 97.19425 109.94425)
-		(width 0.5)
-		(layer "F.Cu")
-		(net "+5V")
-		(uuid "3bc1579f-2a9b-4946-a49a-7daf907687cf")
+		(uuid "1f6c8390-8e6d-40ca-a682-42f900c6ddca")
 	)
 	(segment
 		(start 98.425 108.7135)
@@ -2066,14 +2098,6 @@
 		(uuid "82577d41-e1a1-464f-bd3a-600847473f99")
 	)
 	(segment
-		(start 97.19425 109.94425)
-		(end 98.425 108.7135)
-		(width 0.5)
-		(layer "F.Cu")
-		(net "+5V")
-		(uuid "932c564d-d38b-4ea9-9e90-9d88b9e11f81")
-	)
-	(segment
 		(start 96.2 88.6)
 		(end 96.2 87)
 		(width 0.5)
@@ -2090,20 +2114,20 @@
 		(uuid "a3342f05-2283-4561-93b5-25ec8ccdb09a")
 	)
 	(segment
-		(start 96.25 110.8885)
-		(end 96.8885 110.25)
-		(width 0.5)
-		(layer "F.Cu")
-		(net "+5V")
-		(uuid "b755db70-666c-467a-81f1-a309a94442ae")
-	)
-	(segment
 		(start 98.3115 89)
 		(end 96.6 89)
 		(width 0.5)
 		(layer "F.Cu")
 		(net "+5V")
 		(uuid "bb6a926a-5929-418b-9a0a-76db6ec88f73")
+	)
+	(segment
+		(start 106 110.25)
+		(end 105.93075 110.31925)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "+5V")
+		(uuid "c681cf47-5e66-40ba-8d57-3ee350c7dad7")
 	)
 	(segment
 		(start 107.225 105.3635)
@@ -2114,12 +2138,36 @@
 		(uuid "d0156428-6762-4ba5-bd04-604f8bef79c2")
 	)
 	(segment
+		(start 96.81925 110.31925)
+		(end 98.425 108.7135)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "+5V")
+		(uuid "d6af15b0-2738-4c5b-953b-438cf1faa94c")
+	)
+	(segment
+		(start 96.28 110.8585)
+		(end 96.81925 110.31925)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "+5V")
+		(uuid "e8a8dd29-e719-45ad-8e83-c70ef8dd5700")
+	)
+	(segment
 		(start 107.3875 107.25)
 		(end 107.3875 108.6125)
 		(width 0.5)
 		(layer "F.Cu")
 		(net "+5V")
 		(uuid "e9d04cd7-0949-48e1-81cb-06e6c20227bc")
+	)
+	(segment
+		(start 96.28 112.94)
+		(end 96.28 110.8585)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "+5V")
+		(uuid "f2dfdca9-5c24-4fe2-83da-1f6932e8ffb3")
 	)
 	(via
 		(at 98.425 90.9135)
