@@ -8759,7 +8759,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_SO:TSSOP-28-1EP_4.4x9.7mm_P0.65mm_EP3.4x9.7mm_Mask3.1x4.05mm_ThermalVias"
+		(property "Footprint" "Bernard_Library:TAS5805MPWPR"
 			(at 186.69 107.95 0)
 			(hide yes)
 			(show_name no)
