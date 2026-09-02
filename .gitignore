@@ -23,10 +23,15 @@ fp-info-cache
 # Autorouter files (exported from Pcbnew)
 *.dsn
 *.ses
-/kicad_bernard/.history
-/kicad_led_matrix/.history
 .history/
 *.lck
 
 # KiCad crash/session recovery snapshots (full project copies, shouldn't be versioned)
 _restore_backup_*/
+
+# Generated reports (build output, not source)
+erc_report.json
+drc_report.json
+
+# Gerber/drill exports (regenerate from KiCad, publish via releases instead of tracking)
+/pcb_design/gerbers/
