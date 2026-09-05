@@ -35,3 +35,4 @@ drc_report.json
 
 # Gerber/drill exports (regenerate from KiCad, publish via releases instead of tracking)
 /pcb_design/gerbers/
+software/firmware/main_pcb/build/
