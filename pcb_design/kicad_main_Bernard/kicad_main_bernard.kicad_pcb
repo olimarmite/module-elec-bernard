@@ -2625,7 +2625,7 @@
 				)
 			)
 		)
-		(property "Value" "18uF"
+		(property "Value" "22pF"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(uuid "2500b913-c385-4386-b962-b20c279ced0d")
@@ -3532,7 +3532,7 @@
 				)
 			)
 		)
-		(property "Value" "18uF"
+		(property "Value" "22pf"
 			(at 0.1375 -2 90)
 			(layer "F.Fab")
 			(uuid "e089619f-99f7-42b8-af48-705ca7f54bba")
