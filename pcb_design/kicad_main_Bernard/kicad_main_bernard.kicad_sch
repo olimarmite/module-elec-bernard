@@ -2726,466 +2726,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Bernard_Library:_Pin_header_1*9"
-			(exclude_from_sim no)
-			(in_bom no)
-			(on_board no)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "PH_1*9_"
-				(at -1.524 12.954 0)
-				(show_name no)
-				(do_not_autoplace yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "_Pin_header_1*9_0_0"
-				(pin bidirectional line
-					(at -2.54 -10.16 0)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -2.54 -7.62 0)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -2.54 -5.08 0)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -2.54 -2.54 0)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -2.54 0 0)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -2.54 2.54 0)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -2.54 5.08 0)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -2.54 7.62 0)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -2.54 10.16 0)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "9"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(symbol "_Pin_header_1*9_0_1"
-				(rectangle
-					(start 0 11.43)
-					(end 2.54 -11.43)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Bernard_Library:_pin header_1*8"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "PH_1*8_"
-				(at -1.778 11.938 0)
-				(show_name no)
-				(do_not_autoplace yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "_pin header_1*8_0_0"
-				(pin bidirectional line
-					(at -2.54 8.89 0)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -2.54 3.81 0)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -2.54 1.27 0)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -2.54 -1.27 0)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -2.54 -3.81 0)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -2.54 -6.35 0)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -2.54 -8.89 0)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(symbol "_pin header_1*8_0_1"
-				(rectangle
-					(start 0 10.16)
-					(end 2.54 -10.16)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "_pin header_1*8_1_0"
-				(pin bidirectional line
-					(at -2.54 6.35 0)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Bernard_Library:_pin_header_1*7"
 			(exclude_from_sim no)
 			(in_bom no)
@@ -6869,6 +6409,30 @@
 		(uuid "fa1b822e-13e9-4c27-92e2-f7da970b5da1")
 	)
 	(no_connect
+		(at 80.01 93.98)
+		(uuid "042ff732-cb4d-4c84-819f-82a00deadcb6")
+	)
+	(no_connect
+		(at 80.01 50.8)
+		(uuid "073fce71-3e3d-494f-be3f-93f8e1bbe63e")
+	)
+	(no_connect
+		(at 80.01 104.14)
+		(uuid "0abbb837-7835-4b5c-a03c-fc2de6fa350e")
+	)
+	(no_connect
+		(at 39.37 91.44)
+		(uuid "0d8cd89f-2142-4b9c-94e9-b4744f9b31a5")
+	)
+	(no_connect
+		(at 39.37 104.14)
+		(uuid "10c480a0-0883-4695-b4f3-54d6fa791f9f")
+	)
+	(no_connect
+		(at 39.37 101.6)
+		(uuid "1287a2cf-e8da-4d36-b416-543cf51bee6f")
+	)
+	(no_connect
 		(at 39.37 157.48)
 		(uuid "13e07e04-6eda-49a9-a367-7b0749e6a7f3")
 	)
@@ -6877,8 +6441,28 @@
 		(uuid "15b74d75-d9c2-471f-98e9-0227afa06331")
 	)
 	(no_connect
+		(at 39.37 93.98)
+		(uuid "21958cb3-c52b-4670-b354-7adcfdd01101")
+	)
+	(no_connect
 		(at 39.37 162.56)
 		(uuid "227f49ea-5cf8-4ba8-b9a0-0a3a3279608e")
+	)
+	(no_connect
+		(at 39.37 96.52)
+		(uuid "2cc50a31-ba40-428c-be2c-f9a7fa0fb763")
+	)
+	(no_connect
+		(at 80.01 86.36)
+		(uuid "3e9c2eb5-dfdc-4307-88ac-a4ef097f5fa5")
+	)
+	(no_connect
+		(at 80.01 88.9)
+		(uuid "5d51ab66-e547-4600-a1f7-a95be37f68b4")
+	)
+	(no_connect
+		(at 80.01 45.72)
+		(uuid "641614b6-4c8b-42fd-aaa8-b6633c248e09")
 	)
 	(no_connect
 		(at 80.01 121.92)
@@ -6889,12 +6473,28 @@
 		(uuid "67587388-565f-4bbd-96e5-3ccceb0b2fe5")
 	)
 	(no_connect
+		(at 80.01 55.88)
+		(uuid "6875bc29-e531-48a5-a209-f3263b72441e")
+	)
+	(no_connect
+		(at 80.01 40.64)
+		(uuid "7634d3df-0cd7-4524-9a59-e871d1008b29")
+	)
+	(no_connect
+		(at 39.37 99.06)
+		(uuid "7b62a523-2824-4a41-81d4-a66a296d8e05")
+	)
+	(no_connect
 		(at 80.01 127)
 		(uuid "7b960237-c004-4295-86c3-c7ad0ab79eb7")
 	)
 	(no_connect
 		(at 39.37 167.64)
 		(uuid "7e8be1ae-4d98-4b2e-b2e4-a181f6b75a90")
+	)
+	(no_connect
+		(at 39.37 86.36)
+		(uuid "85c609f0-e251-4575-98b4-5b8b5c09b427")
 	)
 	(no_connect
 		(at 80.01 76.2)
@@ -6905,8 +6505,24 @@
 		(uuid "8f066763-e7db-46ae-a95f-d5c1255f4387")
 	)
 	(no_connect
+		(at 80.01 96.52)
+		(uuid "9312e4d2-6332-40e4-95f0-717b4f804ccc")
+	)
+	(no_connect
 		(at 80.01 124.46)
 		(uuid "93d4e897-5951-4d6d-a661-198d9cc23a1a")
+	)
+	(no_connect
+		(at 80.01 101.6)
+		(uuid "99976e99-0d10-41f4-a851-94adc5987c0f")
+	)
+	(no_connect
+		(at 39.37 88.9)
+		(uuid "9b07bf5e-1920-4d1f-90f6-79dd4d670d83")
+	)
+	(no_connect
+		(at 80.01 53.34)
+		(uuid "b0645170-bbb1-4ee4-b6a6-12e05ce696ef")
 	)
 	(no_connect
 		(at 80.01 73.66)
@@ -6917,12 +6533,32 @@
 		(uuid "bccffa36-13cc-4168-a968-ffe24009b8c3")
 	)
 	(no_connect
+		(at 80.01 99.06)
+		(uuid "cdab1297-e10d-405e-af36-a1efd2cc35e2")
+	)
+	(no_connect
+		(at 80.01 58.42)
+		(uuid "cdcace4e-82db-4df0-99ef-f202e0d22030")
+	)
+	(no_connect
 		(at 80.01 81.28)
 		(uuid "dd8da472-1d4b-4dea-b117-d14bc8118103")
 	)
 	(no_connect
 		(at 80.01 78.74)
 		(uuid "e20a3649-4914-41c2-bc3a-3b4f1dbefcd3")
+	)
+	(no_connect
+		(at 80.01 91.44)
+		(uuid "ea627874-2fe4-4fe9-a69a-9d731b648557")
+	)
+	(no_connect
+		(at 80.01 48.26)
+		(uuid "f2a417b0-64f6-4e1e-b714-fbb85007cb45")
+	)
+	(no_connect
+		(at 80.01 43.18)
+		(uuid "f3fec369-b392-456d-ac6d-279ded6682b2")
 	)
 	(wire
 		(pts
@@ -7814,16 +7450,6 @@
 		)
 		(uuid "019e1461-b666-4080-aeca-bc7b57d33717")
 	)
-	(label "AD1"
-		(at 80.01 43.18 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "09adecda-805f-47ba-84d4-fe69b770e490")
-	)
 	(label "RESET"
 		(at 39.37 121.92 180)
 		(effects
@@ -7844,16 +7470,6 @@
 		)
 		(uuid "0caab67c-54e2-4b75-9d5e-136526d45247")
 	)
-	(label "ADC8{slash}PCINT16"
-		(at 171.45 193.04 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "0e27dc31-19d6-4ad0-a341-789e66354989")
-	)
 	(label "ADC3"
 		(at 149.86 187.96 180)
 		(effects
@@ -7863,16 +7479,6 @@
 			(justify right bottom)
 		)
 		(uuid "0fab59ec-f39f-4ad2-a504-a3bb6727bbeb")
-	)
-	(label "ADC13{slash}PCINT21"
-		(at 39.37 99.06 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "144764a9-cc1e-41e1-80d0-98eb261c16cc")
 	)
 	(label "OC2B"
 		(at 39.37 147.32 180)
@@ -7894,26 +7500,6 @@
 		)
 		(uuid "18870c82-d808-4ec3-9850-9267dcc0b35f")
 	)
-	(label "AD7"
-		(at 105.41 190.5 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "1ada95f4-0643-4466-b6e5-812541ab92b3")
-	)
-	(label "PC4"
-		(at 80.01 96.52 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1b7ffb60-56db-40ed-b057-8a106c9a810e")
-	)
 	(label "CS1"
 		(at 80.01 63.5 0)
 		(effects
@@ -7923,16 +7509,6 @@
 			(justify left bottom)
 		)
 		(uuid "202fd148-32cc-47a5-8c7d-4e8519dcefd1")
-	)
-	(label "PC3"
-		(at 130.81 182.88 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "206cbcf2-6c8d-49d7-b5a8-c04ba0147d2f")
 	)
 	(label "MOSI"
 		(at 80.01 68.58 0)
@@ -7963,16 +7539,6 @@
 			(justify left bottom)
 		)
 		(uuid "260cc699-dd34-442c-9819-31ffcfb4508d")
-	)
-	(label "ADC15{slash}PCINT23"
-		(at 171.45 175.26 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "270e23ff-2d8b-4faa-8c69-556e00891d2e")
 	)
 	(label "ADC1_Light"
 		(at 217.17 143.51 0)
@@ -8024,16 +7590,6 @@
 		)
 		(uuid "2d38a855-c250-485f-8427-b001ce9616ca")
 	)
-	(label "PC5"
-		(at 80.01 99.06 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "2db40665-45d8-4911-941d-9bb67c6abb4e")
-	)
 	(label "ICP4"
 		(at 120.65 193.04 180)
 		(effects
@@ -8043,26 +7599,6 @@
 			(justify right bottom)
 		)
 		(uuid "3020adc5-c8b0-4a85-8631-df0678f4d884")
-	)
-	(label "PC1"
-		(at 130.81 177.8 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "34949853-414d-4540-8150-d0eb73eaa60e")
-	)
-	(label "ADC9{slash}PCINT17"
-		(at 39.37 88.9 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "392f410b-f605-4d8f-9e1d-02bb3c4c3878")
 	)
 	(label "PL6"
 		(at 120.65 177.8 180)
@@ -8103,16 +7639,6 @@
 			(justify right bottom)
 		)
 		(uuid "3beddfe5-fd3b-401a-8c63-fcf8e93fe55f")
-	)
-	(label "ADC8{slash}PCINT16"
-		(at 39.37 86.36 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "3d11a998-b820-4c99-b4a0-4de010156878")
 	)
 	(label "ADC0_Temp"
 		(at 80.01 154.94 0)
@@ -8194,46 +7720,6 @@
 		)
 		(uuid "495a7880-92b0-4c8f-8d0b-cfbaecead49a")
 	)
-	(label "AD5"
-		(at 80.01 53.34 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4beef87f-e7ae-4012-8475-66afda8b72cb")
-	)
-	(label "AD4"
-		(at 80.01 50.8 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4cebc768-c397-4f93-a096-ebc675c627e7")
-	)
-	(label "AD2"
-		(at 80.01 45.72 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4e999c5d-8145-496f-8806-330e6bbfbc58")
-	)
-	(label "ADC12{slash}PCINT20"
-		(at 39.37 96.52 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "5057f812-3e3f-4862-b32d-e7f7cd0faade")
-	)
 	(label "OC5B"
 		(at 39.37 73.66 180)
 		(effects
@@ -8254,16 +7740,6 @@
 		)
 		(uuid "50708e5f-98ec-405a-9dca-ee53ddebe7b3")
 	)
-	(label "PC2"
-		(at 130.81 180.34 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "50a428e3-9ed8-488a-af94-4d0eff32450c")
-	)
 	(label "OC5A"
 		(at 120.65 185.42 180)
 		(effects
@@ -8273,36 +7749,6 @@
 			(justify right bottom)
 		)
 		(uuid "50fe6bde-0f31-4532-a3d7-924ae1dd3322")
-	)
-	(label "AD0"
-		(at 105.41 172.72 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "5138c538-5135-47b0-b4b1-e1f153362a40")
-	)
-	(label "ADC12{slash}PCINT20"
-		(at 171.45 182.88 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "51cf571d-5c27-40b8-b6fa-ef577a7effd8")
-	)
-	(label "PC0"
-		(at 80.01 86.36 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "529f8177-5d15-45f2-9dbc-0862b2d5d868")
 	)
 	(label "OC5C"
 		(at 39.37 76.2 180)
@@ -8374,16 +7820,6 @@
 		)
 		(uuid "5d0f422c-95d5-4ac3-bc9d-828808047360")
 	)
-	(label "PC7"
-		(at 80.01 104.14 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5eb2af64-49b5-476e-99ec-439cd5097465")
-	)
 	(label "XCK0{slash}AIN0"
 		(at 80.01 137.16 0)
 		(effects
@@ -8393,36 +7829,6 @@
 			(justify left bottom)
 		)
 		(uuid "5ed49171-de52-4cca-8417-ac13fbab3368")
-	)
-	(label "PC7"
-		(at 130.81 193.04 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "5fc2f1dd-77fb-4cec-ab91-93f188c45bab")
-	)
-	(label "ADC11{slash}PCINT19"
-		(at 171.45 185.42 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "5fe72196-80d2-44fe-a73d-d9043120774d")
-	)
-	(label "ADC15{slash}PCINT23"
-		(at 39.37 104.14 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "61d689d8-6d52-4541-9af0-387fbc6e0504")
 	)
 	(label "PL6"
 		(at 39.37 78.74 180)
@@ -8494,26 +7900,6 @@
 		)
 		(uuid "7997cca3-e243-478f-b384-c65e814d87fa")
 	)
-	(label "AD3"
-		(at 80.01 48.26 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7b510f14-ec94-454a-9f4d-e58b75412071")
-	)
-	(label "PC3"
-		(at 80.01 93.98 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7bd9b25e-5bce-419b-83c4-c03a842a3b8a")
-	)
 	(label "1284's RXD0"
 		(at 85.09 116.84 0)
 		(effects
@@ -8523,16 +7909,6 @@
 			(justify left bottom)
 		)
 		(uuid "7c667073-b1e8-4003-b085-e93d28a3c9f5")
-	)
-	(label "ADC14{slash}PCINT22"
-		(at 171.45 177.8 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "7cd0a8d8-8aef-48b8-89ac-f6f39cca77cb")
 	)
 	(label "ADC7"
 		(at 149.86 177.8 180)
@@ -8574,16 +7950,6 @@
 		)
 		(uuid "80b27277-f5b8-4c79-8a3a-dabf6e1ae9be")
 	)
-	(label "AD2"
-		(at 105.41 177.8 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "8133dd15-9a75-4496-b501-552c7c513fae")
-	)
 	(label "OC5B"
 		(at 120.65 182.88 180)
 		(effects
@@ -8594,46 +7960,6 @@
 		)
 		(uuid "843684ac-4ba4-495a-9fa2-c7fd92cd71c4")
 	)
-	(label "ALE"
-		(at 105.41 193.04 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "84a01f79-c7b3-44ae-9839-600f416dbeeb")
-	)
-	(label "AD6"
-		(at 105.41 187.96 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "8553bbf8-82ef-4d6c-ac68-b9c9b9d1a279")
-	)
-	(label "AD0"
-		(at 80.01 40.64 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "87072bb1-9f76-43d0-a4ec-0b9d33ecbace")
-	)
-	(label "PC1"
-		(at 80.01 88.9 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "882ac36e-dfc3-483e-bc9c-3594992ab09a")
-	)
 	(label "ADC1_Light"
 		(at 149.86 193.04 180)
 		(effects
@@ -8643,26 +7969,6 @@
 			(justify right bottom)
 		)
 		(uuid "8d65493b-c380-48b0-8de4-767a8540cc86")
-	)
-	(label "ADC10{slash}PCINT18"
-		(at 39.37 91.44 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "8d99e63e-17d8-4f03-9df6-aaded66376be")
-	)
-	(label "PC6"
-		(at 130.81 190.5 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "900912c4-a6be-4f5b-9253-a14566cabdfe")
 	)
 	(label "ADC7"
 		(at 80.01 172.72 0)
@@ -8714,16 +8020,6 @@
 		)
 		(uuid "9572a02d-4dd8-4671-8300-70c99ea3d06a")
 	)
-	(label "AD1"
-		(at 105.41 175.26 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "9a1aff42-a500-41c9-95ac-f26c5a1db4b7")
-	)
 	(label "SDA{slash}INT1"
 		(at 120.65 170.18 180)
 		(effects
@@ -8733,26 +8029,6 @@
 			(justify right bottom)
 		)
 		(uuid "9de0eafd-f939-4e6f-aa74-0e63a3901b4e")
-	)
-	(label "AD7"
-		(at 80.01 58.42 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a0a024b8-e6ff-49de-81a8-327dc8d791b4")
-	)
-	(label "PC6"
-		(at 80.01 101.6 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a9370ad9-d2af-4b3c-9bd9-db283c070e25")
 	)
 	(label "1284's TXD0"
 		(at 85.09 114.3 0)
@@ -8774,26 +8050,6 @@
 		)
 		(uuid "ab05fc24-2c49-4df3-b035-996274f82845")
 	)
-	(label "AD5"
-		(at 105.41 185.42 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "ac333076-d18b-4896-a5de-cda4f7eaeebb")
-	)
-	(label "ADC11{slash}PCINT19"
-		(at 39.37 93.98 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "b1d2c2ff-5465-466c-910b-0cf2c17129c6")
-	)
 	(label "Next_BTN"
 		(at 80.01 147.32 0)
 		(effects
@@ -8813,16 +8069,6 @@
 			(justify right bottom)
 		)
 		(uuid "b292a4c1-6b53-47f4-9687-85b73b00a322")
-	)
-	(label "PC2"
-		(at 80.01 91.44 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b550a46e-c153-45d3-8ae5-e4db7365b1b1")
 	)
 	(label "D{slash}C"
 		(at 39.37 119.38 180)
@@ -8844,16 +8090,6 @@
 		)
 		(uuid "bc5147c4-5340-4099-86c8-b29942a40a88")
 	)
-	(label "PC0"
-		(at 130.81 175.26 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "bd5ce3c7-afec-4358-b36d-68a6edc637a4")
-	)
 	(label "~{RESET}"
 		(at 39.37 40.64 180)
 		(effects
@@ -8873,16 +8109,6 @@
 			(justify right bottom)
 		)
 		(uuid "c14a198a-04e8-49a0-b89b-52ada12b08d7")
-	)
-	(label "AD6"
-		(at 80.01 55.88 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c362126b-cc98-4224-ba3d-e6f313ab5d63")
 	)
 	(label "ADC0_Temp"
 		(at 242.57 143.51 0)
@@ -8914,36 +8140,6 @@
 		)
 		(uuid "c92881d3-e5c6-48af-8d8a-a714ea83712f")
 	)
-	(label "ADC14{slash}PCINT22"
-		(at 39.37 101.6 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "c94f1ec0-0cc4-4007-8758-562006d32b98")
-	)
-	(label "PC5"
-		(at 130.81 187.96 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "cc5ea6e8-29ab-47bb-9277-f2973e707024")
-	)
-	(label "AD4"
-		(at 105.41 182.88 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "ce882219-77f0-4a8a-8e90-a7b8d8c7fd58")
-	)
 	(label "OC5A"
 		(at 39.37 71.12 180)
 		(effects
@@ -8953,26 +8149,6 @@
 			(justify right bottom)
 		)
 		(uuid "d18eaefe-e197-4a63-9297-fd05886dd0de")
-	)
-	(label "ADC13{slash}PCINT21"
-		(at 171.45 180.34 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "d1e78666-359b-4175-a2f6-ce9af1c098ca")
-	)
-	(label "AD3"
-		(at 105.41 180.34 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "d2d4dcba-941c-4051-a2de-6acc52cebd6b")
 	)
 	(label "Prev_BTN"
 		(at 161.29 143.51 180)
@@ -9023,16 +8199,6 @@
 			(justify right bottom)
 		)
 		(uuid "e155aaac-c406-426b-956f-12bbb2d56c9a")
-	)
-	(label "ADC9{slash}PCINT17"
-		(at 171.45 190.5 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "e21f0765-e0da-44ae-a04e-886aff564075")
 	)
 	(label "ADC2_Volume"
 		(at 149.86 190.5 180)
@@ -9113,26 +8279,6 @@
 			(justify right bottom)
 		)
 		(uuid "f0dc4dd3-e26f-4952-9d8d-a4705a57ca11")
-	)
-	(label "ADC10{slash}PCINT18"
-		(at 171.45 187.96 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "f20f98be-8289-416c-9fb7-d363637b31e8")
-	)
-	(label "PC4"
-		(at 130.81 185.42 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "f33e9625-08b2-431f-98d5-5c73240d6e7b")
 	)
 	(label "OC4B"
 		(at 198.12 154.94 180)
@@ -11840,104 +10986,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Bernard_Library:_pin header_1*8")
-		(at 173.99 184.15 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6fc69375-0616-4d15-96a0-9d3207857be7")
-		(property "Reference" "PH_1*8_1"
-			(at 167.64 171.958 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" ""
-			(at 173.99 184.15 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Bernard_Library:PinHeader_1x8_2.54mm"
-			(at 173.99 184.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 173.99 184.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 173.99 184.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "3"
-			(uuid "351af436-1a0c-4ef2-84f1-91d1cf662130")
-		)
-		(pin "7"
-			(uuid "ee31593e-cbf0-40b8-922d-52945164076b")
-		)
-		(pin "2"
-			(uuid "0a90dcf2-1adc-48cc-99f2-076e2a4a8536")
-		)
-		(pin "4"
-			(uuid "38d50e4f-891a-481d-ac26-eeb880692f63")
-		)
-		(pin "1"
-			(uuid "90f1b358-bfdd-4056-9d37-867f73ac2d09")
-		)
-		(pin "8"
-			(uuid "cde860d2-7318-4df8-b1b9-b76c977858da")
-		)
-		(pin "5"
-			(uuid "0e000b8e-9db8-4ca5-9915-263000bd81d0")
-		)
-		(pin "6"
-			(uuid "1ffdb127-c570-4c8b-a2bc-c940d8584445")
-		)
-		(instances
-			(project "kicad_main_bernard"
-				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
-					(reference "PH_1*8_1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 152.4 34.29 0)
 		(unit 1)
@@ -12010,106 +11058,6 @@
 			(project "kicad_main_bernard"
 				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
 					(reference "#PWR092")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Bernard_Library:_Pin_header_1*9")
-		(at 107.95 182.88 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "70cc2af5-ac0f-47a2-8b21-23dc353da2c1")
-		(property "Reference" "PH_1*9_1"
-			(at 106.426 169.672 0)
-			(show_name no)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" ""
-			(at 107.95 182.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Bernard_Library:PinHeader_1x9_2.54mm"
-			(at 107.95 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 107.95 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 107.95 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "9"
-			(uuid "01455529-8ec6-4565-a34f-fd6e36647a4a")
-		)
-		(pin "3"
-			(uuid "5524ac7c-73d7-47f1-8601-fc6b3dffc454")
-		)
-		(pin "5"
-			(uuid "d0618461-3713-410a-8400-8cba5af98104")
-		)
-		(pin "4"
-			(uuid "7343bd5e-0173-4221-b83a-8b2fc5860a28")
-		)
-		(pin "8"
-			(uuid "fc2bcc71-0503-4154-9a29-caee102e8522")
-		)
-		(pin "2"
-			(uuid "bb84a88e-5b5d-4823-ba47-5bc239696ad5")
-		)
-		(pin "1"
-			(uuid "c9c2d4f7-363e-4e95-acea-bb5930085bbb")
-		)
-		(pin "6"
-			(uuid "590261bf-a17d-4c8d-9e4b-0ae5122b2180")
-		)
-		(pin "7"
-			(uuid "8ff403ec-b382-4923-a418-b9f23c0c8f46")
-		)
-		(instances
-			(project "kicad_main_bernard"
-				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
-					(reference "PH_1*9_1")
 					(unit 1)
 				)
 			)
@@ -14532,104 +13480,6 @@
 			(project "kicad_main_bernard"
 				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
 					(reference "C46")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Bernard_Library:_pin header_1*8")
-		(at 133.35 184.15 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "cba0bd74-5d7c-4b18-bf14-64927bbfb845")
-		(property "Reference" "PH_1*8_2"
-			(at 127 171.958 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" ""
-			(at 133.35 184.15 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Bernard_Library:PinHeader_1x8_2.54mm"
-			(at 133.35 184.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 133.35 184.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 133.35 184.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "3"
-			(uuid "43fdc96d-a499-4002-b5ee-e053d5da10c6")
-		)
-		(pin "7"
-			(uuid "11d45edf-43a2-4184-9c23-c5a4fc2fc0dd")
-		)
-		(pin "2"
-			(uuid "32d31d42-ce67-47b7-a723-c7d0a9abbc56")
-		)
-		(pin "4"
-			(uuid "d004d605-12bf-407e-a89c-dbbc33180bb3")
-		)
-		(pin "1"
-			(uuid "2cf09ff4-d22b-4574-9d2e-a733b4b2ff70")
-		)
-		(pin "8"
-			(uuid "09e1e9e3-be25-44bd-b64f-7890b993e404")
-		)
-		(pin "5"
-			(uuid "057b2132-45a4-4d72-ac8b-4331a58da103")
-		)
-		(pin "6"
-			(uuid "b92fffb9-72af-4d22-8a5c-286633afcec6")
-		)
-		(instances
-			(project "kicad_main_bernard"
-				(path "/d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
-					(reference "PH_1*8_2")
 					(unit 1)
 				)
 			)
