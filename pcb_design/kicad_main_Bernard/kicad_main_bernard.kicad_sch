@@ -6497,6 +6497,10 @@
 		(uuid "85c609f0-e251-4575-98b4-5b8b5c09b427")
 	)
 	(no_connect
+		(at 198.12 149.86)
+		(uuid "89c39d2f-e5a5-43d0-84d1-18bbbc4c7774")
+	)
+	(no_connect
 		(at 80.01 76.2)
 		(uuid "8c7d6462-0077-4b18-ad9a-4c94961f193d")
 	)
@@ -6529,8 +6533,8 @@
 		(uuid "b98a2e9d-f3fe-492f-be79-774de2f0446d")
 	)
 	(no_connect
-		(at 39.37 109.22)
-		(uuid "bccffa36-13cc-4168-a968-ffe24009b8c3")
+		(at 39.37 132.08)
+		(uuid "bb6f3c42-a5af-40f1-aeba-913ca6c06737")
 	)
 	(no_connect
 		(at 80.01 99.06)
@@ -7042,6 +7046,16 @@
 	)
 	(wire
 		(pts
+			(xy 31.75 134.62) (xy 39.37 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "840b5bb0-a245-4667-8df6-a384ada5eccc")
+	)
+	(wire
+		(pts
 			(xy 190.5 25.4) (xy 203.2 25.4)
 		)
 		(stroke
@@ -7222,16 +7236,6 @@
 	)
 	(wire
 		(pts
-			(xy 25.4 132.08) (xy 39.37 132.08)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bc1e6c9f-87b2-4ffb-9e9d-e3b3b0315784")
-	)
-	(wire
-		(pts
 			(xy 36.83 45.72) (xy 36.83 43.18)
 		)
 		(stroke
@@ -7282,16 +7286,6 @@
 	)
 	(wire
 		(pts
-			(xy 25.4 134.62) (xy 39.37 134.62)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c54bb28d-6c3b-461f-a592-934a7f18341b")
-	)
-	(wire
-		(pts
 			(xy 177.8 25.4) (xy 190.5 25.4)
 		)
 		(stroke
@@ -7339,6 +7333,16 @@
 			(type default)
 		)
 		(uuid "dec121c5-ffed-4722-9d1a-b939502d68e6")
+	)
+	(wire
+		(pts
+			(xy 31.75 137.16) (xy 39.37 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "df9ca421-7a3f-4dd2-824e-786d273eee0c")
 	)
 	(wire
 		(pts
@@ -7459,16 +7463,6 @@
 			(justify right bottom)
 		)
 		(uuid "09e173d1-e68a-4371-8e62-883e602b3a50")
-	)
-	(label "XCK2"
-		(at 198.12 149.86 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "0caab67c-54e2-4b75-9d5e-136526d45247")
 	)
 	(label "ADC3"
 		(at 149.86 187.96 180)
@@ -7710,15 +7704,15 @@
 		)
 		(uuid "472ad8af-f6cc-4a57-97f8-42bdb8e9c608")
 	)
-	(label "XCK2"
-		(at 39.37 137.16 180)
+	(label "MCU's RXD3"
+		(at 39.37 109.22 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "495a7880-92b0-4c8f-8d0b-cfbaecead49a")
+		(uuid "48ce12b9-2c03-451c-9dd6-7c3872e16aff")
 	)
 	(label "OC5B"
 		(at 39.37 73.66 180)
@@ -7830,6 +7824,16 @@
 		)
 		(uuid "5ed49171-de52-4cca-8417-ac13fbab3368")
 	)
+	(label "MCU's TXD3"
+		(at 243.84 35.56 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5f785c3d-07c6-40f5-ba24-df8840fdcfbd")
+	)
 	(label "PL6"
 		(at 39.37 78.74 180)
 		(effects
@@ -7870,7 +7874,7 @@
 		)
 		(uuid "76ba0bbb-0f05-4abf-b8c7-36746165a1db")
 	)
-	(label "TXD3 MOSI"
+	(label "MCU's TXD3"
 		(at 39.37 111.76 180)
 		(effects
 			(font
@@ -7979,16 +7983,6 @@
 			(justify left bottom)
 		)
 		(uuid "90a239ca-a9c3-49ae-9b2d-34d11ed63e5a")
-	)
-	(label "TXD3 MOSI"
-		(at 243.84 35.56 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "90c1f8ad-d89c-43ed-8c01-a9abbc0bda7a")
 	)
 	(label "CS2"
 		(at 39.37 116.84 180)
@@ -8280,6 +8274,16 @@
 		)
 		(uuid "f0dc4dd3-e26f-4952-9d8d-a4705a57ca11")
 	)
+	(label "MCU's RXD3"
+		(at 243.84 38.1 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f38c8510-fc71-41f2-b3bc-5628cd00b3b2")
+	)
 	(label "OC4B"
 		(at 198.12 154.94 180)
 		(effects
@@ -8329,16 +8333,6 @@
 			(justify right bottom)
 		)
 		(uuid "fc151e28-4bf5-4cf5-9860-9791f167c6b1")
-	)
-	(label "XCK"
-		(at 243.84 38.1 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "ff54992c-f777-4d33-929b-dc5a148dd0c3")
 	)
 	(rule_area
 		(exclude_from_sim no)
@@ -14626,10 +14620,6 @@
 		)
 	)
 	(group ""
-		(uuid "057112dc-03a7-4900-af37-542ed50be5e3")
-		(members "4c1a16d7-a717-4702-864b-b6ca4f3492e1" "ec6899c5-accb-4dd5-8e01-46f1def26dbe")
-	)
-	(group ""
 		(uuid "06853ec9-b7ef-4a98-8515-35ffd29a41d1")
 		(members "03482fdd-d263-4816-84ef-78137a5a2d75" "18f0c3ef-5a32-44c0-b185-bdb11a716788"
 			"1906aac8-5cbb-4d3a-8377-e764994b025e" "1c591508-0744-41d3-a039-9ec29d307da4"
@@ -14667,6 +14657,17 @@
 			"da673ab3-965a-43b8-8e3a-2760d0337253" "dd452752-3210-415a-94d5-2ae38a0af8c2"
 		)
 	)
+	(group ""
+		(uuid "8d6a76ca-f55e-4d80-bbdc-d34be85b86a3")
+		(members "149e8e90-7130-4981-9b47-226cb4cd988b" "3b4e1017-9c08-43a3-9feb-4cdde247a57c"
+			"42179a4f-8ef9-42ae-82e6-469a00739aeb" "437c1799-3f04-4ca8-a912-ba8f0f95442d"
+			"462d6b6b-6a9f-4912-8f10-f3a1314f1aac" "4c1a16d7-a717-4702-864b-b6ca4f3492e1"
+			"50708e5f-98ec-405a-9dca-ee53ddebe7b3" "5f785c3d-07c6-40f5-ba24-df8840fdcfbd"
+			"76ba0bbb-0f05-4abf-b8c7-36746165a1db" "7df2b943-ee92-41dd-b32f-b90e621b5117"
+			"80b27277-f5b8-4c79-8a3a-dabf6e1ae9be" "d0f313fc-58b2-496b-87e7-b59a35c94c10"
+			"e18e855c-d7e9-4207-abab-d3946ada48df" "f38c8510-fc71-41f2-b3bc-5628cd00b3b2"
+		)
+	)
 	(group "ADC sensors"
 		(uuid "b3383272-4b90-4603-bbb6-97595260486d")
 		(members "0517af4b-10f2-41a5-b1e2-303eb24ef06b" "05fd3866-1f6a-4572-86c7-e6ac60064387"
@@ -14689,17 +14690,6 @@
 			"28538d80-fbf1-48e2-80c8-8b48202a868f" "32456de7-3407-45d1-9c43-a367e26e4d3c"
 			"ac3f9f5e-893b-45b9-88bb-e0c26e3eddb1" "b3383272-4b90-4603-bbb6-97595260486d"
 			"c37fb41f-a1b8-4fbc-bbcd-b70df9eb8b81" "fa1b822e-13e9-4c27-92e2-f7da970b5da1"
-		)
-	)
-	(group ""
-		(uuid "ec6899c5-accb-4dd5-8e01-46f1def26dbe")
-		(members "149e8e90-7130-4981-9b47-226cb4cd988b" "3b4e1017-9c08-43a3-9feb-4cdde247a57c"
-			"42179a4f-8ef9-42ae-82e6-469a00739aeb" "437c1799-3f04-4ca8-a912-ba8f0f95442d"
-			"462d6b6b-6a9f-4912-8f10-f3a1314f1aac" "50708e5f-98ec-405a-9dca-ee53ddebe7b3"
-			"76ba0bbb-0f05-4abf-b8c7-36746165a1db" "7df2b943-ee92-41dd-b32f-b90e621b5117"
-			"80b27277-f5b8-4c79-8a3a-dabf6e1ae9be" "90c1f8ad-d89c-43ed-8c01-a9abbc0bda7a"
-			"d0f313fc-58b2-496b-87e7-b59a35c94c10" "e18e855c-d7e9-4207-abab-d3946ada48df"
-			"ff54992c-f777-4d33-929b-dc5a148dd0c3"
 		)
 	)
 	(group ""
@@ -14726,7 +14716,7 @@
 			(color 0 0 0 0)
 		)
 		(uuid "149e8e90-7130-4981-9b47-226cb4cd988b")
-		(property "Sheetname" "SPI_devices"
+		(property "Sheetname" "3.3V Device"
 			(at 243.84 17.0684 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14809,9 +14799,9 @@
 				(justify left)
 			)
 		)
-		(pin "TXD3 MOSI" input
+		(pin "mmWave's RX" input
 			(at 243.84 35.56 180)
-			(uuid "d08dc29b-d1c1-4b2b-8978-13c07ac4e30f")
+			(uuid "46fa8425-0437-4be3-b7f9-06f8498e3c2f")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14819,9 +14809,9 @@
 				(justify left)
 			)
 		)
-		(pin "XCK" input
+		(pin "mmWave's TX" output
 			(at 243.84 38.1 180)
-			(uuid "cd499ea5-c20c-459c-b461-a36ce0067449")
+			(uuid "32278378-bacf-41bd-b694-35a618fb6d39")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14913,7 +14903,7 @@
 		)
 	)
 	(sheet
-		(at 12.7 130.81)
+		(at 19.05 133.35)
 		(size 12.7 5.08)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -14927,8 +14917,8 @@
 			(color 0 0 0 0)
 		)
 		(uuid "4556d2e4-ac16-4529-b1d8-47827ec41bf6")
-		(property "Sheetname" "MMwave hlk-LD2450"
-			(at 7.874 138.176 0)
+		(property "Sheetname" "Led_Strip"
+			(at 14.224 140.716 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14938,8 +14928,8 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "mmwave-HLK-LD2450.kicad_sch"
-			(at -7.112 129.032 0)
+		(property "Sheetfile" "Led_Strip.kicad_sch"
+			(at -0.762 131.572 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14949,8 +14939,8 @@
 				(justify left top)
 			)
 		)
-		(pin "RX" input
-			(at 25.4 134.62 0)
+		(pin "CLK" input
+			(at 31.75 137.16 0)
 			(uuid "f36269c6-2b5d-4f71-9f49-7ade00622770")
 			(effects
 				(font
@@ -14960,7 +14950,7 @@
 			)
 		)
 		(pin "TX" output
-			(at 25.4 132.08 0)
+			(at 31.75 134.62 0)
 			(uuid "2ba88dc7-6cc6-4b1b-9e8b-9f573cbc933c")
 			(effects
 				(font
