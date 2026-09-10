@@ -776,7 +776,7 @@
         "uuid": "d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
       }
     ],
-    "used_designators": "",
+    "used_designators": "Led_strip4-6,J4,J15,#PWR56-57,#PWR76-77,#PWR81,#PWR93",
     "variants": []
   },
   "sheets": [
@@ -790,11 +790,11 @@
     ],
     [
       "149e8e90-7130-4981-9b47-226cb4cd988b",
-      "SPI_devices"
+      "3.3V Device"
     ],
     [
       "4556d2e4-ac16-4529-b1d8-47827ec41bf6",
-      "MMwave hlk-LD2450"
+      "Led_Strip"
     ],
     [
       "d3a738fb-7ec5-4455-9094-5dc215c65755",
