@@ -1724,7 +1724,7 @@
 	)
 	(wire
 		(pts
-			(xy 97.79 81.28) (xy 97.79 105.41)
+			(xy 97.79 81.28) (xy 97.79 104.14)
 		)
 		(stroke
 			(width 0)
@@ -1852,26 +1852,6 @@
 		)
 		(uuid "f74111ca-600b-496b-b022-3273435c2ad6")
 	)
-	(label "Pause_BTN"
-		(at 210.82 92.71 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "055359cf-e2ef-40fd-b45f-937f01ba29d9")
-	)
-	(label "Next_BTN"
-		(at 129.54 105.41 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "0bf67c26-96c1-44b7-b6d8-d7a05fd173ca")
-	)
 	(label "D{slash}C"
 		(at 100.33 173.99 180)
 		(effects
@@ -1882,15 +1862,15 @@
 		)
 		(uuid "18a0e37d-39a8-4b22-90aa-95b46030207b")
 	)
-	(label "Pause_BTN"
-		(at 97.79 105.41 180)
+	(label "Next_BTN"
+		(at 210.82 87.63 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "21e1c570-9a18-4a3f-a9c5-24b7237f18b4")
+		(uuid "1c6c53b9-e556-49ed-8f6b-9d967f81493d")
 	)
 	(label "DIN"
 		(at 88.9 147.32 180)
@@ -1922,18 +1902,8 @@
 		)
 		(uuid "3e96065d-c88f-4c83-a506-7fa3b8791180")
 	)
-	(label "Prev_BTN"
-		(at 210.82 87.63 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "49274bad-c383-44a6-ae3e-014a0e94aa9c")
-	)
 	(label "DIN"
-		(at 100.33 179.07 180)
+		(at 100.33 176.53 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1982,6 +1952,26 @@
 		)
 		(uuid "6eac6625-bda0-4a96-bfde-aac3c94a58b6")
 	)
+	(label "Prev_BTN"
+		(at 210.82 92.71 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7070b5c7-10b9-4679-af42-2292deb164d4")
+	)
+	(label "Pause_BTN"
+		(at 210.82 90.17 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7327c74b-90f0-42a4-b056-178a02d64934")
+	)
 	(label "ADC2_Volume"
 		(at 210.82 95.25 180)
 		(effects
@@ -1993,7 +1983,7 @@
 		(uuid "7514f393-8bb0-4ea6-a657-c57e01e01555")
 	)
 	(label "CLK"
-		(at 100.33 176.53 180)
+		(at 100.33 179.07 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2003,16 +1993,6 @@
 		(uuid "96a71945-dd4d-40d6-96d2-46d5fabd7abb")
 	)
 	(label "Next_BTN"
-		(at 210.82 90.17 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "9a256153-ebf8-4873-bb3a-621484a915b0")
-	)
-	(label "Prev_BTN"
 		(at 162.56 105.41 180)
 		(effects
 			(font
@@ -2020,7 +2000,27 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "b39a6a96-7bc4-4346-bc05-617399d4d748")
+		(uuid "c2197104-016b-4e37-b10b-63837da22e0c")
+	)
+	(label "Pause_BTN"
+		(at 129.54 105.41 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c931ee82-f546-46c4-ae53-e371c73aff4d")
+	)
+	(label "Prev_BTN"
+		(at 97.79 104.14 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e03a8761-2042-4e34-94af-1678ad3f2dcb")
 	)
 	(label "CS"
 		(at 110.49 160.02 180)
@@ -2554,7 +2554,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:Boutton controle"
 			(at 143.51 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -3125,7 +3125,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:Boutton controle"
 			(at 109.22 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -3365,7 +3365,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Bernard_Library:Boutton controle"
 			(at 78.74 87.63 0)
 			(hide yes)
 			(show_name no)
