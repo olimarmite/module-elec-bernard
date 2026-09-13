@@ -748,16 +748,16 @@
 		)
 	)
 	(junction
-		(at 91.44 57.15)
+		(at 91.44 54.61)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "59f9af0b-42ed-4eb0-a8c1-7afe84727521")
+		(uuid "1a74b653-82d8-449b-9d72-1a235f4c542d")
 	)
 	(junction
-		(at 88.9 54.61)
+		(at 88.9 57.15)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "944cb2a1-9fba-4972-9ce2-62165c21e4aa")
+		(uuid "1d0a1763-e685-42ec-9424-cfaa56a02170")
 	)
 	(no_connect
 		(at 157.48 57.15)
@@ -777,7 +777,7 @@
 	)
 	(wire
 		(pts
-			(xy 74.93 57.15) (xy 91.44 57.15)
+			(xy 74.93 57.15) (xy 88.9 57.15)
 		)
 		(stroke
 			(width 0)
@@ -804,16 +804,6 @@
 			(type default)
 		)
 		(uuid "2001bc00-d87f-4782-999f-b2cebe184051")
-	)
-	(wire
-		(pts
-			(xy 77.47 54.61) (xy 88.9 54.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "46c18c8f-48ac-4d0f-a1fa-5ec51040bef7")
 	)
 	(wire
 		(pts
@@ -857,6 +847,16 @@
 	)
 	(wire
 		(pts
+			(xy 91.44 54.61) (xy 91.44 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "786085bf-146f-49e9-83a1-75e9a7a194ee")
+	)
+	(wire
+		(pts
 			(xy 121.92 52.07) (xy 124.46 52.07)
 		)
 		(stroke
@@ -887,7 +887,7 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 57.15) (xy 106.68 57.15)
+			(xy 88.9 57.15) (xy 106.68 57.15)
 		)
 		(stroke
 			(width 0)
@@ -897,27 +897,27 @@
 	)
 	(wire
 		(pts
-			(xy 88.9 54.61) (xy 88.9 63.5)
+			(xy 88.9 57.15) (xy 88.9 63.5)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b87cf289-6e60-48f1-833f-bc860f551343")
+		(uuid "c36c8667-b95d-47da-a9ad-730da0b12f7b")
 	)
 	(wire
 		(pts
-			(xy 91.44 57.15) (xy 91.44 63.5)
+			(xy 91.44 54.61) (xy 106.68 54.61)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d20cb7d4-bf3f-4354-9406-2c80884aa4f6")
+		(uuid "ceb8c9f0-1402-4a03-b0bd-49c95f41dc42")
 	)
 	(wire
 		(pts
-			(xy 88.9 54.61) (xy 106.68 54.61)
+			(xy 74.93 54.61) (xy 91.44 54.61)
 		)
 		(stroke
 			(width 0)
@@ -944,6 +944,28 @@
 			(type default)
 		)
 		(uuid "e9f4fbe9-c710-4048-a9ec-5a615f769bec")
+	)
+	(hierarchical_label "CLK"
+		(shape input)
+		(at 74.93 57.15 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4eb46fc2-718e-40a3-98fe-5f9c6ba54dd7")
+	)
+	(hierarchical_label "TX"
+		(shape input)
+		(at 74.93 54.61 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6b629b9e-0bf2-4b09-b5e3-4223b8d47867")
 	)
 	(symbol
 		(lib_id "power:GND")
