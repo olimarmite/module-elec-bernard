@@ -1,10 +1,11 @@
 # Config
 
 CPU_FREQUENCY=16000000
-MMCU=atmega2560
+MMCU=atmega1284p
+PROGRAMMER=urclock # urclock for atmega1284p with MightyCore bootloader
 
 UPLOAD_BAUDS=115200
-UPLOAD_DEVICE=/dev/ttyACM0
+UPLOAD_DEVICE=/dev/ttyUSB0
 
 #--------
 
@@ -62,7 +63,7 @@ clean:
 re: clean all
 
 flash: $(NAME_HEX)
-	avrdude -c wiring -p $(MMCU) -b $(UPLOAD_BAUDS) -P $(UPLOAD_DEVICE) -U flash:w:$(NAME_HEX):i -D
+	avrdude -c $(PROGRAMMER) -p $(MMCU) -b $(UPLOAD_BAUDS) -P $(UPLOAD_DEVICE) -U flash:w:$(NAME_HEX):i -D
 
 .PHONY: all re clean hex flash
 
