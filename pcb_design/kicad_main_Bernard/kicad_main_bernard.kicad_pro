@@ -776,7 +776,7 @@
         "uuid": "d4210d94-8cf1-44ec-82a1-1c13ccfbdcfc"
       }
     ],
-    "used_designators": "Led_strip4-6,J4,J15,#PWR56-57,#PWR76-77,#PWR81,#PWR93",
+    "used_designators": "Led_strip4-6,R5-6,R10,J2,J4,J15,#PWR56-57,#PWR76-77,#PWR81,#PWR93-94,#PWR145",
     "variants": []
   },
   "sheets": [

@@ -3760,10 +3760,10 @@
 					)
 				)
 			)
-			(pin output line
-				(at 8.89 0 180)
+			(pin power_in line
+				(at 8.89 -2.54 180)
 				(length 2.54)
-				(name "MOSI"
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3778,10 +3778,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at 8.89 -2.54 180)
+			(pin output line
+				(at -8.89 0 0)
 				(length 2.54)
-				(name "GND"
+				(name "SCK"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3796,10 +3796,10 @@
 					)
 				)
 			)
-			(pin input line
-				(at -8.89 2.54 0)
+			(pin output line
+				(at 8.89 0 180)
 				(length 2.54)
-				(name "MISO"
+				(name "MOSI"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3814,10 +3814,10 @@
 					)
 				)
 			)
-			(pin output line
-				(at -8.89 0 0)
+			(pin input line
+				(at -8.89 2.54 0)
 				(length 2.54)
-				(name "SCK"
+				(name "MISO"
 					(effects
 						(font
 							(size 1.27 1.27)
