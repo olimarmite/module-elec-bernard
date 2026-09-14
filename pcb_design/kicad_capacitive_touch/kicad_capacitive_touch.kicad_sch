@@ -263,10 +263,10 @@
 				)
 			)
 			(symbol "Sense_electrode_1_1"
-				(pin power_in line
+				(pin bidirectional line
 					(at -7.62 0 0)
 					(length 2.54)
-					(name "VDD"
+					(name ""
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -274,24 +274,6 @@
 						)
 					)
 					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 0 -7.62 90)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -872,6 +854,12 @@
 		(uuid "045f3064-9741-49a3-be4c-5074ab1ec628")
 	)
 	(junction
+		(at 182.88 80.01)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "10930d57-2be3-4646-a281-f9dcae6e3ad2")
+	)
+	(junction
 		(at 148.59 107.95)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -889,7 +877,7 @@
 	)
 	(wire
 		(pts
-			(xy 191.77 101.6) (xy 191.77 107.95)
+			(xy 182.88 101.6) (xy 182.88 107.95)
 		)
 		(stroke
 			(width 0)
@@ -916,6 +904,16 @@
 			(type default)
 		)
 		(uuid "30835083-6e63-4fcb-a832-e4a77cc5d26b")
+	)
+	(wire
+		(pts
+			(xy 182.88 80.01) (xy 184.15 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "377270e0-bcdf-4fa0-aa19-caf97ae2e587")
 	)
 	(wire
 		(pts
@@ -1049,17 +1047,7 @@
 	)
 	(wire
 		(pts
-			(xy 191.77 87.63) (xy 191.77 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bbe88706-23d5-46af-8bc8-059185aecb2d")
-	)
-	(wire
-		(pts
-			(xy 180.34 80.01) (xy 184.15 80.01)
+			(xy 180.34 80.01) (xy 182.88 80.01)
 		)
 		(stroke
 			(width 0)
@@ -1069,13 +1057,23 @@
 	)
 	(wire
 		(pts
-			(xy 191.77 107.95) (xy 148.59 107.95)
+			(xy 182.88 107.95) (xy 148.59 107.95)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "c2bd0a99-10e8-427e-99c7-afa8d9c79677")
+	)
+	(wire
+		(pts
+			(xy 182.88 80.01) (xy 182.88 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d5393221-c262-4edb-856b-52c41734b29a")
 	)
 	(wire
 		(pts
@@ -1159,7 +1157,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 191.77 97.79 0)
+		(at 182.88 97.79 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1170,7 +1168,7 @@
 		(fields_autoplaced yes)
 		(uuid "3575a6c9-83a3-4d17-a334-f345062945f3")
 		(property "Reference" "Cx1"
-			(at 195.58 96.5199 0)
+			(at 186.69 96.5199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1181,7 +1179,7 @@
 			)
 		)
 		(property "Value" "5pF"
-			(at 195.58 99.0599 0)
+			(at 186.69 99.0599 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1192,7 +1190,7 @@
 			)
 		)
 		(property "Footprint" "Bernard_Library:Capacitor 0603"
-			(at 192.7352 101.6 0)
+			(at 183.8452 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1203,7 +1201,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 191.77 97.79 0)
+			(at 182.88 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1214,7 +1212,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 191.77 97.79 0)
+			(at 182.88 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1611,7 +1609,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Bernard_Library:PinHeader_1x2_2.54mm"
+		(property "Footprint" "Bernard_Library:PinHeader_1x1_2.54mm"
 			(at 191.77 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -1645,9 +1643,6 @@
 			)
 		)
 		(pin "1"
-			(uuid "04515edd-a5a6-4d67-a459-1c40de799c34")
-		)
-		(pin "2"
 			(uuid "0e9d9480-8184-4038-83d4-c520c5ba4af8")
 		)
 		(instances
