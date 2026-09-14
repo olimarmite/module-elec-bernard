@@ -90,14 +90,14 @@
 	(footprint "Bernard_Library:Capacitor 0603"
 		(layer "F.Cu")
 		(uuid "09c62db9-b3f6-4da0-98f3-511ebe942b5f")
-		(at 115.99 80.7575 90)
+		(at 117.71 80.79 90)
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor handsolder")
 		(property "Reference" "Cs1"
 			(at 0 -1.43 90)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "efd0dcba-7417-42bf-9f20-2a821e563c17")
+			(uuid "b96d3355-151f-48a7-9898-9156f9294ce9")
 			(effects
 				(font
 					(size 1 1)
@@ -108,7 +108,7 @@
 		(property "Value" "4.7nF"
 			(at -0.0725 1.6 90)
 			(layer "F.Fab")
-			(uuid "5f817aac-822b-4d0e-9885-72108302ac0e")
+			(uuid "6818bcc1-cac7-4a83-b689-f08f22cf9f2d")
 			(effects
 				(font
 					(size 1 1)
@@ -120,7 +120,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "cd6df100-bc02-40bf-b6f7-04f37a28b751")
+			(uuid "266e04f5-a37d-4d50-af3a-8e93503bca04")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -131,7 +131,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "898f813a-e9f7-410a-ad05-146ec93494de")
+			(uuid "247e3980-b701-45f7-88cf-803e2325fe3a")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -375,7 +375,7 @@
 				)
 			)
 		)
-		(property "Value" "10K"
+		(property "Value" "1K"
 			(at 0.02 1.72 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1377,12 +1377,12 @@
 		)
 	)
 	(segment
-		(start 121.67 81.62)
-		(end 115.99 81.62)
+		(start 117.71 81.6525)
+		(end 117.6775 81.62)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "Net-(CAP_SEN1-SNSK)")
-		(uuid "20b07880-87e9-406b-8724-00c10413104d")
+		(uuid "814af439-d906-400f-a7c0-92445d398840")
 	)
 	(segment
 		(start 114.36 81.62)
@@ -1390,15 +1390,31 @@
 		(width 0.2)
 		(layer "F.Cu")
 		(net "Net-(CAP_SEN1-SNSK)")
-		(uuid "a3e500ad-da21-4ada-8c40-a5b8c5b30d74")
+		(uuid "9a969f7b-2f55-4e3a-af87-6f91d22fbdea")
 	)
 	(segment
-		(start 115.99 81.62)
+		(start 117.7425 81.62)
+		(end 117.71 81.6525)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "Net-(CAP_SEN1-SNSK)")
+		(uuid "e1dfd52f-35c1-4e87-b02c-263bab679e1e")
+	)
+	(segment
+		(start 117.6775 81.62)
 		(end 114.36 81.62)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "Net-(CAP_SEN1-SNSK)")
-		(uuid "a5066ab9-a7ce-470c-83e2-11633c9175e3")
+		(uuid "ef6fa92e-8401-4600-99b8-c44f0da84ffe")
+	)
+	(segment
+		(start 121.67 81.62)
+		(end 117.7425 81.62)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "Net-(CAP_SEN1-SNSK)")
+		(uuid "f7a5293d-7fe2-4010-af9f-6d45d1eaba4a")
 	)
 	(segment
 		(start 114.595 79.895)
@@ -1406,15 +1422,23 @@
 		(width 0.2)
 		(layer "F.Cu")
 		(net "Net-(CAP_SEN1-SNS)")
-		(uuid "8b4b1832-f327-42b4-b636-156ae99429d8")
+		(uuid "219e5d35-2039-4308-88f2-066742fb68f0")
 	)
 	(segment
-		(start 115.99 79.895)
+		(start 117.6775 79.895)
 		(end 114.595 79.895)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "Net-(CAP_SEN1-SNS)")
-		(uuid "e6d17825-e74c-4a30-8c21-f622609272e5")
+		(uuid "954150ff-0c33-4e2d-9309-696cbe69b691")
+	)
+	(segment
+		(start 117.71 79.9275)
+		(end 117.6775 79.895)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "Net-(CAP_SEN1-SNS)")
+		(uuid "b71c6be8-d90a-4bc3-a8ae-fc7574d0c166")
 	)
 	(segment
 		(start 113.42988 88.42988)
