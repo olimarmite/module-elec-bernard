@@ -1,0 +1,70 @@
+# Config
+
+CPU_FREQUENCY=16000000
+MMCU=atmega2560
+PROGRAMMER=wiring # wiring for atmega2560 with Arduino bootloader
+
+UPLOAD_BAUDS=115200
+UPLOAD_DEVICE=/dev/ttyUSB0
+
+#--------
+
+CC=avr-gcc
+CFLAGS=-Wall -Wextra -Werror
+CPPFLAGS=-MMD -Os -mmcu=$(MMCU)
+LDFLAGS=-Wall -mmcu=$(MMCU)
+# LDLIBS=-nostdlib
+
+COPY=avr-objcopy
+
+BUILD_DIR=build/
+OBJ_DIR=$(BUILD_DIR)objs/
+INC=-I includes/
+
+SRCS_DIR=./srcs/
+SRCS=./srcs/main.c
+SRCS+=./srcs/i2c/i2c.c
+
+
+ARTIFACTS_DIR=$(BUILD_DIR)artifacts/
+NAME_BIN=$(ARTIFACTS_DIR)main.bin
+
+#--------
+
+
+RM=rm -rf
+MKDIR=mkdir -p
+
+CPPFLAGS+=$(INC)
+CPPFLAGS += -D F_CPU=$(CPU_FREQUENCY)UL
+
+NAME_HEX=$(NAME_BIN:%.bin=%.hex)
+OBJS=$(SRCS:$(SRCS_DIR)%.c=$(OBJ_DIR)%.o)
+
+all: hex
+
+$(OBJ_DIR)%.o: $(SRCS_DIR)%.c
+	$(MKDIR) $(@D)
+	$(CC) -c $(CFLAGS) $(CPPFLAGS) -o $@ $<
+
+
+$(NAME_BIN): $(OBJS)
+	$(MKDIR) $(@D)
+	$(CC) $(LDFLAGS) $(LDLIBS) $^ -o $@
+
+%.hex: %.bin
+	avr-objcopy -O ihex $< $@
+
+hex: $(NAME_HEX)
+
+clean:
+	$(RM) $(BUILD_DIR) $(NAME_HEX) $(NAME_BIN)
+
+re: clean all
+
+flash: $(NAME_HEX)
+	avrdude -c $(PROGRAMMER) -p $(MMCU) -b $(UPLOAD_BAUDS) -P $(UPLOAD_DEVICE) -U flash:w:$(NAME_HEX):i -D
+
+.PHONY: all re clean hex flash
+
+# .SECONDARY: $(BINS)
