@@ -284,9 +284,12 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector:Conn_01x04_Socket"
+		(symbol "Bernard_Library:_MountingHole"
+			(pin_numbers
+				(hide yes)
+			)
 			(pin_names
-				(offset 1.016)
+				(offset 0)
 				(hide yes)
 			)
 			(exclude_from_sim no)
@@ -294,8 +297,8 @@
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at 0 5.08 0)
+			(property "Reference" "H"
+				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -304,8 +307,8 @@
 					)
 				)
 			)
-			(property "Value" "Conn_01x04_Socket"
-				(at 0 -7.62 0)
+			(property "Value" ""
+				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -336,7 +339,86 @@
 					)
 				)
 			)
-			(property "Description" "Generic connector, single row, 01x04, script generated"
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "_MountingHole_1_1"
+				(circle
+					(center 0 0)
+					(radius 2.54)
+					(stroke
+						(width 0.762)
+						(type solid)
+					)
+					(fill
+						(type color)
+						(color 119 44 48 1)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Connector:Conn_01x03_Socket"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x03_Socket"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x03, script generated"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -379,7 +461,7 @@
 					)
 				)
 			)
-			(symbol "Conn_01x04_Socket_1_1"
+			(symbol "Conn_01x03_Socket_1_1"
 				(polyline
 					(pts
 						(xy -1.27 2.54) (xy -0.508 2.54)
@@ -407,18 +489,6 @@
 				(polyline
 					(pts
 						(xy -1.27 -2.54) (xy -0.508 -2.54)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.27 -5.08) (xy -0.508 -5.08)
 					)
 					(stroke
 						(width 0.1524)
@@ -456,18 +526,6 @@
 					(start 0 -3.048)
 					(mid -0.5058 -2.54)
 					(end 0 -2.032)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start 0 -5.588)
-					(mid -0.5058 -5.08)
-					(end 0 -4.572)
 					(stroke
 						(width 0.1524)
 						(type default)
@@ -523,24 +581,6 @@
 						)
 					)
 					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -5.08 0)
-					(length 3.81)
-					(name "Pin_4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -854,36 +894,58 @@
 		(uuid "045f3064-9741-49a3-be4c-5074ab1ec628")
 	)
 	(junction
-		(at 182.88 80.01)
+		(at 132.08 67.31)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "10930d57-2be3-4646-a281-f9dcae6e3ad2")
+		(uuid "3dd0e84f-8e86-45f7-a57b-5c327994e7a5")
 	)
 	(junction
-		(at 148.59 107.95)
+		(at 148.59 105.41)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "dc0964e2-010f-43db-b816-2021fcd893b4")
+		(uuid "3e4ab4ee-4b1a-41c1-a070-8dfc507ecf02")
+	)
+	(junction
+		(at 129.54 107.95)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c49dc1dd-e2f3-4975-8a5a-90f5325b0f26")
+	)
+	(junction
+		(at 123.19 90.17)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ebc2442c-d841-4b56-a8c9-ae00ef7c1330")
 	)
 	(wire
 		(pts
-			(xy 132.08 81.28) (xy 137.16 81.28)
+			(xy 123.19 90.17) (xy 123.19 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0aada126-63db-4e31-bc23-cfda7359d77d")
+	)
+	(wire
+		(pts
+			(xy 132.08 74.93) (xy 132.08 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0c1c2534-48e4-4c14-ba31-e0d76b5ddc99")
+	)
+	(wire
+		(pts
+			(xy 113.03 81.28) (xy 137.16 81.28)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "141f0171-a5a2-424a-ba23-96a767ace58d")
-	)
-	(wire
-		(pts
-			(xy 182.88 101.6) (xy 182.88 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1b3981d0-c3c9-4929-aaec-4b80138d3335")
 	)
 	(wire
 		(pts
@@ -897,33 +959,13 @@
 	)
 	(wire
 		(pts
-			(xy 120.65 92.71) (xy 127 92.71)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "30835083-6e63-4fcb-a832-e4a77cc5d26b")
-	)
-	(wire
-		(pts
-			(xy 182.88 80.01) (xy 184.15 80.01)
+			(xy 180.34 80.01) (xy 184.15 80.01)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "377270e0-bcdf-4fa0-aa19-caf97ae2e587")
-	)
-	(wire
-		(pts
-			(xy 127 92.71) (xy 127 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3877f9a1-78f7-45c2-99e9-f0564a3fcd9e")
 	)
 	(wire
 		(pts
@@ -937,7 +979,7 @@
 	)
 	(wire
 		(pts
-			(xy 120.65 90.17) (xy 127 90.17)
+			(xy 104.14 90.17) (xy 123.19 90.17)
 		)
 		(stroke
 			(width 0)
@@ -947,7 +989,7 @@
 	)
 	(wire
 		(pts
-			(xy 120.65 85.09) (xy 129.54 85.09)
+			(xy 104.14 85.09) (xy 129.54 85.09)
 		)
 		(stroke
 			(width 0)
@@ -967,7 +1009,7 @@
 	)
 	(wire
 		(pts
-			(xy 120.65 87.63) (xy 132.08 87.63)
+			(xy 104.14 87.63) (xy 113.03 87.63)
 		)
 		(stroke
 			(width 0)
@@ -977,13 +1019,23 @@
 	)
 	(wire
 		(pts
-			(xy 148.59 107.95) (xy 148.59 104.14)
+			(xy 148.59 107.95) (xy 148.59 105.41)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "5ea26665-6e95-4624-88ea-bf9b318683df")
+	)
+	(wire
+		(pts
+			(xy 132.08 67.31) (xy 148.59 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7b1908e7-e15f-41cd-8a81-f6c6022b1360")
 	)
 	(wire
 		(pts
@@ -997,7 +1049,7 @@
 	)
 	(wire
 		(pts
-			(xy 127 110.49) (xy 160.02 110.49)
+			(xy 142.24 110.49) (xy 160.02 110.49)
 		)
 		(stroke
 			(width 0)
@@ -1007,13 +1059,23 @@
 	)
 	(wire
 		(pts
-			(xy 127 67.31) (xy 148.59 67.31)
+			(xy 123.19 67.31) (xy 132.08 67.31)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "7f2ecdb4-28c1-4644-a063-93fbbf523de6")
+	)
+	(wire
+		(pts
+			(xy 132.08 105.41) (xy 148.59 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "85637fdc-9344-4601-81cb-8270139c900d")
 	)
 	(wire
 		(pts
@@ -1037,6 +1099,36 @@
 	)
 	(wire
 		(pts
+			(xy 129.54 107.95) (xy 148.59 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9d6e15ec-7416-4a32-af0c-227762e2e16c")
+	)
+	(wire
+		(pts
+			(xy 123.19 116.84) (xy 148.59 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a55d0ce1-5a94-4a09-8014-41eb846c115e")
+	)
+	(wire
+		(pts
+			(xy 129.54 107.95) (xy 129.54 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a7009a7c-771e-40a4-9ac6-4e9b221e07ff")
+	)
+	(wire
+		(pts
 			(xy 160.02 81.28) (xy 162.56 81.28)
 		)
 		(stroke
@@ -1047,47 +1139,37 @@
 	)
 	(wire
 		(pts
-			(xy 180.34 80.01) (xy 182.88 80.01)
+			(xy 142.24 119.38) (xy 142.24 110.49)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c05d5f6c-d3e2-4e26-8475-6c9356c31fb7")
+		(uuid "b09c68c4-af0b-42f3-947e-5ef9aae0ab58")
 	)
 	(wire
 		(pts
-			(xy 182.88 107.95) (xy 148.59 107.95)
+			(xy 129.54 121.92) (xy 148.59 121.92)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c2bd0a99-10e8-427e-99c7-afa8d9c79677")
+		(uuid "bb5bcc8d-0e7b-4120-b518-0178a9944272")
 	)
 	(wire
 		(pts
-			(xy 182.88 80.01) (xy 182.88 93.98)
+			(xy 148.59 105.41) (xy 148.59 104.14)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d5393221-c262-4edb-856b-52c41734b29a")
+		(uuid "d9db2fb6-4f96-4081-b70a-cba23bd9b181")
 	)
 	(wire
 		(pts
-			(xy 129.54 107.95) (xy 148.59 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e0e49f54-0a2a-4119-af2a-332db73ef6a9")
-	)
-	(wire
-		(pts
-			(xy 127 90.17) (xy 127 67.31)
+			(xy 123.19 90.17) (xy 123.19 67.31)
 		)
 		(stroke
 			(width 0)
@@ -1097,7 +1179,7 @@
 	)
 	(wire
 		(pts
-			(xy 132.08 87.63) (xy 132.08 81.28)
+			(xy 113.03 87.63) (xy 113.03 81.28)
 		)
 		(stroke
 			(width 0)
@@ -1115,8 +1197,18 @@
 		)
 		(uuid "fdd85bc6-6eb7-4675-aecc-7745980c7e0e")
 	)
+	(wire
+		(pts
+			(xy 148.59 119.38) (xy 142.24 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fdfa81e5-6f90-4fb8-b5c3-026c34795622")
+	)
 	(label "SYNC"
-		(at 135.89 110.49 0)
+		(at 142.24 110.49 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1156,8 +1248,9 @@
 		(uuid "cb1885c2-e6ae-421a-8f4a-2ce474a1737f")
 	)
 	(symbol
-		(lib_id "Device:C")
-		(at 182.88 97.79 0)
+		(lib_id "Connector:Conn_01x03_Socket")
+		(at 99.06 87.63 0)
+		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1165,10 +1258,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "3575a6c9-83a3-4d17-a334-f345062945f3")
-		(property "Reference" "Cx1"
-			(at 186.69 96.5199 0)
+		(uuid "22a21425-4ab1-4335-8705-0fb22f6ce8ef")
+		(property "Reference" "J1"
+			(at 97.79 86.3599 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1178,8 +1270,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "5pF"
-			(at 186.69 99.0599 0)
+		(property "Value" "Conn_01x03_Socket"
+			(at 97.79 88.8999 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1189,8 +1281,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Bernard_Library:Capacitor 0603"
-			(at 183.8452 101.6 0)
+		(property "Footprint" "Bernard_Library:PinHeader_1x3_2.54mm"
+			(at 99.06 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1201,7 +1293,167 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 182.88 97.79 0)
+			(at 99.06 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x03, script generated"
+			(at 99.06 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "981ce00d-bfeb-4533-85a4-8209171d8e07")
+		)
+		(pin "2"
+			(uuid "7658bb0e-563c-4032-a90b-41b713b98557")
+		)
+		(pin "3"
+			(uuid "ac7bc0d1-4574-428f-a8a4-a45b7b87c2f2")
+		)
+		(instances
+			(project "kicad_capacitive_touch"
+				(path "/bd597184-b722-4d93-bf12-39b925ab6e19"
+					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Bernard_Library:_MountingHole")
+		(at 242.57 57.15 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "361ad3d2-022e-4ae7-9a4e-674fd207aa97")
+		(property "Reference" "H3"
+			(at 246.38 57.1499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" ""
+			(at 242.57 57.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Bernard_Library:Mounting Hole 2.5"
+			(at 242.57 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 242.57 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 242.57 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "kicad_capacitive_touch"
+				(path "/bd597184-b722-4d93-bf12-39b925ab6e19"
+					(reference "H3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 132.08 71.12 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "3ee41161-7a75-40a8-9fb8-61d930ae2c6f")
+		(property "Reference" "C1"
+			(at 135.89 69.8499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100nF"
+			(at 135.89 72.3899 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Bernard_Library:Capacitor 0603"
+			(at 131.1148 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 132.08 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1212,7 +1464,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 182.88 97.79 0)
+			(at 132.08 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1223,15 +1475,15 @@
 			)
 		)
 		(pin "2"
-			(uuid "baf2a426-eaa3-448e-997f-89a2dc472146")
+			(uuid "4b8ad645-2d7d-49fc-af5e-3c65ca1a65b1")
 		)
 		(pin "1"
-			(uuid "015bfb9e-3b25-4fd7-8730-9e8a1acf2c35")
+			(uuid "5c3a34e6-5150-4fe3-ae22-53eba10b45de")
 		)
 		(instances
 			(project "kicad_capacitive_touch"
 				(path "/bd597184-b722-4d93-bf12-39b925ab6e19"
-					(reference "Cx1")
+					(reference "C1")
 					(unit 1)
 				)
 			)
@@ -1312,6 +1564,91 @@
 			(project "kicad_capacitive_touch"
 				(path "/bd597184-b722-4d93-bf12-39b925ab6e19"
 					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:Conn_01x03_Socket")
+		(at 153.67 119.38 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "69d8fc1c-8b1e-4b5f-8d59-faa27b489bf3")
+		(property "Reference" "J2"
+			(at 154.94 118.1099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Conn_01x03_Socket"
+			(at 154.94 120.6499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Bernard_Library:PinHeader_1x3_2.54mm"
+			(at 153.67 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 153.67 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x03, script generated"
+			(at 153.67 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "3"
+			(uuid "0ca6c5e5-f73d-4e39-9de7-1999fb86672c")
+		)
+		(pin "2"
+			(uuid "b4053417-3780-41b2-92c9-ced400cda252")
+		)
+		(pin "1"
+			(uuid "a050665e-8fb7-48c4-bec5-99fde532e902")
+		)
+		(instances
+			(project "kicad_capacitive_touch"
+				(path "/bd597184-b722-4d93-bf12-39b925ab6e19"
+					(reference "J2")
 					(unit 1)
 				)
 			)
@@ -1400,8 +1737,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Conn_01x04_Socket")
-		(at 115.57 90.17 180)
+		(lib_id "Bernard_Library:_MountingHole")
+		(at 257.81 57.15 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1410,9 +1747,20 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "ae7c7769-83bf-47c8-b39a-c383164dcca4")
-		(property "Reference" "J1"
-			(at 116.205 80.01 0)
+		(uuid "b0e60d7b-f53b-4f2e-a2e8-239bc3a7eb65")
+		(property "Reference" "H4"
+			(at 261.62 57.1499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" ""
+			(at 257.81 57.15 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1421,18 +1769,8 @@
 				)
 			)
 		)
-		(property "Value" "Conn_01x04_Socket"
-			(at 116.205 82.55 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Bernard_Library:PinHeader_1x4_2.54mm"
-			(at 115.57 90.17 0)
+		(property "Footprint" "Bernard_Library:Mounting Hole 2.5"
+			(at 257.81 57.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1443,7 +1781,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 115.57 90.17 0)
+			(at 257.81 57.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1453,8 +1791,8 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x04, script generated"
-			(at 115.57 90.17 0)
+		(property "Description" ""
+			(at 257.81 57.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1463,23 +1801,11 @@
 					(size 1.27 1.27)
 				)
 			)
-		)
-		(pin "3"
-			(uuid "891348b5-78a4-4464-967d-31870dbe9b8f")
-		)
-		(pin "4"
-			(uuid "75b1cf5f-72b8-40ab-b11a-809184d03600")
-		)
-		(pin "2"
-			(uuid "18619417-6252-4455-837d-d73f988377ae")
-		)
-		(pin "1"
-			(uuid "13776304-71ff-4a9d-9189-b106062e5d8b")
 		)
 		(instances
 			(project "kicad_capacitive_touch"
 				(path "/bd597184-b722-4d93-bf12-39b925ab6e19"
-					(reference "J1")
+					(reference "H4")
 					(unit 1)
 				)
 			)
@@ -1577,6 +1903,81 @@
 		)
 	)
 	(symbol
+		(lib_id "Bernard_Library:_MountingHole")
+		(at 254 44.45 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ce3b1814-ee85-44bc-8198-250197b350f7")
+		(property "Reference" "H2"
+			(at 257.81 44.4499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" ""
+			(at 254 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Bernard_Library:Mounting Hole 2.5"
+			(at 254 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 254 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 254 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "kicad_capacitive_touch"
+				(path "/bd597184-b722-4d93-bf12-39b925ab6e19"
+					(reference "H2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Bernard_Library:Sense_electrode")
 		(at 191.77 80.01 0)
 		(unit 1)
@@ -1649,6 +2050,81 @@
 			(project "kicad_capacitive_touch"
 				(path "/bd597184-b722-4d93-bf12-39b925ab6e19"
 					(reference "ELECTRODE1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Bernard_Library:_MountingHole")
+		(at 238.76 46.99 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f55535a1-1557-430d-9429-247e847b830a")
+		(property "Reference" "H1"
+			(at 242.57 46.9899 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" ""
+			(at 238.76 46.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Bernard_Library:Mounting Hole 2.5"
+			(at 238.76 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 238.76 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 238.76 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "kicad_capacitive_touch"
+				(path "/bd597184-b722-4d93-bf12-39b925ab6e19"
+					(reference "H1")
 					(unit 1)
 				)
 			)

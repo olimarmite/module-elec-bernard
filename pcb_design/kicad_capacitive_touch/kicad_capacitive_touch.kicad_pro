@@ -60,7 +60,7 @@
           "hatch_smoothing_level": 0,
           "hatch_smoothing_value": 0.1,
           "hatch_thickness": 1.0,
-          "min_clearance": 0.5,
+          "min_clearance": 0.0,
           "min_island_area": 10.0,
           "min_thickness": 0.25,
           "pad_connection": 1,
@@ -524,8 +524,9 @@
     "last_paths": {
       "idf": "",
       "netlist": "",
-      "plot": "",
+      "plot": "../gerbers/capacitive/",
       "specctra_dsn": "",
+      "step": "",
       "vrml": ""
     },
     "page_layout_descr_file": ""
@@ -648,7 +649,7 @@
         "uuid": "bd597184-b722-4d93-bf12-39b925ab6e19"
       }
     ],
-    "used_designators": "Cx1,Cs1,ELECTRODE1,CAP_SEN2,R1,C1-2,J1",
+    "used_designators": "H1-4,Cx1,Cs1,ELECTRODE1,CAP_SEN2,R1,C1-2,J1-2",
     "variants": []
   },
   "sheets": [
