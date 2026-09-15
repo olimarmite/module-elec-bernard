@@ -23,10 +23,11 @@ INC=-I includes/
 
 SRCS_DIR=./srcs/
 SRCS=./srcs/main.c
-SRCS+=./srcs/lib/uart/uart.c
 SRCS+=./srcs/lib/spi/spi.c
 SRCS+=./srcs/lib/spi/max7219.c
 SRCS+=./srcs/eyes/eyes.c
+SRCS+=./srcs/lib/uart/uart.c \
+	./srcs/lib/Buttons/Buttons.c
 
 
 ARTIFACTS_DIR=$(BUILD_DIR)artifacts/
