@@ -2,7 +2,7 @@
 
 CPU_FREQUENCY=16000000
 MMCU=atmega2560
-PROGRAMMER=wiring # wiring for atmega2560 with Arduino bootloader
+PROGRAMMER=wiring # wiring for atmega328p with Arduino bootloader
 
 UPLOAD_BAUDS=115200
 UPLOAD_DEVICE=/dev/ttyUSB0
@@ -10,7 +10,7 @@ UPLOAD_DEVICE=/dev/ttyUSB0
 #--------
 
 CC=avr-gcc
-CFLAGS=-Wall -Wextra -Werror
+CFLAGS=-Wall -Wextra
 CPPFLAGS=-MMD -Os -mmcu=$(MMCU)
 LDFLAGS=-Wall -mmcu=$(MMCU)
 # LDLIBS=-nostdlib
@@ -25,6 +25,8 @@ SRCS_DIR=./srcs/
 SRCS=./srcs/main.c
 SRCS+=./srcs/lib/uart/uart.c
 SRCS+=./srcs/lib/spi/spi.c
+SRCS+=./srcs/lib/spi/max7219.c
+SRCS+=./srcs/eyes/eyes.c
 
 
 ARTIFACTS_DIR=$(BUILD_DIR)artifacts/

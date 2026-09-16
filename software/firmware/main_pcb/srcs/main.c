@@ -1,10 +1,33 @@
-
 #include "uart.h"
-// #include <util/delay.h>
+#include "max7219.h"
+#include "spi.h"
+
+# include "eyes.h"
+
+void init()
+{
+
+    uart_init(MYUBRR);
+
+    SPI_master_init();
+    MAX7219_init();     
+}
+
 
 
 int main() {
-  uart_init(MYUBRR);
-  uart_printstr("Started !\n\r");
+    init();
+    uart_printstr("Started !\n\r");
+    
+    while (1)
+    {
+      eyes_animate();
+    }
+
+
 
 }
+
+
+
+
