@@ -5,10 +5,13 @@
 #include "adc.h"
 // #include <util/delay.h>
 # include "eyes.h"
+#include <avr/sfr_defs.h>
+#include "sk9822.h"
+
 
 void debug_led_init(){
     DDRJ |= (1 << DDJ6);
-    PORTJ |= (0 << PJ6);
+    PORTJ &= (0 << PJ6);
 }
 
 
@@ -19,20 +22,19 @@ void init()
     buttons_init();
     debug_led_init();
     SPI_master_init();
-    MAX7219_init();     
+    MAX7219_init();
+    SK9822_init();     
 }
-
-
-
-
 
 int main() {
     init();
 
     uart_printstr("Started !\n\r");
     
+    
     while (1)
     {
+        SK9822_update_led_strip_shader(led_strip_shader_red, 0);
         eyes_animate();
         button_pressed();
         volume_change();
