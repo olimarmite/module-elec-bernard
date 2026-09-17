@@ -26,9 +26,9 @@ SRCS=./srcs/main.c
 SRCS+=./srcs/lib/spi/spi.c
 SRCS+=./srcs/lib/spi/max7219.c
 SRCS+=./srcs/eyes/eyes.c
-SRCS+=./srcs/lib/uart/uart.c \
-	./srcs/lib/buttons/buttons.c \
-	./srcs/lib/adc/adc.c
+SRCS+=./srcs/lib/uart/uart.c
+SRCS+=./srcs/lib/buttons/buttons.c
+SRCS+=./srcs/lib/adc/adc.c
 
 
 

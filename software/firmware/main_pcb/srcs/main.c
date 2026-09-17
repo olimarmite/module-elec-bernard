@@ -14,7 +14,7 @@ void debug_led_init(){
 
 void init()
 {
-
+    adc_init();
     uart_init(MYUBRR);
     buttons_init();
     debug_led_init();
