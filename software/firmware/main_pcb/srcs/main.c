@@ -5,6 +5,7 @@
 #include "adc.h"
 #include "volume.h"
 #include "led_strip_shader.h"
+#include "screen.h"
 // #include <util/delay.h>
 # include "eyes.h"
 #include <avr/sfr_defs.h>
@@ -33,6 +34,8 @@ void init()
     MAX7219_init();
     SK9822_init();
     test_timers();
+    screen_init();
+    MAX7219_init();     
 }
 
 int main() {
@@ -56,6 +59,8 @@ int main() {
 
         // button_pressed();
         // volume_change();
+        // eyes_animate();
+        // actualise_screen();
     }
 }
 
