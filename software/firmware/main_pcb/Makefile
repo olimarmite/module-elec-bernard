@@ -34,6 +34,8 @@ SRCS+=./srcs/actuators/head_leds/head_led.c
 SRCS+=./srcs/utils/deltatime.c
 SRCS+=./srcs/logic/expressions.c
 
+SRCS+=./srcs/screen/screen.h
+
 
 LIB_DIR=lib/
 LIB_SRCS_DIR=$(LIB_DIR)srcs/
