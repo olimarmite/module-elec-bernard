@@ -2,6 +2,7 @@
 #include "max7219.h"
 #include "spi.h"
 
+#include <stdint.h>
 #include <util/delay.h>
 
 uint8_t matrixAnimation[3][2][8] = {
@@ -74,22 +75,68 @@ uint8_t matrixAnimation[3][2][8] = {
 
 
 
+typedef struct {
+    uint8_t animationTick;
+    uint8_t keyframeId;
+} eyes_state_t;
+
+
+eyes_state_t eyesState = (eyes_state_t){0, 0};
+
+
+typedef struct
+{
+    uint8_t duration;
+    uint8_t *frame;
+} keyframe_t;
+
+
+
+keyframe_t frames[] = {{
+    30,
+    matrixAnimation[0][0],
+},
+{
+    10,
+    matrixAnimation[1][0],
+},
+{
+    30,
+    matrixAnimation[0][0],
+},
+{
+    10,
+    matrixAnimation[1][0],
+},
+{
+    30,
+    matrixAnimation[0][0],
+},
+{
+    30,
+    matrixAnimation[2][0],
+}
+};
 
 
 void eyes_animate()
 {
-
-    update_multi_matrix(matrixAnimation[0][0], 2, sizeof(matrixAnimation[0][0]));
-    _delay_ms(3000);
+    uint8_t deltaTime = 1;
+    eyesState.animationTick += deltaTime;
+    if (eyesState.animationTick > frames[eyesState.keyframeId].duration)
+    {
+        eyesState.animationTick = 0;
+        eyesState.keyframeId = (eyesState.keyframeId + 1 )% (sizeof(frames)/sizeof(frames[0]));
+    }
         
-    update_multi_matrix(matrixAnimation[1][0], 2, sizeof(matrixAnimation[0][0]));
-    _delay_ms(140);
-    update_multi_matrix(matrixAnimation[0][0], 2, sizeof(matrixAnimation[0][0]));
-    _delay_ms(200);
-    update_multi_matrix(matrixAnimation[1][0], 2, sizeof(matrixAnimation[0][0]));
-    _delay_ms(140);
-    update_multi_matrix(matrixAnimation[0][0], 2, sizeof(matrixAnimation[0][0]));
-    _delay_ms(1000);
-    update_multi_matrix(matrixAnimation[2][0], 2, sizeof(matrixAnimation[0][0]));
-    _delay_ms(1500);
+    update_multi_matrix(frames[eyesState.keyframeId].frame, 2, sizeof(matrixAnimation[0][0]));        
+
+    
+    
+    // update_multi_matrix(matrixAnimation[0][0], 2, sizeof(matrixAnimation[0][0]));        
+    // update_multi_matrix(matrixAnimation[1][0], 2, sizeof(matrixAnimation[0][0]));
+    // update_multi_matrix(matrixAnimation[0][0], 2, sizeof(matrixAnimation[0][0]));
+    // update_multi_matrix(matrixAnimation[1][0], 2, sizeof(matrixAnimation[0][0]));
+    // update_multi_matrix(matrixAnimation[0][0], 2, sizeof(matrixAnimation[0][0]));
+    // update_multi_matrix(matrixAnimation[2][0], 2, sizeof(matrixAnimation[0][0]));
 }

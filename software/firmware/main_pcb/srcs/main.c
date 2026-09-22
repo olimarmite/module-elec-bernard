@@ -8,6 +8,7 @@
 #include <avr/sfr_defs.h>
 #include "sk9822.h"
 
+#include "time.h"
 
 void debug_led_init(){
     DDRJ |= (1 << DDJ6);
@@ -24,6 +25,7 @@ void init()
     SPI_master_init();
     MAX7219_init();
     SK9822_init();     
+    test_timers();
 }
 
 int main() {
@@ -35,9 +37,10 @@ int main() {
     while (1)
     {
         SK9822_update_led_strip_shader(led_strip_shader_red, 0);
+    
         eyes_animate();
-        button_pressed();
-        volume_change();
+        // button_pressed();
+        // volume_change();
     }
 }
 

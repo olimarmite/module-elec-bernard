@@ -32,6 +32,8 @@ SRCS+=./srcs/lib/adc/adc.c
 SRCS+=./srcs/lib/usart_spim/sk9822.c
 SRCS+=./srcs/lib/usart_spim/spim.c
 SRCS+=./srcs/lib/colors/shaders/led_strip_shader.c
+SRCS+=./srcs/lib/time/time.c
+SRCS+=./srcs/lib/interrupts/interrupts.c
 
 
 ARTIFACTS_DIR=$(BUILD_DIR)artifacts/
