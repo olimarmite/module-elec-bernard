@@ -9,6 +9,10 @@ void screen_init(){
 void ssd1322_reset(){
     //reset screen    
     PORTB &= ~(1 << ResetScreen);
+
+    //check value needed
+    _delay_us(100);
+
     //restore normal operation
     PORTB |= (1 << ResetScreen);
 }
@@ -37,9 +41,31 @@ void ssd1322_send_data(uint8_t data){
     PORTB |= (1 << CS2);
 }
 
+void ssd1322_send_command_data(uint8_t command, uint8_t data){
+    ssd1322_send_command(command);
+    ssd1322_send_data(data);
+}
+
 void ssd1322_init(){
-    ssd1322_send_command(MuxRatio);
-    ssd1322_send_data(0x3F)
+    //unlock command
+    ssd1322_send_command_data(CommandLock, unlock);
+
+    //end display
+    ssd1322_send_command(DisplayOff);
+
+    //set ssd1322 clock
+    ssd1322_send_command_data(DisplayClock, clockValue);
+
+    //set up screen height 
+    ssd1322_send_command_data(MuxRatio, screenHeight);
+
+    //set display offset
+    ssd1322_send_command_data(DisplayOffset, offset);
+
+    //set start line
+    ssd1322_send_command_data(DisplayStartLine, startLine);
+
+
 }
 
 
