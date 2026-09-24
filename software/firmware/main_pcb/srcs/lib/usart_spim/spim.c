@@ -1,4 +1,5 @@
 
+#include <stdint.h>
 # define DDR_USART_3 DDRJ
 # define DD_XCK3 DDJ2
 # define DD_TXD3 DDJ1
@@ -35,3 +36,7 @@ void usart3_spim_tx(uint8_t data)
   UDR3 = data;
 }
 
+uint8_t usart3_is_transmit_buffer_empty()
+{
+  return ((UCSR3A & (1 << UDRE3)) != 0);
+}
