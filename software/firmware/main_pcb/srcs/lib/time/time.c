@@ -4,17 +4,23 @@
 #include "interrupts.h"
 #include "uart.h"
 
-#define TIMER_0_TICK_PER_SEC 256
+// #define TIMER_0_TICK_PER_SEC
 
 #define SET_BIT(addr, bit_position, value)                                     \
   addr = (addr & ~((value ^ 1) << bit_position)) | (value << bit_position);
 
 
 uint16_t secondsSinceStart = 0;
+uint16_t millisSinceStart = 0;
 
 uint16_t seconds()
 {
   return secondsSinceStart;
+}
+
+uint16_t millis()
+{
+  return millisSinceStart;
 }
 
 void setup_timer0()
@@ -37,14 +43,14 @@ void setup_timer0()
   //  1 1 1 External clock source on T1 pin. Clock on rising edge
   SET_BIT(TCCR0B, CS02, 1);
   SET_BIT(TCCR0B, CS01, 0);
-  SET_BIT(TCCR0B, CS00, 1);
+  SET_BIT(TCCR0B, CS00, 0);
 
   TIMSK0 |= _BV(OCIE0A);
 
-  OCR0A = (F_CPU / 1024 / TIMER_0_TICK_PER_SEC);
+  OCR0A = (F_CPU / 256 / 1000);
 }
 
-uint8_t count = 0;
+uint16_t count = 0;
 
 // // Timer 0 interrupt
 void __attribute__((__signal__, __used__)) TIMER0_COMPA_vect(void)
@@ -52,7 +58,8 @@ void __attribute__((__signal__, __used__)) TIMER0_COMPA_vect(void)
   if (count == 0) {
     ++secondsSinceStart;
   }
-  count = (count + 1) % TIMER_0_TICK_PER_SEC;
+  ++millisSinceStart;
+  count = (count + 1) % 1000;
 }
 
 void test_timers()
