@@ -65,7 +65,14 @@ void ssd1322_init(){
     //set start line
     ssd1322_send_command_data(DisplayStartLine, startLine);
 
+    //set VDD to internal regulator
+    ssd1322_send_command_data(FunctionSelection, internalVDD);
 
+    //set brightness
+    ssd1322_send_command_data(ContrastCurrent, brightness);
+
+    //set current divider
+    ssd1322_send_command_data(MasterCurrents, currentsDivider);
 }
 
 

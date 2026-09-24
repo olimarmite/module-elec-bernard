@@ -13,8 +13,8 @@
 //some command don't need data
 
 #define CommandLock 0xFD //Verrouillage/déverrouillage des commandes
-#define lock 0x1b
-#define unlock 0x0b
+#define lock 0x1
+#define unlock 0x0
 
 #define DiplayOff 0xAE //Éteint l'affichage
 
@@ -33,17 +33,17 @@
 #define Remap 0xA0 // Configure mapping donnee/pixel 
 
 #define FunctionSelection 0xAB //Change VDD
+#define internalVDD 0x1//inertnal vdd regulator
 
-#define DisplayEnhancement 0xB4 //
+#define DisplayEnhancement 0xB4 //default 
 
 #define ContrastCurrent 0xC1 // luminosite
+#define brightness 0x7F //milieu
 
 #define MasterCurrent 0xC7 //courant global
+#define currentsDivider 0x7 //mid reduction
 
 #define DiplayOn 0xAF //Allume l'affichage
-
-
-//screen setting
 
 
 void screen_init()
