@@ -1,3 +1,4 @@
+#include "time.h"
 #include "uart.h"
 #include "max7219.h"
 #include "spi.h"
@@ -76,7 +77,7 @@ uint8_t matrixAnimation[3][2][8] = {
 
 
 typedef struct {
-    uint8_t animationTick;
+    uint16_t animationTick;
     uint8_t keyframeId;
 } eyes_state_t;
 
@@ -86,34 +87,34 @@ eyes_state_t eyesState = (eyes_state_t){0, 0};
 
 typedef struct
 {
-    uint8_t duration;
+    uint16_t duration;
     uint8_t *frame;
 } keyframe_t;
 
 
 
 keyframe_t frames[] = {{
-    30,
+    1000,
     matrixAnimation[0][0],
 },
 {
-    10,
+    1000,
     matrixAnimation[1][0],
 },
 {
-    30,
+    1000,
     matrixAnimation[0][0],
 },
 {
-    10,
+    1000,
     matrixAnimation[1][0],
 },
 {
-    30,
+    1000,
     matrixAnimation[0][0],
 },
 {
-    30,
+    1000,
     matrixAnimation[2][0],
 }
 };
@@ -121,15 +122,13 @@ keyframe_t frames[] = {{
 
 void eyes_animate()
 {
-    uint8_t deltaTime = 1;
-    eyesState.animationTick += deltaTime;
-    if (eyesState.animationTick > frames[eyesState.keyframeId].duration)
+    eyesState.animationTick += deltaTime_get();
+    if ((eyesState.animationTick)  > frames[eyesState.keyframeId].duration)
     {
         eyesState.animationTick = 0;
-        eyesState.keyframeId = (eyesState.keyframeId + 1 )% (sizeof(frames)/sizeof(frames[0]));
+        eyesState.keyframeId = (eyesState.keyframeId + 1 ) % (sizeof(frames)/sizeof(frames[0]));   
+        update_multi_matrix(frames[eyesState.keyframeId].frame, 2, sizeof(matrixAnimation[0][0]));        
     }
-        
-    update_multi_matrix(frames[eyesState.keyframeId].frame, 2, sizeof(matrixAnimation[0][0]));        
 
     
     
