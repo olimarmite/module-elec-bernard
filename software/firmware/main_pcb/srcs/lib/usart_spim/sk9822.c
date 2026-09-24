@@ -30,16 +30,15 @@ void SK9822_send_stop_frame()
  usart3_spim_tx(0xFF); //32
 }
 
-void SK9822_update_led_strip_shader(led_rgba_pixel_shader pixelShader, void *context)
-{
-    SK9822_send_start_frame();
-    for (int i = 0; i < 60; ++i) {
-        t_color value = pixelShader(i, context);
-        SK9822_send_led_frame(value.a,value.b,value.g,value.r);
-    }
-    SK9822_send_stop_frame();
-}
 
+typedef struct {
+    uint8_t lastLedUpdated;
+    uint8_t tansmitionStarted;
+    uint8_t frame[4];
+} sk9822_state_t;
+
+
+sk9822_state_t sk9822State = {0, 0};
 
 void SK9822_init()
 {
@@ -54,3 +53,41 @@ static void _SK9822_update_led_strip_example()
     }
     SK9822_send_stop_frame();
 }
+
+void SK9822_update_led_strip_shader(led_rgba_pixel_shader pixelShader, void *context)
+{
+    if (!usart3_is_transmit_buffer_empty())
+    {
+        return;
+    }
+    if (sk9822State.tansmitionStarted == 0)
+    {
+        SK9822_send_start_frame();
+        sk9822State.tansmitionStarted = 1;
+        return;
+    }
+    if (sk9822State.lastLedUpdated < LED_COUNT)
+    {        
+        t_color value = pixelShader(sk9822State.lastLedUpdated, context);
+        SK9822_send_led_frame(value.a,value.b,value.g,value.r);
+        ++ sk9822State.lastLedUpdated;
+        return;
+    }
+    else {
+        SK9822_send_stop_frame();
+        sk9822State.tansmitionStarted = 0;
+        sk9822State.lastLedUpdated = 0;
+    }
+}
+
+
+
+// void SK9822_update_led_strip_shader(led_rgba_pixel_shader pixelShader, void *context)
+// {
+//     SK9822_send_start_frame();
+//     for (int i = 0; i < 60; ++i) {
+//         t_color value = pixelShader(i, context);
+//         SK9822_send_led_frame(value.a,value.b,value.g,value.r);
+//     }
+//     SK9822_send_stop_frame();
+// }

@@ -5,6 +5,7 @@
 # include "shader.h"
 
 # define SPIM_LED_STRIP_BAUDS 1152000
+# define LED_COUNT 60
 
 void SK9822_init();
 void SK9822_update_led_strip();
