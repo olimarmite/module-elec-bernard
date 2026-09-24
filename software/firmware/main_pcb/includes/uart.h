@@ -10,6 +10,8 @@ void uart_init(unsigned int ubrr);
 void uart_tx(char c);
 char uart_rx(void);
 void uart_printstr(const char *str);
+uint8_t uart_has_received_data();
+
 
 // Utils
 void uart_print_byte_binary(uint8_t data);

@@ -35,6 +35,8 @@ SRCS+=./srcs/lib/colors/shaders/led_strip_shader.c
 SRCS+=./srcs/lib/time/time.c
 SRCS+=./srcs/lib/time/deltatime.c
 SRCS+=./srcs/lib/interrupts/interrupts.c
+SRCS+=./srcs/api_uart/api_uart.c
+
 
 
 ARTIFACTS_DIR=$(BUILD_DIR)artifacts/

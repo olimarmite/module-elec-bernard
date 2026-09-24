@@ -34,6 +34,11 @@ char uart_rx(void) {
   return UDR0;
 }
 
+uint8_t uart_has_received_data()
+{
+  return  ((UCSR0A & (1 << RXC0)) != 0); 
+}
+
 void uart_printstr(const char *str) {
   if (!str)
     return;
