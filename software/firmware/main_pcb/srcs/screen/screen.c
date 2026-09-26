@@ -19,7 +19,7 @@ void ssd1322_reset(){
 
 void ssd1322_send_command(uint8_t command){
     //DC and CS = 0
-    PORTB &= ~((1 << CS2) | (1 << DC))
+    PORTB &= ~((1 << CS2) | (1 << DC));
     
     //send command
     SPI_master_transmit(command);
@@ -30,9 +30,9 @@ void ssd1322_send_command(uint8_t command){
 
 void ssd1322_send_data(uint8_t data){
     //CS = 0
-    PORTB &= ~(1 << CS2)
+    PORTB &= ~(1 << CS2);
     //D/C = 1
-    PORTB |= (1 << DC)
+    PORTB |= (1 << DC);
 
     //send data
     SPI_master_transmit(data);
@@ -72,7 +72,24 @@ void ssd1322_init(){
     ssd1322_send_command_data(ContrastCurrent, brightness);
 
     //set current divider
-    ssd1322_send_command_data(MasterCurrents, currentsDivider);
+    ssd1322_send_command_data(MasterCurrent, currentDivider);
+
+    //set remap here
+
+    //choose framebuffer
+    ssd1322_send_command_data(ColumnAdress, columnStart);
+    ssd1322_send_data(columnEnd);
+    ssd1322_send_command_data(RowAdress, rowStart);
+    ssd1322_send_data(rowEnd);
+
+    // Écriture effective des pixels
+    ssd1322_send_command(WriteRam); // write RAM
+    for (int i = 0; i < 480/2 * 64; i++) { //fill with with pixel
+        ssd1322_send_data(0xFF);
+    }
+
+    //start display
+    ssd1322_send_command(DisplayOn);
 }
 
 
