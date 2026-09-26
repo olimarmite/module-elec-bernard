@@ -19,24 +19,31 @@ COPY=avr-objcopy
 
 BUILD_DIR=build/
 OBJ_DIR=$(BUILD_DIR)objs/
+
 INC=-I includes/
 
 SRCS_DIR=./srcs/
 SRCS=./srcs/main.c
-SRCS+=./srcs/lib/spi/spi.c
-SRCS+=./srcs/lib/spi/max7219.c
-SRCS+=./srcs/eyes/eyes.c
-SRCS+=./srcs/lib/uart/uart.c
-SRCS+=./srcs/lib/buttons/buttons.c
-SRCS+=./srcs/lib/adc/adc.c
-SRCS+=./srcs/lib/usart_spim/sk9822.c
-SRCS+=./srcs/lib/usart_spim/spim.c
-SRCS+=./srcs/lib/colors/shaders/led_strip_shader.c
-SRCS+=./srcs/lib/time/time.c
-SRCS+=./srcs/lib/time/deltatime.c
-SRCS+=./srcs/lib/interrupts/interrupts.c
-SRCS+=./srcs/api_uart/api_uart.c
+SRCS+=./srcs/sensors/buttons.c
+SRCS+=./srcs/sensors/volume.c
+SRCS+=./srcs/api/api_uart.c
+SRCS+=./srcs/actuators/eyes.c
+SRCS+=./srcs/actuators/led_strip_shader.c
+SRCS+=./srcs/utils/deltatime.c
 
+
+LIB_DIR=lib/
+LIB_SRCS_DIR=$(LIB_DIR)srcs/
+INC+=-I $(LIB_DIR)/includes/ 
+
+LIB_SRCS=drivers/adc.c
+LIB_SRCS+=drivers/spi.c
+LIB_SRCS+=drivers/uart.c
+LIB_SRCS+=drivers/spim.c
+LIB_SRCS+=drivers/time.c
+LIB_SRCS+=drivers/interrupts.c
+LIB_SRCS+=devices/max7219.c
+LIB_SRCS+=devices/sk9822.c
 
 
 ARTIFACTS_DIR=$(BUILD_DIR)artifacts/
@@ -53,8 +60,13 @@ CPPFLAGS += -D F_CPU=$(CPU_FREQUENCY)UL
 
 NAME_HEX=$(NAME_BIN:%.bin=%.hex)
 OBJS=$(SRCS:$(SRCS_DIR)%.c=$(OBJ_DIR)%.o)
+OBJS+=$(LIB_SRCS:%.c=$(OBJ_DIR)lib/%.o)
 
 all: hex
+
+$(OBJ_DIR)lib/%.o: $(LIB_SRCS_DIR)%.c
+	$(MKDIR) $(@D)
+	$(CC) -c $(CFLAGS) $(CPPFLAGS) -o $@ $<
 
 $(OBJ_DIR)%.o: $(SRCS_DIR)%.c
 	$(MKDIR) $(@D)

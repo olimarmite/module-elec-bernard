@@ -1,5 +1,4 @@
-# include "shader.h"
-# include "color.h"
+# include "led_strip_shader.h"
 
 t_color led_strip_shader_red(
     uint8_t ledId __attribute__((unused)),

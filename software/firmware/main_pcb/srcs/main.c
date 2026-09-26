@@ -3,6 +3,8 @@
 #include "spi.h"
 #include "buttons.h"
 #include "adc.h"
+#include "volume.h"
+#include "led_strip_shader.h"
 // #include <util/delay.h>
 # include "eyes.h"
 #include <avr/sfr_defs.h>
@@ -10,6 +12,7 @@
 
 # include "api_uart.h"
 #include "time.h"
+#include "deltatime.h"
 
 void debug_led_init(){
     DDRJ |= (1 << DDJ6);

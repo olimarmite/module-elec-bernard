@@ -1,6 +1,7 @@
 #include <avr/io.h>
 
 #include "time.h"
+#include "deltatime.h"
 
 static uint16_t _lastTickTime = 0;
 static uint8_t _deltaTime = 1;

@@ -1,4 +1,6 @@
-#include "adc.h"
+#include <util/delay.h>
+
+#include "volume.h"
 #include "uart.h"
 
 //ADMUX &= ~(...) to set bit to 0
@@ -17,7 +19,7 @@ void volume_change(){
     ADCSRB &= ~((1 << MUX5));
     ADMUX |= (1 << MUX1);
 
-    _delay_us(10); 
+    _delay_us(10);
     //start reading
     ADCSRA |= (1 << ADSC);
     while(ADCSRA & (1 << ADSC))
@@ -32,26 +34,4 @@ void volume_change(){
     */
     volume = adcRet * 100 / 255;//get pourcentage
     change_volume(volume);
-}
-
-
-void adc_init(){
-    //ADC enable
-    ADCSRA |= (1 << ADEN);
-
-    //prescaler choice
-    ADCSRA |= (1 << ADPS2) | (1 << ADPS1) | (1 << ADPS0);
-
-    //choosing AVCC ith external capa on AREF
-    ADMUX &= ~(1 << REFS1);
-    ADMUX |= (1 << REFS0);
-
-    //choosing 8bit result
-    ADMUX |= (1 << ADLAR);
-    
-    //manual read
-    ADCSRA &= ~(1 << ADATE);
-
-    //lecture "vide" pour stabiiliser ADC
-    ADCSRA |= (1 << ADSC);
 }
