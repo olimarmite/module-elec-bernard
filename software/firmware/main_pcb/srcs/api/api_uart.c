@@ -1,6 +1,5 @@
 # include "uart.h"
-
-#define ARRAY_SIZE(array) sizeof(array) / sizeof(array[0])
+# include "utils.h"
 
 
 # define STX 0x02 // Start of Text
