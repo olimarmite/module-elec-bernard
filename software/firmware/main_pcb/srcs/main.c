@@ -37,6 +37,7 @@ int main() {
 
     uart_printstr("Started !\n\r");
     
+    eyes_init();
     
     while (1)
     {
@@ -46,7 +47,7 @@ int main() {
 
         SK9822_update_led_strip_shader(led_strip_shader_red, 0);
     
-        eyes_animate();
+        eyes_update();
         // button_pressed();
         // volume_change();
     }

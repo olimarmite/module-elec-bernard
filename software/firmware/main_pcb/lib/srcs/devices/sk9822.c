@@ -38,21 +38,21 @@ typedef struct {
 } sk9822_state_t;
 
 
-sk9822_state_t sk9822State = {0, 0};
+sk9822_state_t sk9822State = {0, 0, {0, 0, 0, 0}};
 
 void SK9822_init()
 {
     usart3_init_spim(SPIM_LED_STRIP_BAUDS);
 }
 
-static void _SK9822_update_led_strip_example()
-{
-    SK9822_send_start_frame();
-    for (int i = 0; i < 60; ++i) {
-        SK9822_send_led_frame(0xFF,0xFF,0x01,0xFF);
-    }
-    SK9822_send_stop_frame();
-}
+// static void _SK9822_update_led_strip_example()
+// {
+//     SK9822_send_start_frame();
+//     for (int i = 0; i < 60; ++i) {
+//         SK9822_send_led_frame(0xFF,0xFF,0x01,0xFF);
+//     }
+//     SK9822_send_stop_frame();
+// }
 
 void SK9822_update_led_strip_shader(led_rgba_pixel_shader pixelShader, void *context)
 {
