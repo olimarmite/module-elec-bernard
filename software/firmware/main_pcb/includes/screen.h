@@ -5,9 +5,9 @@
 #include <util/delay.h>
 #include "spi.h"
 
-#define DC PB4
-#define ResetScreen PB5
-#define CS2 PB6
+#define DC PJ4//PB4
+#define ResetScreen PJ5//PB5
+#define CS2 PJ6//PB6
 
 //SSD1322 command in the right order to launch
 //some command don't need data
