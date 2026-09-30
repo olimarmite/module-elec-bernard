@@ -66,7 +66,7 @@ static void animation_player_update_keyframe(animation_player_t *animationPlayer
     if (animationPlayer->animation->useProgmem)
     {
         animationPlayer->currentDuration = pgm_read_word_near(&animationPlayer->animation->keyframes[animationPlayer->keyframeId].duration);
-        uint8_t intensity = pgm_read_word_near(&animationPlayer->animation->keyframes[animationPlayer->keyframeId].intensity);
+        uint8_t intensity = pgm_read_byte_near(&animationPlayer->animation->keyframes[animationPlayer->keyframeId].intensity);
         MAX7219_transmission_start();
         MAX7219_transmission_send(MAX7219_REG_INTENSITY, (intensity & 0xF0) >> 4);
         MAX7219_transmission_send(MAX7219_REG_INTENSITY, intensity & 0x0F);

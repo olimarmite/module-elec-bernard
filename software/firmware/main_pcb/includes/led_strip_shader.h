@@ -3,9 +3,9 @@
 
 # include "shader.h"
 
-t_color led_strip_shader_red(
-    uint8_t ledId __attribute__((unused)),
-    void *context __attribute__((unused))
-);
+// t_color led_strip_shader_red(
+//     uint8_t ledId __attribute__((unused))
+// );
+
 
 #endif

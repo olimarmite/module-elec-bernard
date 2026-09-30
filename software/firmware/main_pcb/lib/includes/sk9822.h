@@ -10,7 +10,7 @@
 void SK9822_init();
 void SK9822_update_led_strip();
 
-void SK9822_update_led_strip_shader(led_rgba_pixel_shader pixelShader, void *context);
+void SK9822_update_led_strip_shader(led_rgba_pixel_shader pixelShader);
 
 
 #endif
