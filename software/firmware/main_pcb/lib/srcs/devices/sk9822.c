@@ -14,7 +14,7 @@ void SK9822_send_start_frame()
 
 void SK9822_send_led_frame(uint8_t intensity ,uint8_t blue, uint8_t green, uint8_t red)
 {
- usart3_spim_tx(intensity | 0b11100000); // Each frame start with 3 ones
+ usart3_spim_tx((intensity >> 3) | 0b11100000); // Each frame start with 3 ones
  usart3_spim_tx(blue);
  usart3_spim_tx(green);
  usart3_spim_tx(red);
@@ -54,7 +54,7 @@ void SK9822_init()
 //     SK9822_send_stop_frame();
 // }
 
-void SK9822_update_led_strip_shader(led_rgba_pixel_shader pixelShader, void *context)
+void SK9822_update_led_strip_shader(led_rgba_pixel_shader pixelShader)
 {
     if (!usart3_is_transmit_buffer_empty())
     {
@@ -68,7 +68,7 @@ void SK9822_update_led_strip_shader(led_rgba_pixel_shader pixelShader, void *con
     }
     if (sk9822State.lastLedUpdated < LED_COUNT)
     {        
-        t_color value = pixelShader(sk9822State.lastLedUpdated, context);
+        t_color value = pixelShader(sk9822State.lastLedUpdated);
         SK9822_send_led_frame(value.a,value.b,value.g,value.r);
         ++ sk9822State.lastLedUpdated;
         return;

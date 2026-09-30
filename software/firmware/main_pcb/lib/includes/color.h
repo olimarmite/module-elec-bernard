@@ -12,4 +12,5 @@ typedef struct
 } t_color;
 
 
+
 #endif

@@ -15,6 +15,8 @@
 #include "deltatime.h"
 #include "expressions.h"
 
+#include "head_led.h"
+
 void debug_led_init(){
     DDRJ |= (1 << DDJ6);
     PORTJ &= (0 << PJ6);
@@ -29,7 +31,7 @@ void init()
     debug_led_init();
     SPI_master_init();
     MAX7219_init();
-    SK9822_init();     
+    SK9822_init();
     test_timers();
 }
 
@@ -39,6 +41,7 @@ int main() {
     uart_printstr("Started !\n\r");
     
     eyes_init();
+    head_led_init();
     expressions_init();
     
     while (1)
@@ -46,9 +49,8 @@ int main() {
         deltaTime_tick();
 
         api_uart_tick();
-
-        SK9822_update_led_strip_shader(led_strip_shader_red, 0);
-    
+        
+        
         expressions_update();
         
 

@@ -30,6 +30,7 @@ SRCS+=./srcs/api/api_uart.c
 SRCS+=./srcs/actuators/eyes/eyes.c
 SRCS+=./srcs/actuators/eyes/eyes_animations.c
 SRCS+=./srcs/actuators/led_strip_shader.c
+SRCS+=./srcs/actuators/head_leds/head_led.c
 SRCS+=./srcs/utils/deltatime.c
 SRCS+=./srcs/logic/expressions.c
 
