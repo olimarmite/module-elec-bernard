@@ -1,45 +1,39 @@
 #include "screen.h"
+void screen_print_char(uint8_t ch, uint8_t XOffset, uint8_t YOffset){
 
-// void screen_init(){
-//     //seting output for D/C, reset and CS2 respectively
-//     DDRB |= (1 << DC) | (1 << ResetScreen) | (1 << CS2);
+    ssd1322_send_command_data(ColumnAdress, XOffset);
+    ssd1322_send_data(XOffset + 5);
 
-// }
+    ssd1322_send_command_data(RowAdress, YOffset);
+    ssd1322_send_data(YOffset + 7);
 
-// void ssd1322_reset(){
-//     //reset screen    
-//     PORTB &= ~(1 << ResetScreen);
+    static const uint8_t A[7] = {
+        0b00011110
+        0b00110011
+        0b00110011
+        0b00111111
+        0b00110011
+        0b00110011
+        0b00110011
+    };
 
-//     //check value needed
-//     _delay_us(100);
 
-//     //restore normal operation
-//     PORTB |= (1 << ResetScreen);
-// }
-
-// void ssd1322_send_command(uint8_t command){
-//     //DC and CS = 0
-//     PORTB &= ~((1 << CS2) | (1 << DC));
     
-//     //send command
-//     SPI_master_transmit(command);
-    
-//     //set CS to 1;
-//     PORTB |= (1 << CS2);
-// }
+    ssd1322_send_command(WriteRam);
 
-// void ssd1322_send_data(uint8_t data){
-//     //CS = 0
-//     PORTB &= ~(1 << CS2);
-//     //D/C = 1
-//     PORTB |= (1 << DC);
+    for(uint8_t row = 0; row < 7; row ++)
+    {
+        uint8_t r[row];
+        for(uint8_t column = 0; column < 6; column += 2)
+        {
+            0000 00AB
+            uint8_t pixel = r[row] >> (6 - (column + 2));
+            ssd1322_send_data(pixel);
+        }
+    }
 
-//     //send data
-//     SPI_master_transmit(data);
 
-//     //set CS to 1;
-//     PORTB |= (1 << CS2);
-// }
+}
 
 
 void screen_init(){
@@ -53,11 +47,11 @@ void ssd1322_reset(){
     PORTJ &= ~(1 << ResetScreen);
 
     //check value needed
-    _delay_us(100);
+    _delay_ms(100);
 
     //restore normal operation
     PORTJ |= (1 << ResetScreen);
-    _delay_us(100);
+    _delay_ms(100);
 
 }
 
@@ -90,8 +84,18 @@ void ssd1322_send_command_data(uint8_t command, uint8_t data){
     ssd1322_send_data(data);
 }
 
+static uint8_t pixel_on(uint16_t x, uint8_t y)
+{
+    return (y < 4 && x < 128) || (x < 4 && y < 32);
+}
+
+
 void ssd1322_init(){
-    //unlock command
+
+    //reset screen
+    ssd1322_reset();
+
+    // unlock command
     ssd1322_send_command_data(CommandLock, unlock);
 
     //end display
@@ -101,7 +105,7 @@ void ssd1322_init(){
     ssd1322_send_command_data(DisplayClock, clockValue);
 
     //set up screen height 
-    ssd1322_send_command_data(MuxRatio, screenHeight);
+    ssd1322_send_command_data(MuxRatio, displayLine);
 
     //set display offset
     ssd1322_send_command_data(DisplayOffset, offset);
@@ -109,8 +113,16 @@ void ssd1322_init(){
     //set start line
     ssd1322_send_command_data(DisplayStartLine, startLine);
 
+    //set remap here
+    ssd1322_send_command(Remap);
+    ssd1322_send_data(0x16);
+    ssd1322_send_data(0x11);
+
     //set VDD to internal regulator
-    ssd1322_send_command_data(FunctionSelection, internalVDD);
+    ssd1322_send_command_data(VDDSelect, internalVDD);
+
+    ssd1322_send_command_data(DisplayEnhancement, 0xA0);
+    ssd1322_send_data(0xFD);
 
     //set brightness
     ssd1322_send_command_data(ContrastCurrent, brightness);
@@ -118,10 +130,6 @@ void ssd1322_init(){
     //set current divider
     ssd1322_send_command_data(MasterCurrent, currentDivider);
 
-    //set remap here
-    ssd1322_send_command(0xA0);
-    ssd1322_send_data(0x06);
-    ssd1322_send_data(0x011);
 
     //choose framebuffer
     ssd1322_send_command_data(ColumnAdress, columnStart);
@@ -129,18 +137,49 @@ void ssd1322_init(){
     ssd1322_send_command_data(RowAdress, rowStart);
     ssd1322_send_data(rowEnd);
 
-    // Écriture effective des pixels
+
+    // ssd1322_send_command(0xB9);                          // niveaux de gris linéaires
+    // ssd1322_send_command(0xB1); ssd1322_send_data(0xE2);                  // durée des phases
+    // ssd1322_send_command(0xD1); ssd1322_send_data(0xA2); ssd1322_send_data(0x20);      // enhancement B
+    // ssd1322_send_command(0xBB); ssd1322_send_data(0x1F);                  // tension de précharge
+    // ssd1322_send_command(0xB6); ssd1322_send_data(0x08);                  // durée de précharge
+    // ssd1322_send_command(0xBE); ssd1322_send_data(0x07);                  // VCOMH
+    // ssd1322_send_command(0xA6);                              // affichage normal
+    // ssd1322_send_command(0xA9);  
+
+
+    // start display
+    ssd1322_send_command(DisplayOn);
+
+    // Clean screen
     ssd1322_send_command(WriteRam); // write RAM
-    for (int i = 0; i < 480/2 * 64; i++) { //fill with with pixel
+    for (int i = 0; i < 256/2 * 64; i++) { //fill with with pixel
         ssd1322_send_data(0xFF);
     }
 
-    //start display
-    ssd1322_send_command(DisplayOn);
+
+    ssd1322_send_command(0x5C);                              // écriture RAM
+
+    PORTJ &= ~_BV(CS2);
+    PORTJ |= _BV(DC);
+    for (uint8_t y = 0; y < 64; y++) {
+        for (uint16_t x = 0; x < 256; x += 2) {
+            // 1 octet = 2 pixels de 4 bits
+            uint8_t b = 0;
+            if (pixel_on(x, y))
+                b |= 0xF0;
+            if (pixel_on(x + 1, y))
+                b |= 0x0F;
+            SPI_master_transmit(b);
+        }
+    }
+    PORTJ |= _BV(CS2);
+
+    screen_print_char('A', 20, 20);
+
 }
 
 
-
-void actualise_screen(void *){
+void actualise_screen(){
 
 }
