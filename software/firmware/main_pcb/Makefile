@@ -5,7 +5,7 @@ MMCU=atmega2560
 PROGRAMMER=wiring # wiring for atmega328p with Arduino bootloader
 
 UPLOAD_BAUDS=115200
-UPLOAD_DEVICE=/dev/ttyUSB1
+UPLOAD_DEVICE=/dev/ttyUSB0
 
 #--------
 
@@ -27,9 +27,11 @@ SRCS=./srcs/main.c
 SRCS+=./srcs/sensors/buttons.c
 SRCS+=./srcs/sensors/volume.c
 SRCS+=./srcs/api/api_uart.c
-SRCS+=./srcs/actuators/eyes.c
+SRCS+=./srcs/actuators/eyes/eyes.c
+SRCS+=./srcs/actuators/eyes/eyes_animations.c
 SRCS+=./srcs/actuators/led_strip_shader.c
 SRCS+=./srcs/utils/deltatime.c
+SRCS+=./srcs/logic/expressions.c
 
 
 LIB_DIR=lib/
