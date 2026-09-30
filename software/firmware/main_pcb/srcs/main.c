@@ -13,6 +13,7 @@
 # include "api_uart.h"
 #include "time.h"
 #include "deltatime.h"
+#include "expressions.h"
 
 void debug_led_init(){
     DDRJ |= (1 << DDJ6);
@@ -38,6 +39,7 @@ int main() {
     uart_printstr("Started !\n\r");
     
     eyes_init();
+    expressions_init();
     
     while (1)
     {
@@ -47,7 +49,9 @@ int main() {
 
         SK9822_update_led_strip_shader(led_strip_shader_red, 0);
     
-        eyes_update();
+        expressions_update();
+        
+
         // button_pressed();
         // volume_change();
     }
