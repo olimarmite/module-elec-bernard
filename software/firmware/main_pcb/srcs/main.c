@@ -6,7 +6,7 @@
 #include "volume.h"
 #include "led_strip_shader.h"
 #include "screen.h"
-// #include <util/delay.h>
+#include <util/delay.h>
 # include "eyes.h"
 #include <avr/sfr_defs.h>
 #include "sk9822.h"
@@ -22,8 +22,7 @@ void debug_led_init(){
     DDRJ |= (1 << DDJ6);
     PORTJ &= (0 << PJ6);
 }
-
-
+// 
 void init()
 {
     adc_init();
@@ -35,6 +34,7 @@ void init()
     SK9822_init();
     test_timers();
     screen_init();
+    ssd1322_init();
     MAX7219_init();     
 }
 
@@ -63,7 +63,3 @@ int main() {
         // actualise_screen();
     }
 }
-
-
-
-
