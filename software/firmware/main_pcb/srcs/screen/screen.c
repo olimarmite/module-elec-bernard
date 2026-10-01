@@ -1,38 +1,30 @@
 #include "screen.h"
+#include "font.h"
+
 void screen_print_char(uint8_t ch, uint8_t XOffset, uint8_t YOffset){
 
     ssd1322_send_command_data(ColumnAdress, XOffset);
-    ssd1322_send_data(XOffset + 5);
+    ssd1322_send_data(XOffset + 1); //8 de large
 
     ssd1322_send_command_data(RowAdress, YOffset);
-    ssd1322_send_data(YOffset + 7);
+    ssd1322_send_data(YOffset + 15);//8 de long
 
-    static const uint8_t A[7] = {
-        0b00011110
-        0b00110011
-        0b00110011
-        0b00111111
-        0b00110011
-        0b00110011
-        0b00110011
-    };
+    const uint8_t *bitmap = font[ch];
 
-
-    
     ssd1322_send_command(WriteRam);
 
-    for(uint8_t row = 0; row < 7; row ++)
+    for(uint8_t row = 0; row < 16; row ++)
     {
-        uint8_t r[row];
-        for(uint8_t column = 0; column < 6; column += 2)
+        for(uint8_t column = 0; column < 8; column += 2)
         {
-            0000 00AB
-            uint8_t pixel = r[row] >> (6 - (column + 2));
+            uint8_t pixel = bitmap[row] >> (8 - (column + 2));
+            pixel &= 3;
+
+            pixel |= ((pixel & 2)  << 6) | ((pixel & 2)  << 5) | ((pixel & 2)  << 4) | ((pixel & 2)  << 3);
+            pixel |= ((pixel & 1)  << 3) | ((pixel & 1)  << 2) | ((pixel & 1)  << 1);
             ssd1322_send_data(pixel);
         }
     }
-
-
 }
 
 
@@ -154,28 +146,28 @@ void ssd1322_init(){
     // Clean screen
     ssd1322_send_command(WriteRam); // write RAM
     for (int i = 0; i < 256/2 * 64; i++) { //fill with with pixel
-        ssd1322_send_data(0xFF);
+        ssd1322_send_data(0x00);
     }
 
 
-    ssd1322_send_command(0x5C);                              // écriture RAM
+    // ssd1322_send_command(0x5C);                              // écriture RAM
 
-    PORTJ &= ~_BV(CS2);
-    PORTJ |= _BV(DC);
-    for (uint8_t y = 0; y < 64; y++) {
-        for (uint16_t x = 0; x < 256; x += 2) {
-            // 1 octet = 2 pixels de 4 bits
-            uint8_t b = 0;
-            if (pixel_on(x, y))
-                b |= 0xF0;
-            if (pixel_on(x + 1, y))
-                b |= 0x0F;
-            SPI_master_transmit(b);
-        }
-    }
-    PORTJ |= _BV(CS2);
+    // PORTJ &= ~_BV(CS2);
+    // PORTJ |= _BV(DC);
+    // for (uint8_t y = 0; y < 64; y++) {
+    //     for (uint16_t x = 0; x < 256; x += 2) {
+    //         // 1 octet = 2 pixels de 4 bits
+    //         uint8_t b = 0;
+    //         if (pixel_on(x, y))
+    //             b |= 0xF0;
+    //         if (pixel_on(x + 1, y))
+    //             b |= 0x0F;
+    //         SPI_master_transmit(b);
+    //     }
+    // }
+    // PORTJ |= _BV(CS2);
 
-    screen_print_char('A', 20, 20);
+    screen_print_char('B' - 0x20, 50, 30);
 
 }
 
