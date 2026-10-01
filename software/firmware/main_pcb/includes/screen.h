@@ -56,12 +56,12 @@
 #define currentDivider 0x0F //no changes
 
 #define ColumnAdress 0x15 // set start and end adress on column
-#define columnStart 0x1C
-#define columnEnd 0x5B//0x77//max is 240 lenght, must use remap to adapt
+#define columnStart 0x1C //28
+#define columnEnd 0x5B//91 max is 240 lenght, must use remap to adapt
 
 #define RowAdress 0x75//same but colomn
 #define rowStart 0x0
-#define rowEnd 0x3F//0x3F//max is 256
+#define rowEnd 0x3F//63//max is 256
 
 #define DisplayOn 0xAF //Allume l'affichage
 
