@@ -23,6 +23,11 @@ uint16_t millis()
   return millisSinceStart;
 }
 
+uint16_t millis_since(uint16_t since)
+{
+  return (uint16_t)(millis() - since);
+}
+
 void setup_timer0()
 {
 
