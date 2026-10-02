@@ -33,7 +33,7 @@ SRCS+=./srcs/actuators/led_strip_shader.c
 SRCS+=./srcs/actuators/head_leds/head_led.c
 SRCS+=./srcs/utils/deltatime.c
 SRCS+=./srcs/logic/expressions.c
-
+SRCS+=./srcs/screen/ssd1322.c
 SRCS+=./srcs/screen/screen.h
 
 

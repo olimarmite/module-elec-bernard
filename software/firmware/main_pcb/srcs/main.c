@@ -6,6 +6,7 @@
 #include "volume.h"
 #include "led_strip_shader.h"
 #include "screen.h"
+#include "ssd1322.h"
 #include <util/delay.h>
 # include "eyes.h"
 #include <avr/sfr_defs.h>
@@ -47,6 +48,14 @@ int main() {
     head_led_init();
     expressions_init();
     
+    screen_print_char(':', 30 , Line1);
+    screen_print_char(')', 32 , Line1);
+    screen_putstr("Hello world", 30, Line2);
+    screen_putstr("OLIMARTI + SHAKSHAK = <3", 30, Line3);
+    screen_putstr("OOLIVIER", 30, Line3);
+
+
+
     while (1)
     {
         deltaTime_tick();
