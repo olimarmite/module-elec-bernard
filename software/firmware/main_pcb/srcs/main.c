@@ -51,8 +51,7 @@ int main() {
     screen_print_char(':', 30 , Line1);
     screen_print_char(')', 32 , Line1);
     screen_putstr("Hello world", 30, Line2);
-    screen_putstr("OLIMARTI + SHAKSHAK = <3", 30, Line3);
-    screen_putstr("OOLIVIER", 30, Line3);
+    screen_putstr("Paul + Athena = <3", 30, Line3);
 
 
 
