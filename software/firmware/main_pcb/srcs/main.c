@@ -18,6 +18,7 @@
 #include "expressions.h"
 
 #include "head_led.h"
+#include "media.h"
 
 void debug_led_init(){
     DDRJ |= (1 << DDJ6);
@@ -63,8 +64,7 @@ int main() {
         
         
         expressions_update();
-        
-
+        media_update();
         // button_pressed();
         // volume_change();
         // eyes_animate();

@@ -6,6 +6,8 @@
 void test_timers();
 uint16_t seconds();
 uint16_t millis();
+uint16_t millis_since(uint16_t since);
+
 
 
 
