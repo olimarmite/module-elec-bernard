@@ -30,7 +30,7 @@
 #define I2S_SCLK_BIT   PD4
 #define I2S_LRCLK_BIT  PD5
 
-#define I2C_BDIV 72 // 100kHz SCL @ 16MHz, prescaler 1: ((F_CPU / SCL) - 16) / 2
+#define I2C_BDIV 12 // 400kHz SCL @ 16MHz, prescaler 1: ((F_CPU / SCL) - 16) / 2 (72 = 100kHz)
 
 void board_init(void);
 

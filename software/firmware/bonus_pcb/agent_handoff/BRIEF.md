@@ -1,5 +1,9 @@
 # Agent brief: bare-metal TAS5805M audio amp on ATmega1284P
 
+> **2026-10-04: this is the original brief, kept for history. Current state, verified facts and
+> next steps are in `STATUS.md`; usage in `../README.md`.** Several items below are now resolved
+> (pins, SAP_CTRL1 encoding, sample rate, ISR design).
+
 Handoff document. It is written so an agent with **no access to the previous
 conversation** can continue the work. Everything marked **[VERIFIED-HW]** was
 observed on the user's real board. **[VERIFIED-DS]** = read in TI's datasheet.

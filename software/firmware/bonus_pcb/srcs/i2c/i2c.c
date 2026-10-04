@@ -5,8 +5,8 @@
 
 #include "i2c.h"
 
-// Wait loop is ~10 cycles/iteration (0.625us @ 16MHz). One byte at 100kHz
-// takes ~90us, so 4000 iterations (~2.5ms) only trips on a dead bus.
+// Wait loop is ~10 cycles/iteration (0.625us @ 16MHz). One byte takes ~90us
+// at 100kHz (~23us at 400kHz), so 4000 iterations (~2.5ms) only trips on a dead bus.
 #define I2C_TIMEOUT 4000
 
 

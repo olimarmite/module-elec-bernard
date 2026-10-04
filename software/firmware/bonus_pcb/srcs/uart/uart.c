@@ -2,12 +2,17 @@
 
 #include <avr/io.h>
 
-/* TX-only debug console on USART0 (PD0=RXD0, PD1=TXD0), the same UART
- * the bootloader/CP210x adapter uses on /dev/ttyUSB0. USART1 is the I2S
- * engine, so the two never fight. */
+/* Console on USART0 (PD0=RXD0, PD1=TXD0), the same UART the bootloader
+ * and the USB adapter use. USART1 is the I2S engine, so they never fight.
+ * The receiver is enabled by stream_init() when audio comes from the PC.
+ * Default 500kbaud: exact at 16MHz and clean on the CP2102, enough for
+ * mu-law audio. 1Mbaud (s16 audio) is exact too but needs e.g. a CH340. */
 
-#define BAUD 115200
-#define BAUD_TOL 3 // 2.12% error with U2X at 16MHz, readable in practice
+#ifndef UART_BAUD
+#define UART_BAUD 500000
+#endif
+#define BAUD UART_BAUD
+#define BAUD_TOL 3 // 115200 has 2.12% error at 16MHz, readable in practice
 #include <util/setbaud.h>
 
 void uart_init(void) {
@@ -18,7 +23,7 @@ void uart_init(void) {
 #else
   UCSR0A &= (uint8_t)~(1 << U2X0);
 #endif
-  UCSR0B = (1 << TXEN0);                  /* transmit only */
+  UCSR0B = (1 << TXEN0);
   UCSR0C = (1 << UCSZ01) | (1 << UCSZ00); /* 8 data bits, no parity, 1 stop */
 }
 
@@ -73,7 +78,7 @@ void uart_print_dec(int16_t v) {
 /* Blocking prints take ~87us per char at 115200 and would starve the
  * I2S ring (63 frames = 1.5ms). The queue is drained one char per
  * uart_service() call. Text that does not fit is dropped. */
-static char tx_queue[128];
+static char tx_queue[256]; // power of 2, indexes wrap with the mask
 static uint8_t tx_head;
 static uint8_t tx_tail;
 
@@ -83,6 +88,15 @@ static void queue_putc(char c) {
     tx_queue[tx_head] = c;
     tx_head = next;
   }
+}
+
+uint8_t uart_queue_space(void) {
+  return (uint8_t)(tx_tail - tx_head - 1);
+}
+
+// Raw byte (binary allowed), for the stream flow messages
+void uart_queue_byte(uint8_t b) {
+  queue_putc((char)b);
 }
 
 void uart_queue(const char *s) {

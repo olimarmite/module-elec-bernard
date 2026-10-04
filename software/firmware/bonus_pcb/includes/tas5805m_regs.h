@@ -51,6 +51,7 @@
 #define TAS5805M_STATE_PLAY         0x03
 #define TAS5805M_STATE_MASK         0x03
 #define TAS5805M_MUTE_BIT           (1 << 3)
+#define TAS5805M_DIS_DSP_BIT        (1 << 4)
 
 /* SAP_CTRL1: [5:4] DATA_FORMAT (00 I2S, 01 TDM, 10 RTJ, 11 LTJ), [1:0] WORD_LENGTH */
 #define TAS5805M_SAP_FMT_I2S        (0x0 << 4)
@@ -93,6 +94,18 @@
 /* AGAIN [4:0]: analog gain, 0.5dB steps. 0x00 = 0dB = 29.5V peak at digital
  * full scale (whatever PVDD is, PVDD only clips), 0x1F = -15.5dB */
 #define TAS5805M_AGAIN_MIN          0x1F
+
+/* GLOBAL_FAULT2 bit0: over temperature shutdown. OT_WARNING bit2: >135C warning */
+#define TAS5805M_FAULT2_OTSD        (1 << 0)
+#define TAS5805M_OT_WARNING_OTW     (1 << 2)
+
+/* DSP coefficient memory (not in the datasheet, from TI PurePath Console
+ * exports in the sonocotta/esp32-tas5805m-dac repo): EQ biquads, 5 words
+ * of 4 bytes each, BQ1 left at book 0xAA page 0x24 offset 0x18. */
+#define TAS5805M_BOOK_EQ            0xAA
+#define TAS5805M_PAGE_EQ_BQ1        0x24
+#define TAS5805M_EQ_BQ1_ADDR        0x18
+#define TAS5805M_BQ_BYTES           20
 
 /* FAULT_CLEAR bit7 = clear analog faults */
 #define TAS5805M_ANALOG_FAULT_CLEAR 0x80
