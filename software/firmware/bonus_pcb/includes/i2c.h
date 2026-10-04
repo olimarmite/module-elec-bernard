@@ -1,6 +1,8 @@
 #ifndef I2C_H
 #define I2C_H
 
+#include <stdint.h>
+
 typedef enum {
   I2C_ERROR_OK = 0,
   I2C_ERROR_START_FAILED = 1,
@@ -13,6 +15,8 @@ typedef enum {
 
 
 void i2c_init(uint8_t bdiv);
+i2c_error_t i2c_wait(void);
+uint8_t i2c_status(void);
 i2c_error_t i2c_start(void);
 i2c_error_t i2c_stop(void);
 i2c_error_t i2c_write_address(uint8_t address);
@@ -20,7 +24,5 @@ i2c_error_t i2c_write_data(uint8_t data);
 i2c_error_t i2c_read_address(uint8_t address);
 i2c_error_t i2c_read_ack(uint8_t *data);
 i2c_error_t i2c_read_nack(uint8_t *data);
-
-
 
 #endif
