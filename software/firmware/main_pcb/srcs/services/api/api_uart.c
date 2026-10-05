@@ -8,7 +8,7 @@
 # define ETX 0x03 // End of Text
 # define EOT 0x04 // End of Transmission
 
-# define PAYLOAD_TIMEOUT 100
+# define PAYLOAD_TIMEOUT 500
 
 // Response
 # define NAK 0x15  // negative ack (Error)
@@ -82,6 +82,8 @@ typedef enum {
 typedef enum {
     CLIENT_COMMAND_MEDIA_PAUSE =  'p',
     CLIENT_COMMAND_MEDIA_VOLUME =  'v',
+    CLIENT_COMMAND_MEDIA_NEXT =  'n',
+    CLIENT_COMMAND_MEDIA_PREVIOUS =  'b',
 } client_command_type_t;
 
 
@@ -133,6 +135,7 @@ static uint8_t api_uart_handle_timeout()
         log_error("Command timeout");
         sized_buffer_reset(&readBuffer);
         apiStatus.currentMode = WAITING_COMMAND_MODE;
+        apiStatus.commandsState.status = NO_COMMAND_RECEIVED;
         return 1;
     }
     return 0;
@@ -187,6 +190,7 @@ void received_mode_handler(uint8_t data)
 void ping_mode_handler(uint8_t data)
 {
     uart_printstr("PONG\n\r");
+    apiStatus.commandsState.status = NO_COMMAND_RECEIVED;
     apiStatus.currentMode = WAITING_COMMAND_MODE;
 }
 
@@ -224,6 +228,24 @@ void api_uart_media_send_pause()
     send_command(command);
 }
 
+
+void api_uart_media_send_next()
+{
+    client_command_t command;
+    command.type = CLIENT_COMMAND_MEDIA_NEXT;
+    command.playloadSize = 0;
+    send_command(command);
+}
+
+
+void api_uart_media_send_previous()
+{
+    client_command_t command;
+    command.type = CLIENT_COMMAND_MEDIA_PREVIOUS;
+    command.playloadSize = 0;
+    send_command(command);
+}
+
 void api_uart_media_send_volume(uint8_t volume)
 {
     client_command_t command;
@@ -247,9 +269,10 @@ void media_update_listen_mode_handler(uint8_t data)
     sized_buffer_append(&readBuffer, data);
     if (readBuffer.cursorPosition >= sizeof(api_media_update_t))
     {
-    apiStatus.currentMode = RECEIVED_COMMAND_MODE;
-    apiStatus.commandsState.status = COMMAND_MEDIA_UPDATE_RECEIVED;
-    apiStatus.commandsState.buffer = &readBuffer.buffer[0];
+
+        apiStatus.currentMode = RECEIVED_COMMAND_MODE;
+        apiStatus.commandsState.status = COMMAND_MEDIA_UPDATE_RECEIVED;
+        apiStatus.commandsState.buffer = &readBuffer.buffer[0];
     }
 }
 

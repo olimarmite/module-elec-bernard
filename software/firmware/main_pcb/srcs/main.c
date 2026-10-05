@@ -55,18 +55,55 @@ int main() {
     screen_putstr("Paul + Athena = <3", 30, Line3);
 
 
+    static uint16_t uwu;
 
     while (1)
     {
         deltaTime_tick();
-
+        uart_print_nbr(deltaTime_get());
+        buttons_update();
         api_uart_tick();
-        
         
         expressions_update();
         media_update();
-        // button_pressed();
-        // volume_change();
+        if (millis_since(uwu) > 1000)
+        {
+            uwu = millis();
+            screen_putstr("                         ", 30, Line2);
+        }
+        screen_putstr(media_get_state()->title, 30, Line2);
+
+
+        if (is_button_short_pressed(BUTTON_ID_PAUSE))
+        {
+            // uart_printstr("Short press on Pause\r\n");
+            media_pause();
+        }
+
+
+        if (is_button_short_pressed(BUTTON_ID_NEXT))
+        {
+            // uart_printstr("Short press on Pause\r\n");
+            media_next();
+        }
+
+        if (is_button_short_pressed(BUTTON_ID_PREV))
+        {
+            // uart_printstr("Short press on Pause\r\n");
+            media_previous();
+        }
+
+        if (is_button_long_pressed(BUTTON_ID_PAUSE))
+        {
+            // uart_printstr("LONG press on Pause\r\n");
+        }
+
+        if (is_button_is_down(BUTTON_ID_PAUSE))
+        {
+            // uart_printstr("DOWN pause\r\n");
+        }
+
+        volume_change();
         // eyes_animate();
         // actualise_screen();
     }

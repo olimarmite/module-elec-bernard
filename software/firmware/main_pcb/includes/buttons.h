@@ -4,6 +4,20 @@
 #include "uart.h"
 
 
+typedef enum {
+    BUTTON_ID_PREV,
+    BUTTON_ID_NEXT,
+    BUTTON_ID_PAUSE,
+} button_id_t;
+
 void buttons_init();
 uint8_t button_pressed();
+
+uint8_t buttons_update();
+uint8_t is_button_short_pressed(button_id_t buttonId);
+uint8_t is_button_long_pressed(button_id_t buttonId);
+uint8_t is_button_is_down(button_id_t buttonId);
+
+
+
 #endif

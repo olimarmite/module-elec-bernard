@@ -2,25 +2,7 @@
 #include "api_uart.h"
 #include "uart.h"
 #include <stdint.h>
-
-typedef enum
-{
-    MEDIA_NO_MEDIA,
-    MEDIA_PLAYING,
-    MEDIA_STOPPED,
-}
-media_status_t;
-
-typedef struct 
-{
-    media_status_t status;
-    uint16_t duration;
-    uint16_t position;
-    char title[64];
-    char artistName[64];
-    uint16_t lastUpdateTime;
-}
-media_state_t;
+#include "media.h"
 
 media_state_t mediaState;
 
@@ -86,6 +68,8 @@ void media_update()
         mediaState.position = data->position;
         ft_memcpy(mediaState.title, data->title, sizeof(mediaState.title));
         ft_memcpy(mediaState.artistName, data->artist, sizeof(mediaState.artistName));
+        mediaState.title[sizeof(mediaState.title) - 1] = 0;
+        mediaState.artistName[sizeof(mediaState.artistName) - 1] = 0;
 
         media_state_print();
 
@@ -97,6 +81,19 @@ void media_pause() {
     api_uart_media_send_pause();
 }
 
+void media_next() {
+    api_uart_media_send_next();
+}
+
+void media_previous() {
+    api_uart_media_send_previous();
+}
+
 void media_change_volume(uint8_t volume) {
     api_uart_media_send_volume(volume);
+}
+
+media_state_t const* media_get_state()
+{
+    return &mediaState;
 }
