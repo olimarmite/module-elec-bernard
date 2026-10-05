@@ -46,6 +46,7 @@ void api_uart_clear_received_command(void);
 // Media Command
 void api_uart_media_send_pause();
 void api_uart_media_send_volume(uint8_t volume);
-
+void api_uart_media_send_previous();
+void api_uart_media_send_next();
 
 #endif
