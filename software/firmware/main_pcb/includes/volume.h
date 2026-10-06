@@ -3,7 +3,8 @@
 
 #include <avr/io.h>
 
-void volume_change();
-void change_volume(uint16_t volume);
+void volume_update();
+uint8_t volume_get();
+uint8_t has_volume_changed();
 
 #endif
