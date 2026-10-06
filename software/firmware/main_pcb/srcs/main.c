@@ -62,10 +62,13 @@ int main() {
         deltaTime_tick();
         uart_print_nbr(deltaTime_get());
         buttons_update();
+        volume_update();
         api_uart_tick();
         
         expressions_update();
         media_update();
+
+
         if (millis_since(uwu) > 1000)
         {
             uwu = millis();
@@ -93,18 +96,10 @@ int main() {
             media_previous();
         }
 
-        if (is_button_long_pressed(BUTTON_ID_PAUSE))
+        if (has_volume_changed())
         {
-            // uart_printstr("LONG press on Pause\r\n");
+            media_change_volume(volume_get());
         }
-
-        if (is_button_is_down(BUTTON_ID_PAUSE))
-        {
-            // uart_printstr("DOWN pause\r\n");
-        }
-
-        volume_change();
-        // eyes_animate();
-        // actualise_screen();
+        
     }
 }
