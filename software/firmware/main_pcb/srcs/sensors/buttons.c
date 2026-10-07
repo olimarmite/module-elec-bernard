@@ -27,6 +27,7 @@ struct buttons_state
     button_state_t prevButtonState;
     button_state_t nextButtonState;
     button_state_t pauseButtonState;
+    button_state_t headButtonState;
 } state;
 
 
@@ -34,6 +35,11 @@ struct buttons_state
 void buttons_init(){
     DDRE |= (0 << DDE7) | (0 << DDE6) | (0 << DDE5);
     PORTE |= (1 << PE7) | (0 << PE6) | (0 << PE5);
+
+    DDRJ |=  (0 << DDJ7);
+    PORTJ |=  (0 << PJ7);
+
+
     state.nextButtonState.buttonStatus = BUTTON_UP;
     state.nextButtonState.prevEventTime = 0;
 
@@ -43,6 +49,9 @@ void buttons_init(){
     state.pauseButtonState.buttonStatus = BUTTON_UP;
     state.pauseButtonState.prevEventTime = 0;
 
+    
+    state.headButtonState.buttonStatus = BUTTON_UP;
+    state.headButtonState.prevEventTime = 0;
 }
 
 void button_update_state(button_state_t *buttonState,  uint8_t newIsDown)
@@ -129,6 +138,9 @@ button_state_t *get_button_state_by_id(button_id_t buttonId)
         case BUTTON_ID_PAUSE:
             return (&state.pauseButtonState);
             break;
+        case BUTTON_ID_HEAD:
+            return (&state.headButtonState);
+            break;
     }
     return 0;
 }
@@ -160,5 +172,6 @@ uint8_t buttons_update(){
     button_update_state(&state.prevButtonState, !(PINE & (1 << PE5)));
     button_update_state(&state.nextButtonState, !(PINE & (1 << PE6)));
     button_update_state(&state.pauseButtonState, !(PINE & (1 << PE7)));
+    button_update_state(&state.headButtonState, (PINJ & (1 << PJ7)));
     return button_pressed;
 }

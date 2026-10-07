@@ -106,6 +106,11 @@ int main() {
             media_previous();
         }
 
+        if (is_button_short_pressed(BUTTON_ID_HEAD))
+        {
+            uart_printstr("TAP\r\n");
+            
+        }
 
         if (has_volume_changed())
         {

@@ -11,7 +11,7 @@ UPLOAD_DEVICE=/dev/ttyUSB0
 
 CC=avr-gcc
 CFLAGS=-Wall -Wextra
-CPPFLAGS=-MMD -Os -mmcu=$(MMCU)
+CPPFLAGS=-MMD -O0 -mmcu=$(MMCU)
 LDFLAGS=-Wall -mmcu=$(MMCU)
 # LDLIBS=-nostdlib
 
