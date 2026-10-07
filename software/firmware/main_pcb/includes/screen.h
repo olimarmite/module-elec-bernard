@@ -12,6 +12,6 @@
 void screen_init();
 void actualise_screen();
 void screen_print_char(const uint8_t ch, uint8_t XOffset, uint8_t YOffset);
-void screen_putstr(const uint8_t *str, uint8_t XOffset, uint8_t YOffset);
+void screen_putstr(const char *str, uint8_t XOffset, uint8_t YOffset);
 
 #endif

@@ -8,7 +8,7 @@ media_state_t mediaState;
 
 #define NULL ((void *)0)
 
-static void	*ft_memcpy(void *dest, const void *src, unsigned int n)
+void	*ft_memcpy(void *dest, const void *src, unsigned int n)
 {
 	uint8_t		i;
 	const char	*s;

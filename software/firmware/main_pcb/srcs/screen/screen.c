@@ -1,6 +1,7 @@
 #include "screen.h"
 #include "ssd1322.h"
 #include "font.h"
+#include "media.h"
 
 void screen_init(){
     //seting output for D/C, reset and CS2 respectively
@@ -35,16 +36,90 @@ void screen_print_char(const uint8_t ch, uint8_t XOffset, uint8_t YOffset){
     }
 }
 
-void screen_putstr(const uint8_t *str, uint8_t XOffset, uint8_t YOffset){    
-    uint8_t i = 0;
+void screen_putstr(const char *str, uint8_t XOffset, uint8_t YOffset){    
     for (uint8_t i = 0; str[i] && i < columnEnd; i ++){
         screen_print_char(str[i], XOffset, YOffset);
         XOffset +=2;
     }
 }
 
+// void	*ft_memcpy(void *dest, const void *src, unsigned int n)
+// {
+// 	uint8_t		i;
+// 	const char	*s;
+// 	char		*d;
 
+// 	s = src;
+// 	d = dest;
+// 	i = 0;
+// 	if ((dest == NULL && src == NULL))
+// 		return (NULL);
+// 	while (i < n)
+// 	{
+// 		d[i] = s[i];
+// 		i++;
+// 	}
+// 	return (dest);
+// }
+
+//return 1 if two string are different 0 if the same
+uint8_t ft_strcmp(const char *str1, const char *str2){
+    uint8_t i = 0;
+    while(str1[i] && str2[i])
+    {
+        if (str1[i] != str2[i])
+            return (1);
+        i ++;
+    }
+    if (str1[i] && str2[i] == 0)
+        return (0);
+    return (1);
+}
+
+uint8_t ft_strlen(const char *str){
+    uint8_t i = 0;
+    while(str && str[i])
+        i ++;
+    return (i);
+}
+
+void actualise_artist(const char *artist){
+    screen_putstr("                     ", 30, Line1);
+    screen_putstr(artist, 30, Line1);
+}
+
+
+void actualise_title(const char *title){
+    screen_putstr("                            ", 30, Line2);
+    screen_putstr(title, 30, Line2);
+}
+
+void actualise_position(){
+
+}
 
 void actualise_screen(){
+    const media_state_t *state = media_get_state();
+    static char prev_title[64];
+    static char prev_artist[64];
+    static uint16_t prev_duration;
+    static uint16_t prev_position;
+
+    if(!ft_strcmp(prev_title, state->title))
+    {
+        actualise_title(state->title);
+        ft_memcpy(prev_title, state->title, ft_strlen(state->title));
+        prev_duration = state->duration;
+    }
+    if(!ft_strcmp(prev_artist, state->artistName))
+    {
+        actualise_artist(state->artistName);
+        ft_memcpy(prev_artist, state->artistName, ft_strlen(state->artistName));
+    }
+    if(prev_position != state->position)
+    {
+        actualise_position();
+        prev_position = state->position;
+    }
 
 }

@@ -60,10 +60,9 @@ int main() {
     head_led_init();
     expressions_init();
     
-    screen_print_char(':', 30 , Line1);
-    screen_print_char(')', 32 , Line1);
-    screen_putstr("Hello world", 30, Line2);
-    screen_putstr("Paul + Athena = <3", 30, Line3);
+    screen_putstr("ArtistName:___________", 30, Line1);
+    screen_putstr("Hello worldddd", 30, Line2);
+    screen_putstr("Paul + Olivier = Bernard", 30, Line3);
 
 
     static uint16_t uwu;
@@ -79,12 +78,13 @@ int main() {
         expressions_update();
         media_update();
 
-        if (millis_since(uwu) > 1000)
-        {
-            uwu = millis();
-            screen_putstr("                         ", 30, Line2);
-        }
-        screen_putstr(media_get_state()->title, 30, Line2);
+
+        // if (millis_since(uwu) > 1000)
+        // {
+            // uwu = millis();
+            // screen_putstr("                         ", 30, Line2);
+        // }
+        // screen_putstr(media_get_state()->title, 30, Line2);
 
 
         if (is_button_short_pressed(BUTTON_ID_PAUSE))
