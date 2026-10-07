@@ -31,6 +31,6 @@ void media_previous();
 void media_next();
 
 media_state_t const* media_get_state();
-
+void	*ft_memcpy(void *dest, const void *src, unsigned int n);
 
 #endif

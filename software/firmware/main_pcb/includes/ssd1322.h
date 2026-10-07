@@ -5,9 +5,9 @@
 #include <util/delay.h>
 #include "spi.h"
 
-#define DC PB4//PB4
-#define ResetScreen PB5//PB5
-#define CS2 PB6//PB6
+#define DC PB4
+#define ResetScreen PB5
+#define CS2 PB6
 
 // #define ScreenLenght 64
 // #define screenHeight 256
