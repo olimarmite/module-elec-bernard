@@ -8,6 +8,7 @@ typedef enum {
     BUTTON_ID_PREV,
     BUTTON_ID_NEXT,
     BUTTON_ID_PAUSE,
+    BUTTON_ID_HEAD,
 } button_id_t;
 
 void buttons_init();
