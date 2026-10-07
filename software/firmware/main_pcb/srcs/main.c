@@ -22,21 +22,32 @@
 
 void debug_led_init(){
     DDRJ |= (1 << DDJ6);
-    PORTJ &= (0 << PJ6);
+    PORTJ &= ~(1 << PJ6);
+
 }
+
+void level_shifter_init()
+{
+    DDRH |= (1 << DDH6);
+    PORTH |= (1 << PH6);
+}
+
 // 
 void init()
 {
+    level_shifter_init();
+    _delay_ms(100);
     adc_init();
     uart_init(MYUBRR);
     buttons_init();
     debug_led_init();
     SPI_master_init();
-    MAX7219_init();
+    
     SK9822_init();
     test_timers();
     screen_init();
     ssd1322_init();
+
     MAX7219_init();     
 }
 
@@ -60,14 +71,13 @@ int main() {
     while (1)
     {
         deltaTime_tick();
-        uart_print_nbr(deltaTime_get());
+        //uart_print_nbr(deltaTime_get());
         buttons_update();
         volume_update();
         api_uart_tick();
         
         expressions_update();
         media_update();
-
 
         if (millis_since(uwu) > 1000)
         {
@@ -95,6 +105,7 @@ int main() {
             // uart_printstr("Short press on Pause\r\n");
             media_previous();
         }
+
 
         if (has_volume_changed())
         {

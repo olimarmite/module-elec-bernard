@@ -5,7 +5,7 @@
 void SPI_master_init(void)
 {
 /* Set MOSI and SCK output, all others input */
-DDR_SPI = _BV(DD_MOSI)|_BV(DD_SCK);
+DDR_SPI |= _BV(DD_MOSI)|_BV(DD_SCK);
 
 /* Enable SPI, Master, set clock rate fck/16 */
 SPCR = _BV(SPE)|_BV(MSTR)|_BV(SPR0);
