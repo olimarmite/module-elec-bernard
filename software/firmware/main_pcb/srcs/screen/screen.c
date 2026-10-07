@@ -4,7 +4,7 @@
 
 void screen_init(){
     //seting output for D/C, reset and CS2 respectively
-    DDRJ |= (1 << DC) | (1 << ResetScreen) | (1 << CS2);
+    DDRB |= (1 << DC) | (1 << ResetScreen) | (1 << CS2);
 
 }
 

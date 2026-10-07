@@ -6,39 +6,39 @@
 
 void ssd1322_reset(){
     //reset screen    
-    PORTJ &= ~(1 << ResetScreen);
+    PORTB &= ~(1 << ResetScreen);
 
     //check value needed
     _delay_ms(100);
 
     //restore normal operation
-    PORTJ |= (1 << ResetScreen);
+    PORTB |= (1 << ResetScreen);
     _delay_ms(100);
 
 }
 
 void ssd1322_send_command(uint8_t command){
     //DC and CS = 0
-    PORTJ &= ~((1 << CS2) | (1 << DC));
+    PORTB &= ~((1 << CS2) | (1 << DC));
     
     //send command
     SPI_master_transmit(command);
     
     //set CS to 1;
-    PORTJ |= (1 << CS2);
+    PORTB |= (1 << CS2);
 }
 
 void ssd1322_send_data(uint8_t data){
     //CS = 0
-    PORTJ &= ~(1 << CS2);
+    PORTB &= ~(1 << CS2);
     //D/C = 1
-    PORTJ |= (1 << DC);
+    PORTB |= (1 << DC);
 
     //send data
     SPI_master_transmit(data);
 
     //set CS to 1;
-    PORTJ |= (1 << CS2);
+    PORTB |= (1 << CS2);
 }
 
 void ssd1322_send_command_data(uint8_t command, uint8_t data){
