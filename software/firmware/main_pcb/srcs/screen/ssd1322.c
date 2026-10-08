@@ -41,6 +41,13 @@ void ssd1322_send_data(uint8_t data){
     PORTB |= (1 << CS2);
 }
 
+
+void ssd1322_send_char(uint8_t data){
+
+    //send data
+    SPI_master_transmit(data);
+}
+
 void ssd1322_send_command_data(uint8_t command, uint8_t data){
     ssd1322_send_command(command);
     ssd1322_send_data(data);

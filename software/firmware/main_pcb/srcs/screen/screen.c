@@ -12,16 +12,32 @@ void screen_init(){
 void screen_print_char(const uint8_t ch, uint8_t XOffset, uint8_t YOffset){
 
     uint8_t realCh = ch - 0x20;
-    ssd1322_send_command_data(ColumnAdress, XOffset);
+    ssd1322_send_command(ColumnAdress);
+
+    // //CS = 0
+    // PORTB &= ~(1 << CS2);
+    // //D/C = 1
+    // PORTB |= (1 << DC);
+    ssd1322_send_data(XOffset); //8 de large
     ssd1322_send_data(XOffset + 1); //8 de large
 
-    ssd1322_send_command_data(RowAdress, YOffset);
+    ssd1322_send_command(RowAdress);
+
+    // //CS = 0
+    // PORTB &= ~(1 << CS2);
+    // //D/C = 1
+    // PORTB |= (1 << DC);
+    ssd1322_send_data(YOffset);//8 de haut
     ssd1322_send_data(YOffset + 15);//8 de haut
 
     const uint8_t *bitmap = font[realCh];
 
     ssd1322_send_command(WriteRam);
 
+        //CS = 0
+    PORTB &= ~(1 << CS2);
+    //D/C = 1
+    PORTB |= (1 << DC);
     for(uint8_t row = 0; row < 16; row ++)
     {
         for(uint8_t column = 0; column < 8; column += 2)
@@ -31,12 +47,15 @@ void screen_print_char(const uint8_t ch, uint8_t XOffset, uint8_t YOffset){
 
             pixel |= ((pixel & 2)  << 6) | ((pixel & 2)  << 5) | ((pixel & 2)  << 4) | ((pixel & 2)  << 3);
             pixel |= ((pixel & 1)  << 3) | ((pixel & 1)  << 2) | ((pixel & 1)  << 1);
-            ssd1322_send_data(pixel);
+            ssd1322_send_char(pixel);
         }
     }
+    // set CS to 1;
+    PORTB |= (1 << CS2);
 }
 
-void screen_putstr(const char *str, uint8_t XOffset, uint8_t YOffset){    
+void screen_putstr(const char *str, uint8_t XOffset, uint8_t YOffset){
+
     for (uint8_t i = 0; str[i] && i < columnEnd; i ++){
         screen_print_char(str[i], XOffset, YOffset);
         XOffset +=2;
@@ -65,7 +84,7 @@ uint8_t ft_strlen(const char *str){
 }
 
 void actualise_artist(const char *artist){
-    screen_putstr("                     ", 30, Line1);
+    screen_putstr("                               ", 30, Line1);
     screen_putstr(artist, 30, Line1);
 }
 
@@ -111,6 +130,7 @@ void actualise_screen(){
     static char prev_artist[64];
     static uint16_t prev_duration;
     static uint16_t prev_position;
+    static media_status_t prev_media_status;
 
     if(ft_strcmp(prev_title, state->title))
     {
@@ -129,5 +149,11 @@ void actualise_screen(){
         actualise_position(state->position);
         prev_position = state->position;
     }
+    if(prev_media_status != state->status)
+    {
+        screen_print_char()
+    }
+
+
 
 }

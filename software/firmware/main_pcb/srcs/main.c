@@ -31,12 +31,6 @@ void level_shifter_init()
     PORTH |= (1 << PH6);
 }
 
-// 
-void level_shifter_init()
-{
-    DDRH |= (1 << DDH6);
-    PORTH |= (1 << PH6);
-}
 
 void init()
 {
@@ -77,7 +71,7 @@ int main() {
     while (1)
     {
         deltaTime_tick();
-        //uart_print_nbr(deltaTime_get());
+        uart_print_nbr(deltaTime_get());
         buttons_update();
         // volume_update();
         api_uart_tick();

@@ -5,6 +5,7 @@
 #include <util/delay.h>
 #include "spi.h"
 
+#define SCREEN_PORT PORTB
 #define DC PB4
 #define ResetScreen PB5
 #define CS2 PB6
@@ -71,6 +72,7 @@
 
 void ssd1322_send_command(uint8_t command);
 void ssd1322_send_data(uint8_t data);
+void ssd1322_send_char(uint8_t data);
 void ssd1322_send_command_data(uint8_t command, uint8_t data);
 void ssd1322_init();
 
