@@ -151,7 +151,7 @@ void actualise_screen(){
     }
     if(prev_media_status != state->status)
     {
-        screen_print_char()
+        // screen_print_char();
     }
 
 

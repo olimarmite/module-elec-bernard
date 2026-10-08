@@ -31,7 +31,6 @@ void level_shifter_init()
     PORTH |= (1 << PH6);
 }
 
-
 void init()
 {
     level_shifter_init();
@@ -67,11 +66,11 @@ int main() {
 
 
     static uint16_t uwu;
-
+    
     while (1)
     {
         deltaTime_tick();
-        uart_print_nbr(deltaTime_get());
+        // uart_print_nbr(deltaTime_get());
         buttons_update();
         // volume_update();
         api_uart_tick();
@@ -79,15 +78,16 @@ int main() {
         expressions_update();
         media_update();
         actualise_screen();
+        
+        volume_update();
 
-        if (millis_since(uwu) > 10000)
-        {
-            volume_update();
-            uwu = millis();
-            // screen_putstr("                         ", 30, Line2);
-        }
+        // if (millis_since(uwu) > 10000)
+        // {
+            //     uwu = millis();
+        //     // screen_putstr("                         ", 30, Line2);
+        // }
         // screen_putstr(media_get_state()->title, 30, Line2);
-
+        
 
         if (is_button_short_pressed(BUTTON_ID_PAUSE))
         {
@@ -95,7 +95,7 @@ int main() {
             media_pause();
         }
 
-
+        
         if (is_button_short_pressed(BUTTON_ID_NEXT))
         {
             // uart_printstr("Short press on Pause\r\n");
@@ -118,6 +118,5 @@ int main() {
         {
             media_change_volume(volume_get());
         }
-        
     }
 }

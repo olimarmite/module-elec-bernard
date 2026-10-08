@@ -3,8 +3,10 @@
 
 #include <avr/io.h>
 
-#define BAUD 115200
-#define MYUBRR F_CPU / 16 / BAUD
+// 250000 is exact with a 16 MHz crystal (UBRR = 3), and for the CH340 too.
+// 115200 gave UBRR = 8 (no - 1) -> 111111 baud, 3.5% error: corrupted bytes
+#define BAUD 250000
+#define MYUBRR (F_CPU / 16 / BAUD - 1)
 
 void uart_init(unsigned int ubrr);
 void uart_tx(char c);

@@ -1716,7 +1716,7 @@ static const uint8_t font[97][16] = {
         0x00,
         0x00,
         0x00
-    }
+    },
     /* 0x7F     pause */ {
         0b01100110,
         0b01100110,

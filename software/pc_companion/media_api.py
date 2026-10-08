@@ -5,9 +5,12 @@ Host -> device:
     'p'                       ping, device answers "PONG\\n\\r"
     'e' <bytes...> EOT        echo mode (device never leaves it until reset)
     'm' <payload>             media update, payload = api_media_update_t (exactly 133 bytes,
-                              no terminator; the board gives up after 100 ms of silence)
+                              no terminator; the board gives up after PAYLOAD_TIMEOUT ms of silence)
 
 Device -> host:
+    ACK (0x06)                sent for every byte the board reads: the script keeps at most
+                              --window bytes unacknowledged, so it waits during lag spikes
+                              instead of overrunning the 2-byte UART buffer
     plain text lines ("DEBUG:...", "ERROR:...", "PONG", media_state_print, ...)
     STX <type> <payload> ETX  client commands: 'p' = play/pause, 'n' = next, 'b' = previous,
                               'v' <u8 volume> = volume
@@ -19,13 +22,15 @@ examples:
     media_api.py monitor
     media_api.py mpris                            mirror Spotify/Firefox/mpv... on the board
     media_api.py players                          list MPRIS players
-    media_api.py -d mpris                         debug: show raw bytes and what the script waits for
+    media_api.py -v mpris                         verbose: why updates are sent, response times
+    media_api.py -d mpris                         debug: everything, including raw bytes
 
 Requires pyserial: pip install pyserial
 """
 
 import argparse
 import collections
+import errno
 import os
 import queue
 import shlex
@@ -33,6 +38,7 @@ import struct
 import sys
 import threading
 import time
+import unicodedata
 from pathlib import Path
 
 import serial
@@ -46,6 +52,7 @@ except ImportError:  # Windows
 STX = 0x02
 ETX = 0x03
 EOT = 0x04
+ACK = 0x06
 
 # api_media_update_t on AVR: no padding, little endian
 #   char title[64]; char artist[64]; uint8_t status; uint16_t position; uint16_t duration;
@@ -74,6 +81,11 @@ HISTORY_FILE = Path.home() / ".media_api_history"
 
 # Give up on a half-received STX frame after this many seconds
 FRAME_TIMEOUT = 0.5
+# After a failed send in mpris mode, wait for the board to drop the incomplete
+# message (firmware PAYLOAD_TIMEOUT, 500 ms) before resending
+RESEND_DELAY = 1.0
+# ACKs slower than this are reported in debug mode (lag spike on the board)
+SLOW_ACK = 0.010
 # Print text received without a trailing newline after this many quiet seconds
 PARTIAL_LINE_TIMEOUT = 0.2
 
@@ -89,7 +101,7 @@ class Console:
         enabled = sys.stdout.isatty() and "NO_COLOR" not in os.environ
         self.colors = enabled
         self.prompt = None  # set while the shell waits for input
-        self.debug_enabled = False
+        self.verbosity = 0  # 1 = -v: one line per event, 2 = -d: everything incl. raw bytes
         self._start = time.monotonic()
         self._lock = threading.Lock()
 
@@ -127,13 +139,22 @@ class Console:
     def error(self, text):
         self.print(self.color(f"error: {text}", "31;1"))
 
+    def _timestamped(self, text, code):
+        elapsed = time.monotonic() - self._start
+        self.print(self.color(f"[{elapsed:8.3f}] {text}", code))
+
+    def verbose(self, text):
+        """-v: events worth a line (why something is sent, timings, lag spikes)."""
+        if self.verbosity >= 1:
+            self._timestamped(text, "34")
+
     def debug(self, text):
-        if self.debug_enabled:
-            elapsed = time.monotonic() - self._start
-            self.print(self.color(f"[{elapsed:8.3f}] {text}", "34"))
+        """-d: low-level details (waits, polls, throttling decisions)."""
+        if self.verbosity >= 2:
+            self._timestamped(text, "2;34")
 
     def debug_bytes(self, label, data):
-        if self.debug_enabled:
+        if self.verbosity >= 2:
             self.debug(f"{label} {len(data)} byte{'s' if len(data) > 1 else ''}:\n{hexdump(data)}")
 
 
@@ -157,10 +178,45 @@ class CliError(Exception):
 # ---- Device
 
 
+def open_serial(port, baudrate):
+    try:
+        return serial.Serial(port, baudrate, timeout=0.1)
+    except termios_error() as error:
+        # pyserial 3.5 fails on Linux for rates without a Bxxx constant
+        # (250000 has none): open at a standard rate, then set the exact rate
+        # with termios2 / BOTHER like `stty` does
+        if not sys.platform.startswith("linux") or error.args[0] != errno.EINVAL:
+            raise
+    console.verbose(f"{baudrate} baud is non-standard, setting it with termios2")
+    port_handle = serial.Serial(port, 9600, timeout=0.1)
+    set_custom_baudrate(port_handle.fd, baudrate)
+    return port_handle
+
+
+def termios_error():
+    try:
+        import termios
+        return termios.error
+    except ImportError:  # Windows
+        return ()
+
+
+def set_custom_baudrate(fd, baudrate):
+    import array
+    import fcntl
+    tcgets2, tcsets2 = 0x802C542A, 0x402C542B   # struct termios2 ioctls (asm-generic)
+    bother, cbaud = 0o010000, 0o010017
+    attrs = array.array("i", [0] * 64)
+    fcntl.ioctl(fd, tcgets2, attrs)
+    attrs[2] = (attrs[2] & ~cbaud) | bother     # c_cflag
+    attrs[9] = attrs[10] = baudrate             # c_ispeed, c_ospeed
+    fcntl.ioctl(fd, tcsets2, attrs)
+
+
 class Device:
-    def __init__(self, port, baudrate, byte_delay):
+    def __init__(self, port, baudrate, byte_delay, window=2, ack_timeout=0.5):
         try:
-            self.serial = serial.Serial(port, baudrate, timeout=0.1)
+            self.serial = open_serial(port, baudrate)
         except serial.SerialException as error:
             hint = ""
             if isinstance(error.__context__, PermissionError) or "Permission" in str(error):
@@ -168,17 +224,30 @@ class Device:
             elif "busy" in str(error).lower():
                 hint = " (port already used by another program?)"
             raise CliError(f"cannot open {port}: {error.strerror or error}{hint}") from None
-        console.debug(f"opened {port} at {baudrate} baud, {byte_delay * 1000:g} ms between sent bytes")
+        console.verbose(f"opened {port} at {baudrate} baud")
         self.port = port
-        # The firmware polls the RX register from its main loop with no buffer,
-        # so bytes sent back-to-back get dropped: pace them.
+        self.baudrate = baudrate  # self.serial.baudrate is wrong after set_custom_baudrate
+        # The firmware polls the RX register from its main loop with no buffer
+        # and ACKs every byte it reads. Keep at most `window` bytes in flight
+        # (the ATmega UART buffers 2), so a slow loop makes us wait instead of
+        # losing bytes. A false ACK (corrupted byte) would overrun it: at the
+        # old 111111 baud (3.5% error) window 2 lost a byte in ~1/3 of the
+        # media updates, at an exact 250000 it lost none in 20/20.
+        # Without ACKs, fall back to pacing bytes by `byte_delay`.
         self.byte_delay = byte_delay
+        self.window = window
+        self.ack_timeout = ack_timeout
+        self.ack_mode = None  # None until the first write tells whether the board ACKs
+        self._acks = 0
+        self._ack_condition = threading.Condition()
         self.connected = True
         self.last_rx = time.monotonic()
         self._ping_time = None
         # Called from the reader thread with (name, payload) for each client frame
         self.on_frame = None
         self._rx = collections.deque()  # received bytes not parsed yet
+        self._last_volume_frame = None
+        self._garbage = 0  # received bytes > 0x7F
         self._running = True
         self._started = threading.Event()
         self._reader = threading.Thread(target=self._read_loop, daemon=True)
@@ -196,13 +265,18 @@ class Device:
         console.debug(f'waiting up to {timeout:g}s for "Started !"')
         start = time.monotonic()
         if not self._started.wait(timeout):
-            console.warn('no "Started !" from the board, sending anyway')
+            if self._garbage:
+                console.warn(f'no "Started !" but unreadable bytes received: wrong baud rate? '
+                             f'(using {self.baudrate}, the firmware sets BAUD in lib/includes/uart.h, '
+                             f'change it with -b)')
+            else:
+                console.warn('no "Started !" from the board, sending anyway')
         else:
-            console.debug(f"board booted after {(time.monotonic() - start) * 1000:.0f} ms")
+            console.verbose(f"board booted after {(time.monotonic() - start) * 1000:.0f} ms")
 
     def reset(self, boot_timeout):
         self._started.clear()
-        console.debug("toggling DTR to reset the board")
+        console.verbose("toggling DTR to reset the board")
         self.serial.dtr = False
         time.sleep(0.1)
         self.serial.dtr = True
@@ -220,21 +294,69 @@ class Device:
             time.sleep(0.05)
         console.debug(f"board still talking after {max_wait:g}s, stop waiting")
 
-    def write(self, data):
+    def write(self, data, quiet=False):
+        """Send bytes, paced by the board's ACKs. Returns the per-byte round
+        trip times in seconds (empty without ACKs). `quiet` moves the timing
+        summary to debug output."""
         if not self.connected:
             raise CliError("board disconnected")
         console.debug_bytes("TX", data)
         start = time.monotonic()
+        with self._ack_condition:
+            first_ack = self._acks  # ACKs before this write don't count
+        in_flight = collections.deque()  # send time of each unacknowledged byte
+        rtts = []
+
+        def wait_ack():
+            index = len(rtts) + 1
+            with self._ack_condition:
+                acked = self._ack_condition.wait_for(
+                    lambda: self._acks - first_ack > len(rtts) or not self.connected, self.ack_timeout)
+            if not self.connected:
+                raise CliError("board disconnected")
+            if acked:
+                if self.ack_mode is None:
+                    console.verbose("board ACKs every byte, using ACK flow control")
+                self.ack_mode = True
+                rtt = time.monotonic() - in_flight.popleft()
+                rtts.append(rtt)
+                if rtt > SLOW_ACK:
+                    console.debug(f"byte {index}/{len(data)} acked after {rtt * 1000:.0f} ms (board busy)")
+                return True
+            if self.ack_mode is None:
+                console.warn(f"no ACK from the board after {self.ack_timeout:g}s, "
+                             f"old firmware? falling back to {self.byte_delay * 1000:g} ms between bytes")
+                self.ack_mode = False
+                return False
+            raise CliError(f"byte {index}/{len(data)} not acknowledged after {self.ack_timeout:g}s "
+                           "(byte lost or board stuck)")
+
         try:
             for byte in data:
+                if self.ack_mode is not False:
+                    while len(in_flight) >= self.window and self.ack_mode is not False:
+                        wait_ack()
                 self.serial.write(bytes([byte]))
                 self.serial.flush()
-                if self.byte_delay:
+                if self.ack_mode is False:
                     time.sleep(self.byte_delay)
+                else:
+                    in_flight.append(time.monotonic())
+            while in_flight and self.ack_mode is not False:
+                wait_ack()
         except serial.SerialException as error:
             self.connected = False
             raise CliError(f"write failed: {error}") from None
-        console.debug(f"TX done in {(time.monotonic() - start) * 1000:.0f} ms")
+        elapsed = time.monotonic() - start
+        if rtts:
+            slow = sum(rtt > SLOW_ACK for rtt in rtts)
+            (console.verbose if quiet else console.info)(
+                f"  {len(data)} byte{'s' if len(data) > 1 else ''} acked in {elapsed * 1000:.0f} ms, "
+                f"response time {format_rtts(rtts)}"
+                + (f", {slow} lag spike{'s' if slow > 1 else ''} (> {SLOW_ACK * 1000:.0f} ms)" if slow else ""))
+        else:
+            console.verbose(f"TX done in {elapsed * 1000:.0f} ms")
+        return rtts
 
     # ---- Commands
 
@@ -250,9 +372,12 @@ class Device:
         console.sent(f"echo {text!r}")
         self.write(b"e" + payload + bytes([EOT]))
 
-    def media_update(self, title, artist, status, position, duration):
+    def media_update(self, title, artist, status, position, duration, quiet=False, reason=None):
+        """`quiet` only logs the update with -v (periodic position updates);
+        `reason` is appended to the log line."""
         position = check_uint16(position, "position")
         duration = check_uint16(duration, "duration")
+        title, artist = to_ascii(title), to_ascii(artist)
         payload = struct.pack(
             MEDIA_UPDATE_FORMAT,
             encode_str(title, "title"),
@@ -263,11 +388,14 @@ class Device:
         )
         assert len(payload) == MEDIA_UPDATE_SIZE
         status_name = next((k for k, v in MEDIA_STATUS.items() if v == status), str(status))
-        console.sent(
-            f"media {title!r} by {artist!r} [{status_name} "
-            f"{format_time(position)}/{format_time(duration)}]"
-        )
-        self.write(b"m" + payload)
+        line = f"media {title!r} by {artist!r} [{status_name} {format_time(position)}/{format_time(duration)}]"
+        if reason and (quiet or console.verbosity >= 1):
+            line += f" ({reason})"
+        if quiet:
+            console.verbose("→ " + line)
+        else:
+            console.sent(line)
+        self.write(b"m" + payload, quiet=quiet)
 
     # ---- Reception
 
@@ -280,6 +408,10 @@ class Device:
                 if byte is None:
                     console.received(line.decode(errors="replace") + console.color(" (no newline)", "2"))
                     line.clear()
+                elif byte == ACK:
+                    with self._ack_condition:
+                        self._acks += 1
+                        self._ack_condition.notify_all()
                 elif byte == STX:
                     self._read_frame()
                 elif byte in (ord("\n"), ord("\r")):
@@ -327,7 +459,15 @@ class Device:
         if end != ETX:
             console.warn(f"{name} frame missing ETX (got {'nothing' if end is None else f'{end:#04x}'})")
         if name == "VOLUME":
-            console.frame(f"[VOLUME {payload[0]}]")
+            # The board may resend the potentiometer value every loop, with ADC
+            # noise: raw frames only with -v (changes) / -d (all); the volume
+            # actually applied is printed by relay_frame
+            if payload[0] != self._last_volume_frame:
+                if console.verbosity >= 1:
+                    console.frame(f"[VOLUME {payload[0]}]")
+            else:
+                console.debug(f"[VOLUME {payload[0]}] (unchanged)")
+            self._last_volume_frame = payload[0]
         else:
             console.frame(f"[{name}]")
         if self.on_frame is not None:
@@ -346,15 +486,17 @@ class Device:
                 chunk += self.serial.read(self.serial.in_waiting)
                 self.last_rx = time.monotonic()
                 console.debug_bytes("RX", chunk)
+                # Bytes above 0x7F never come from the firmware: a sign of a baud rate mismatch
+                self._garbage += sum(b > 0x7F for b in chunk)
                 self._rx.extend(chunk)
                 continue
             now = time.monotonic()
             if timeout is not None and now - start >= timeout:
                 if waiting_for:
-                    console.debug(f"gave up waiting for {waiting_for} after {timeout:g}s")
+                    console.verbose(f"gave up waiting for {waiting_for} after {timeout:g}s")
                 return None
             if waiting_for and now - last_report >= 1.0:
-                console.debug(f"still waiting for {waiting_for} ({now - start:.1f}s)")
+                console.verbose(f"still waiting for {waiting_for} ({now - start:.1f}s)")
                 last_report = now
         raise OSError("closed")
 
@@ -362,14 +504,46 @@ class Device:
 # ---- Value helpers
 
 
+# Characters NFKD doesn't decompose into ASCII
+ASCII_REPLACEMENTS = str.maketrans({
+    "\u2018": "'", "\u2019": "'", "\u201a": "'", "\u201b": "'", "\u2032": "'", "\u00b4": "'", "`": "'",
+    "\u201c": '"', "\u201d": '"', "\u201e": '"', "\u201f": '"', "\u2033": '"', "\u00ab": '"', "\u00bb": '"',
+    "\u2010": "-", "\u2011": "-", "\u2012": "-", "\u2013": "-", "\u2014": "-", "\u2015": "-", "\u2212": "-",
+    "\u2026": "...", "\u2022": "*", "\u00b7": "-", "\u00d7": "x", "\u00f7": "/",
+    "\u0153": "oe", "\u0152": "OE", "\u00e6": "ae", "\u00c6": "AE", "\u00df": "ss", "\u1e9e": "SS",
+    "\u00f8": "o", "\u00d8": "O", "\u0142": "l", "\u0141": "L", "\u0111": "d", "\u0110": "D",
+    "\u00f0": "d", "\u00d0": "D", "\u00fe": "th", "\u00de": "TH", "\u0131": "i",
+    "\u20ac": "EUR", "\u00a3": "GBP", "\u00a9": "(c)", "\u00ae": "(R)", "\u2122": "TM", "\u00b0": "deg",
+})
+_warned_truncations = set()
+
+
+def to_ascii(text):
+    """Printable ASCII only (0x20-0x7E): the board's font is font[ch - 0x20]
+    with 95 glyphs, anything else reads outside of it."""
+    # é -> e + combining accent, then drop the accent
+    decomposed = unicodedata.normalize("NFKD", text.translate(ASCII_REPLACEMENTS))
+    kept = "".join(c if 0x20 <= ord(c) <= 0x7E else " " if c.isspace() else "" for c in decomposed)
+    ascii_text = " ".join(kept.split())  # collapse the spaces left by removed characters
+    # Fully non-Latin titles (e.g. Japanese) would show nothing at all
+    return ascii_text or ("?" if text.strip() else "")
+
+
 def encode_str(value, name):
-    data = value.encode()
+    data = value.encode("ascii")
     if len(data) >= MEDIA_STRING_SIZE:
         data = data[: MEDIA_STRING_SIZE - 1]
-        # Don't cut a UTF-8 character in half
-        data = data.decode(errors="ignore").encode()
-        console.warn(f"{name} truncated to {len(data)} bytes")
+        if value not in _warned_truncations:  # mpris mode resends the same title
+            _warned_truncations.add(value)
+            console.warn(f"{name} truncated to {len(data)} characters")
     return data  # struct pads with \0
+
+
+def format_rtts(rtts):
+    ms = sorted(r * 1000 for r in rtts)
+    if len(ms) == 1:
+        return f"{ms[0]:.1f} ms"
+    return f"min {ms[0]:.1f} / avg {sum(ms) / len(ms):.1f} / max {ms[-1]:.1f} ms"
 
 
 def check_uint16(value, name):
@@ -477,7 +651,7 @@ class Mpris:
         elapsed = time.monotonic() - start
         if elapsed > 0.2:
             fields = message.header.fields
-            console.debug(f"slow D-Bus call {fields.get(3)} to {fields.get(6)}: {elapsed * 1000:.0f} ms")
+            console.verbose(f"slow D-Bus call {fields.get(3)} to {fields.get(6)}: {elapsed * 1000:.0f} ms")
         return reply
 
     def players(self):
@@ -508,7 +682,7 @@ class Mpris:
             try:
                 states[player] = self.properties(player)
             except Exception as error:  # player vanished or misbehaves
-                console.debug(f"cannot read {player}: {error}")
+                console.verbose(f"cannot read {player}: {error}")
                 continue
         playing = [p for p, props in states.items() if props.get("PlaybackStatus") == "Playing"]
         started = [p for p in playing if p not in self._playing]
@@ -700,7 +874,8 @@ class MediaKeys:
                 relay_frame(self.mpris, player, "VOLUME", bytes([volume]))
 
 
-def mpris_sync(device, player_filter, interval, drift, resync, volume_interval=0.1, volume_tolerance=0.01):
+def mpris_sync(device, player_filter, interval, drift, resync, volume_interval=0.1, volume_tolerance=0.01,
+               position_every=1.0):
     """Mirror the active MPRIS player on the board and relay the board's
     media buttons to it."""
     mpris = Mpris(player_filter)
@@ -755,17 +930,37 @@ def mpris_sync(device, player_filter, interval, drift, resync, volume_interval=0
                 if sent["status"] == MEDIA_STATUS["playing"]:
                     expected += now - sent_time
                 same_track = all(media[k] == sent[k] for k in ("title", "artist", "status", "duration"))
-                # Some players don't expose Position: never treat that as a seek
-                seeked = bool(props) and "Position" in props and abs(media["position"] - expected) > drift
+                # Live streams have no duration and a meaningless position: only
+                # track / status changes matter. Some players don't expose
+                # Position either: never treat that as a seek
+                has_position = bool(props) and "Position" in props and media["duration"] > 0
+                seeked = has_position and abs(media["position"] - expected) > drift
                 stale = resync and now - sent_time >= resync
-                if same_track and not seeked and not stale:
+                # Polls are ~`interval` apart with some jitter: allow 10% early
+                tick = (position_every and has_position and media["status"] == MEDIA_STATUS["playing"]
+                        and now - sent_time >= position_every - interval * 0.1)
+                if same_track and not seeked and not stale and not tick:
                     console.debug(f"{player_name(player) if player else 'no player'}: no change "
                                   f"(position {media['position']}s, expected {expected:.0f}s), not sending")
                     continue
-                console.debug("sending because " + ", ".join(
-                    reason for reason, hit in (("track/status changed", not same_track),
-                                               ("position drifted", seeked), ("resync", stale)) if hit))
-            device.media_update(**media)
+                reason = ", ".join(
+                    reason for reason, hit in (("track/status changed", not same_track), ("position drifted", seeked),
+                                               ("resync", stale), ("position tick", tick)) if hit)
+                # Only the position moved as expected: no line every second unless -v
+                quiet = same_track and not seeked and not stale
+            else:
+                quiet, reason = False, None
+            try:
+                device.media_update(**media, quiet=quiet, reason=reason)
+            except CliError as error:
+                if not device.connected:
+                    raise
+                # A byte or an ACK got lost: keep syncing. Wait for the board to
+                # drop the incomplete message (PAYLOAD_TIMEOUT) and resend it all
+                console.error(f"{error}, resending in {RESEND_DELAY:g}s")
+                sent = None
+                next_poll = time.monotonic() + RESEND_DELAY
+                continue
             sent, sent_time = media, now
     except CliError as error:
         console.error(error)
@@ -903,19 +1098,27 @@ def shell(device, boot_timeout):
 
 
 def main():
-    # -d works before or after the command: media_api.py -d ping / media_api.py ping -d
+    # -v / -d work before or after the command: media_api.py -v mpris / media_api.py mpris -v
     common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("-v", "--verbose", action="count", default=argparse.SUPPRESS,
+                        help="one line per event: why updates are sent, response times, lag spikes (-vv = -d)")
     common.add_argument("-d", "--debug", action="store_true", default=argparse.SUPPRESS,
-                        help="print raw bytes sent/received and what the script waits for")
+                        help="everything, including raw bytes sent/received and each wait / poll")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
                                      parents=[common])
     parser.add_argument("-p", "--port", help="serial port (default: auto-detect)")
-    parser.add_argument("-b", "--baudrate", type=int, default=115200)
-    # The firmware reads the UART by polling from its main loop, without an RX
-    # buffer: bytes arriving during a slow loop iteration are lost (measured on
-    # the board: 2 ms -> 54/133 bytes, 12 ms -> 132/133, 20 ms -> all)
+    parser.add_argument("-b", "--baudrate", type=int, default=250000,
+                        help="must match BAUD in firmware lib/includes/uart.h (default: 250000)")
+    parser.add_argument("--window", type=int, default=2,
+                        help="max bytes sent without ACK from the board (default: 2, the ATmega UART buffer; "
+                             "1 is ~2x slower but survives a corrupted byte read as a false ACK)")
+    parser.add_argument("--ack-timeout", type=float, default=0.5,
+                        help="max seconds to wait for the ACK of a byte (default: 0.5)")
+    # Only used with firmware that doesn't ACK: it reads the UART by polling
+    # from its main loop, bytes arriving during a slow iteration are lost
+    # (measured: 2 ms -> 54/133 bytes, 12 ms -> 132/133, 20 ms -> all)
     parser.add_argument("--byte-delay", type=float, default=0.02,
-                        help="seconds between sent bytes (default: 0.02)")
+                        help="seconds between sent bytes when the board doesn't ACK (default: 0.02)")
     parser.add_argument("--boot-timeout", type=float, default=3.0,
                         help="max seconds to wait for the board to boot (default: 3)")
     parser.add_argument("--volume-interval", type=float, default=0.1,
@@ -949,13 +1152,16 @@ def main():
                        help="seconds between player polls (default: 1)")
     mpris.add_argument("--drift", type=float, default=2.0,
                        help="resend when the position drifts more than this, e.g. after a seek (default: 2)")
+    mpris.add_argument("--position-every", type=float, default=1.0,
+                       help="while playing, resend every N seconds so the board's position advances "
+                            "(0 = off, default: 1; checked at each --interval poll)")
     mpris.add_argument("--resync", type=float, default=0,
                        help="also resend every N seconds while nothing changes (default: off)")
     players = sub.add_parser("players", parents=[common], help="list running MPRIS players (no board needed)")
     players.add_argument("--player", help="name filter")
 
     args = parser.parse_args()
-    console.debug_enabled = getattr(args, "debug", False)
+    console.verbosity = 2 if getattr(args, "debug", False) else min(getattr(args, "verbose", 0), 2)
     if args.command == "players":
         try:
             list_players(args.player)
@@ -966,7 +1172,9 @@ def main():
 
     device = None
     try:
-        device = Device(args.port or find_port(), args.baudrate, args.byte_delay)
+        if args.window < 1:
+            raise CliError("--window must be at least 1")
+        device = Device(args.port or find_port(), args.baudrate, args.byte_delay, args.window, args.ack_timeout)
         device.wait_boot(args.boot_timeout)
         if args.command == "ping":
             device.ping()
@@ -985,7 +1193,7 @@ def main():
             return 1
         elif args.command == "mpris":
             mpris_sync(device, args.player, args.interval, args.drift, args.resync,
-                       args.volume_interval, args.volume_tolerance / 100)
+                       args.volume_interval, args.volume_tolerance / 100, args.position_every)
             return 0 if device.connected else 1
         else:
             keys = MediaKeys(device, getattr(args, "player", None), args.volume_interval,
