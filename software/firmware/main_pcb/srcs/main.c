@@ -23,7 +23,6 @@
 void debug_led_init(){
     DDRJ |= (1 << DDJ6);
     PORTJ &= ~(1 << PJ6);
-
 }
 
 void level_shifter_init()
@@ -33,6 +32,12 @@ void level_shifter_init()
 }
 
 // 
+void level_shifter_init()
+{
+    DDRH |= (1 << DDH6);
+    PORTH |= (1 << PH6);
+}
+
 void init()
 {
     level_shifter_init();
@@ -60,9 +65,11 @@ int main() {
     head_led_init();
     expressions_init();
     
-    screen_putstr("ArtistName:___________", 30, Line1);
-    screen_putstr("Hello worldddd", 30, Line2);
-    screen_putstr("Paul + Olivier = Bernard", 30, Line3);
+    screen_putstr("xx:xx", 30, Line3);
+    screen_putstr("|__________________|", XOffsetDurationBar, Line3);
+    screen_putstr("xx:xx", 80, Line3);
+    screen_putstr("Hello World", 30, Line2);
+    screen_putstr("pkorsako + olimarti = Bernard", 30, Line1);
 
 
     static uint16_t uwu;
@@ -72,18 +79,19 @@ int main() {
         deltaTime_tick();
         //uart_print_nbr(deltaTime_get());
         buttons_update();
-        volume_update();
+        // volume_update();
         api_uart_tick();
         
         expressions_update();
         media_update();
+        actualise_screen();
 
-
-        // if (millis_since(uwu) > 1000)
-        // {
-            // uwu = millis();
+        if (millis_since(uwu) > 10000)
+        {
+            volume_update();
+            uwu = millis();
             // screen_putstr("                         ", 30, Line2);
-        // }
+        }
         // screen_putstr(media_get_state()->title, 30, Line2);
 
 
