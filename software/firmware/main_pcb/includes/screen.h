@@ -8,6 +8,10 @@
 #define Line1 1
 #define Line2 21
 #define Line3 43
+#define LineStart 30
+#define XOffsetDuration 80
+#define XOffsetDurationBar 40 
+
 
 void screen_init();
 void actualise_screen();

@@ -43,25 +43,6 @@ void screen_putstr(const char *str, uint8_t XOffset, uint8_t YOffset){
     }
 }
 
-// void	*ft_memcpy(void *dest, const void *src, unsigned int n)
-// {
-// 	uint8_t		i;
-// 	const char	*s;
-// 	char		*d;
-
-// 	s = src;
-// 	d = dest;
-// 	i = 0;
-// 	if ((dest == NULL && src == NULL))
-// 		return (NULL);
-// 	while (i < n)
-// 	{
-// 		d[i] = s[i];
-// 		i++;
-// 	}
-// 	return (dest);
-// }
-
 //return 1 if two string are different 0 if the same
 uint8_t ft_strcmp(const char *str1, const char *str2){
     uint8_t i = 0;
@@ -71,7 +52,7 @@ uint8_t ft_strcmp(const char *str1, const char *str2){
             return (1);
         i ++;
     }
-    if (str1[i] && str2[i] == 0)
+    if (str1[i] == str2[i])
         return (0);
     return (1);
 }
@@ -88,14 +69,40 @@ void actualise_artist(const char *artist){
     screen_putstr(artist, 30, Line1);
 }
 
+void actualise_duration(const uint16_t duration){
+    char time[6];
+    uint8_t minute = duration / 60;
+    uint8_t seconde = duration % 60;
+
+    time[0] = '0' + minute / 10;
+    time[1] = '0' + minute % 10;
+    time[2] = ':';
+    time[3] = '0' + seconde / 10;
+    time[4] = '0' + seconde % 10;
+    time[5] = '\0';
+
+    screen_putstr(time, XOffsetDuration, Line3);
+    screen_putstr("|__________________|", XOffsetDurationBar, Line3);
+} 
 
 void actualise_title(const char *title){
     screen_putstr("                            ", 30, Line2);
     screen_putstr(title, 30, Line2);
 }
 
-void actualise_position(){
+void actualise_position(uint16_t position){
+    char time[6];
+    uint8_t minute = position / 60;
+    uint8_t seconde = position % 60;
 
+    time[0] = '0' + minute / 10;
+    time[1] = '0' + minute % 10;
+    time[2] = ':';
+    time[3] = '0' + seconde / 10;
+    time[4] = '0' + seconde % 10;
+    time[5] = '\0';
+
+    screen_putstr(time, LineStart, Line3);
 }
 
 void actualise_screen(){
@@ -105,20 +112,21 @@ void actualise_screen(){
     static uint16_t prev_duration;
     static uint16_t prev_position;
 
-    if(!ft_strcmp(prev_title, state->title))
+    if(ft_strcmp(prev_title, state->title))
     {
         actualise_title(state->title);
-        ft_memcpy(prev_title, state->title, ft_strlen(state->title));
+        actualise_duration(state->duration);
+        ft_memcpy(prev_title, state->title, ft_strlen(state->title) + 1);
         prev_duration = state->duration;
     }
-    if(!ft_strcmp(prev_artist, state->artistName))
+    if(ft_strcmp(prev_artist, state->artistName))
     {
         actualise_artist(state->artistName);
-        ft_memcpy(prev_artist, state->artistName, ft_strlen(state->artistName));
+        ft_memcpy(prev_artist, state->artistName, ft_strlen(state->artistName) + 1);
     }
     if(prev_position != state->position)
     {
-        actualise_position();
+        actualise_position(state->position);
         prev_position = state->position;
     }
 
