@@ -14,7 +14,7 @@ volume_state_t volumeState;
 void change_volume(uint8_t volume){
     uint8_t dist = (volumeState.volume > volume) ? volumeState.volume - volume : volume - volumeState.volume;
 
-    if (dist > 1)
+    if (dist > 5)
     {
         volumeState.volume = volume;
         volumeState.volumeChanged = 1;

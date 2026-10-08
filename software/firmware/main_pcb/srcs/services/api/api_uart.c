@@ -303,6 +303,7 @@ void api_uart_tick()
     }
 
     uint8_t data = uart_rx();
+    uart_tx(ACK);
     apiStatus.lastReceivedTime = millis();
     modeList[apiStatus.currentMode].handler(data);
 }
