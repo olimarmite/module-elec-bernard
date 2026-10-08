@@ -151,9 +151,9 @@ void actualise_screen(){
     }
     if(prev_media_status != state->status)
     {
-        // screen_print_char();
+        if (state->status == MEDIA_PLAYING)
+            screen_print_char(Play + 0x20, XOffsetPlayPause, Line1);
+        if (state->status == MEDIA_STOPPED)
+            screen_print_char(Play + 0x20, XOffsetPlayPause, Line1);
     }
-
-
-
 }

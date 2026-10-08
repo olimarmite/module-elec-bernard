@@ -65,14 +65,14 @@ int main() {
     screen_putstr("pkorsako + olimarti = Bernard", 30, Line1);
 
 
-    static uint16_t uwu;
-    
+    // static uint16_t uwu;
+
     while (1)
     {
         deltaTime_tick();
         // uart_print_nbr(deltaTime_get());
         buttons_update();
-        // volume_update();
+        volume_update();
         api_uart_tick();
         
         expressions_update();
