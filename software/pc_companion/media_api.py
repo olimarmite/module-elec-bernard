@@ -24,6 +24,9 @@ examples:
     media_api.py players                          list MPRIS players
     media_api.py -v mpris                         verbose: why updates are sent, response times
     media_api.py -d mpris                         debug: everything, including raw bytes
+    media_api.py radar                            live view of the LD2450 mmWave targets
+    media_api.py radar --record mmwave.log        same, and save the board's lines
+    media_api.py radar --replay mmwave.log        replay a saved log (no board needed)
 
 Requires pyserial: pip install pyserial
 """
@@ -31,9 +34,13 @@ Requires pyserial: pip install pyserial
 import argparse
 import collections
 import errno
+import itertools
+import math
 import os
 import queue
+import re
 import shlex
+import shutil
 import struct
 import sys
 import threading
@@ -102,6 +109,7 @@ class Console:
         self.colors = enabled
         self.prompt = None  # set while the shell waits for input
         self.verbosity = 0  # 1 = -v: one line per event, 2 = -d: everything incl. raw bytes
+        self.sink = None  # when set, receives every line instead of stdout (full screen views)
         self._start = time.monotonic()
         self._lock = threading.Lock()
 
@@ -110,7 +118,9 @@ class Console:
 
     def print(self, text):
         with self._lock:
-            if self.prompt is not None and readline is not None:
+            if self.sink is not None:
+                self.sink(text)
+            elif self.prompt is not None and readline is not None:
                 buffer = readline.get_line_buffer()
                 sys.stdout.write(f"\r\033[K{text}\n{self.prompt}{buffer}")
             else:
@@ -245,6 +255,8 @@ class Device:
         self._ping_time = None
         # Called from the reader thread with (name, payload) for each client frame
         self.on_frame = None
+        # Called from the reader thread with each text line, returns True to hide it
+        self.on_line = None
         self._rx = collections.deque()  # received bytes not parsed yet
         self._last_volume_frame = None
         self._garbage = 0  # received bytes > 0x7F
@@ -427,13 +439,15 @@ class Device:
                 console.error("board disconnected")
 
     def _on_line(self, text):
+        if text.startswith("Started"):
+            self._started.set()
+        if self.on_line is not None and self.on_line(text):
+            return
         if text == "PONG" and self._ping_time is not None:
             elapsed = (time.monotonic() - self._ping_time) * 1000
             self._ping_time = None
             text += console.color(f" ({elapsed:.0f} ms)", "2")
         console.received(text)
-        if text.startswith("Started"):
-            self._started.set()
 
     def _read_frame(self):
         console.debug("STX received, waiting for the frame type")
@@ -969,6 +983,291 @@ def mpris_sync(device, player_filter, interval, drift, resync, volume_interval=0
         mpris.close()
 
 
+# ---- Radar (LD2450 mmWave, from the text printed by mmwave_print_status())
+
+
+# The board prints each LD2450 frame as:
+#   [LD2450]
+#     Cible 1 : x=-320mm  y=1450mm  v=0cm/s  res=360mm
+#     Cible 2 : aucune cible
+#     Cible 3 : aucune cible
+LD2450_HEADER = "[LD2450]"
+LD2450_TARGET = re.compile(
+    r"Cible\s+([1-3])\s*:\s*(?:aucune cible|x=(-?\d+)mm\s+y=(-?\d+)mm\s+v=(-?\d+)cm/s\s+res=(\d+)mm)")
+ANSI_ESCAPE = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
+# The LD2450 sees +-60 degrees around its axis, up to 6 m
+LD2450_FOV = math.radians(60)
+RADAR_RING = 1000  # mm between distance rings
+TARGET_COLORS = ("91", "92", "96")
+RADAR_PANEL_WIDTH = 30
+
+Target = collections.namedtuple("Target", "x y speed resolution")
+
+
+class Ld2450Parser:
+    """Rebuilds LD2450 frames from the board's text lines. Also reads lines
+    saved from `monitor` (arrow prefix, colors), so any log can be replayed."""
+
+    def __init__(self, on_frame):
+        self.on_frame = on_frame
+        self._targets = None
+
+    def feed(self, line):
+        """Returns True when the line belongs to a radar frame."""
+        text = ANSI_ESCAPE.sub("", line).strip().removeprefix("←").strip()
+        if text == LD2450_HEADER:
+            self._targets = {}
+            return True
+        match = LD2450_TARGET.search(text)
+        if match is None:
+            return False
+        if self._targets is None:  # header lost, keep the targets anyway
+            self._targets = {}
+        index = int(match[1])
+        if match[2] is None:
+            self._targets[index] = None
+        else:
+            self._targets[index] = Target(*(int(value) for value in match.group(2, 3, 4, 5)))
+        if index == 3:
+            self.on_frame([self._targets.get(i) for i in (1, 2, 3)])
+            self._targets = None
+        return True
+
+
+class Radar:
+    """Top-down view of the LD2450 targets: sensor at the bottom, looking up."""
+
+    def __init__(self, max_range, trail, mirror):
+        self.max_range = max_range  # mm
+        self.trail = trail  # seconds
+        self.mirror = mirror
+        self.targets = [None, None, None]
+        self.trails = [collections.deque() for _ in range(3)]
+        self.frames = 0
+        self.frame_times = collections.deque(maxlen=20)
+        self.log = collections.deque(maxlen=100)
+        self.started = time.monotonic()
+        self.changed = threading.Event()
+        self._lock = threading.Lock()
+        self._background = None  # (width, height, cells), redrawn on resize only
+
+    def on_frame(self, targets):
+        now = time.monotonic()
+        if self.mirror:
+            targets = [t and t._replace(x=-t.x) for t in targets]
+        with self._lock:
+            self.frames += 1
+            self.frame_times.append(now)
+            self.targets = targets
+            if self.trail > 0:
+                for trail, target in zip(self.trails, targets):
+                    if target is not None:
+                        trail.append((now, target.x, target.y))
+        self.changed.set()
+
+    def add_log(self, text):
+        with self._lock:
+            self.log.append(ANSI_ESCAPE.sub("", text).rstrip())
+        self.changed.set()
+
+    def fps(self):
+        if len(self.frame_times) < 2:
+            return 0.0
+        span = self.frame_times[-1] - self.frame_times[0]
+        return (len(self.frame_times) - 1) / span if span > 0 else 0.0
+
+    def render(self, cols, rows, title):
+        now = time.monotonic()
+        with self._lock:
+            for trail in self.trails:
+                while trail and now - trail[0][0] > self.trail:
+                    trail.popleft()
+            targets = list(self.targets)
+            trails = [list(trail) for trail in self.trails]
+            log = list(self.log)
+        log_rows = max(2, min(6, rows // 5))
+        plot_rows = max(3, rows - 2 - log_rows)  # - title - separator
+        plot_cols = max(10, cols - RADAR_PANEL_WIDTH - 2)
+        plot = self._plot(plot_cols, plot_rows, targets, trails)
+        panel = self._panel(targets, now)
+
+        lines = [style(fit(title, cols), "1")]
+        for row in range(plot_rows):
+            text, code = panel[row] if row < len(panel) else ("", None)
+            lines.append(plot[row] + "  " + style(fit(text, RADAR_PANEL_WIDTH), code))
+        lines.append(style("─" * cols, "2"))
+        log = ([""] * log_rows + log)[-log_rows:]
+        lines.extend(style(fit(text, cols), "2") for text in log)
+        # No newline after the last row: the terminal would scroll
+        return "\033[H" + "\n".join(line + "\033[K" for line in lines[:rows]) + "\033[J"
+
+    def _scale(self, width, height):
+        half_width = self.max_range * math.sin(LD2450_FOV)
+        # A terminal cell is about twice as tall as wide: 1 row = 2 columns in mm
+        col_mm = max(2 * half_width / (width - 1), self.max_range / (2 * (height - 1)))
+        return col_mm, 2 * col_mm, (width - 1) // 2, height - 1
+
+    def _plot(self, width, height, targets, trails):
+        col_mm, row_mm, center, bottom = self._scale(width, height)
+        cells = [list(row) for row in self._background_cells(width, height)]
+
+        def put(x, y, char, code):
+            col, row = round(center + x / col_mm), round(bottom - y / row_mm)
+            if 0 <= col < width and 0 <= row < height:
+                cells[row][col] = (char, code)
+
+        for index, trail in enumerate(trails):
+            for _, x, y in trail[:-1]:
+                put(x, y, "•", "2;" + TARGET_COLORS[index])
+        for index, target in enumerate(targets):
+            if target is not None:
+                put(target.x, target.y, str(index + 1), "1;7;" + TARGET_COLORS[index])
+        return [render_cells(row) for row in cells]
+
+    def _background_cells(self, width, height):
+        if self._background and self._background[:2] == (width, height):
+            return self._background[2]
+        col_mm, row_mm, center, bottom = self._scale(width, height)
+
+        def to_mm(col, row):
+            return (col - center) * col_mm, (bottom - row) * row_mm
+
+        def inside(x, y):
+            return y >= 0 and math.hypot(x, y) <= self.max_range and abs(math.atan2(x, y)) <= LD2450_FOV
+
+        cells = [[(" ", None)] * width for _ in range(height)]
+        for row in range(height):
+            for col in range(width):
+                x, y = to_mm(col, row)
+                if not inside(x, y):
+                    continue
+                neighbours = ((col + 1, row), (col - 1, row), (col, row + 1), (col, row - 1))
+                if not all(inside(*to_mm(*cell)) for cell in neighbours):
+                    cells[row][col] = ("·", "37")  # field of view edge
+                    continue
+                # A ring crosses the cell when its corners sit on both sides of it
+                corners = [math.hypot(x + dx * col_mm / 2, y + dy * row_mm / 2)
+                           for dx in (-1, 1) for dy in (-1, 1)]
+                if max(corners) // RADAR_RING > min(corners) // RADAR_RING:
+                    cells[row][col] = ("·", "2")
+        for distance in range(RADAR_RING, int(self.max_range) + 1, RADAR_RING):
+            row = round(bottom - distance / row_mm)
+            for offset, char in enumerate(f"{distance / 1000:g}m"):
+                if 0 <= row < height and center + 1 + offset < width:
+                    cells[row][center + 1 + offset] = (char, "2")
+        cells[bottom][center] = ("▲", "1")
+        self._background = (width, height, cells)
+        return cells
+
+    def _panel(self, targets, now):
+        if self.frames:
+            age = now - self.frame_times[-1]
+            lines = [(f"LD2450  {self.fps():4.1f} fps  #{self.frames}", "1"),
+                     (f"last frame {age:.1f} s ago", "31" if age > 1 else "2")]
+        else:
+            lines = [("LD2450  waiting for frames...", "1")]
+            if now - self.started > 3:
+                lines += [("no [LD2450] line yet:", "33"), ("is mmwave_update() running?", "33")]
+        lines.append(("", None))
+        for index, target in enumerate(targets):
+            color = TARGET_COLORS[index]
+            if target is None:
+                lines += [(f"{index + 1}  no target", "2"), ("", None), ("", None)]
+                continue
+            distance = math.hypot(target.x, target.y)
+            angle = math.degrees(math.atan2(target.x, target.y))
+            lines += [(f"{index + 1}  {distance / 1000:.2f} m  {angle:+.0f}°", "1;" + color),
+                      (f"   x {target.x / 1000:+.2f} m  y {target.y / 1000:+.2f} m", color),
+                      (f"   {target.speed:+d} cm/s  res {target.resolution} mm", color)]
+        return lines
+
+
+def fit(text, width):
+    return text[:width].ljust(width)
+
+
+def style(text, code):
+    return console.color(text, code) if code else text
+
+
+def render_cells(cells):
+    """[(char, color code)] -> one string, one escape sequence per color run."""
+    parts = []
+    for code, run in itertools.groupby(cells, key=lambda cell: cell[1]):
+        parts.append(style("".join(char for char, _ in run), code))
+    return "".join(parts)
+
+
+def radar_view(radar, title, alive):
+    """Full screen view until Ctrl-C or `alive()` turns false. Everything the
+    script would print goes to the log pane at the bottom."""
+    if not sys.stdout.isatty():
+        raise CliError("radar draws in the terminal: run it from an interactive terminal")
+    sys.stdout.write("\033[?1049h\033[?25l")  # alternate screen, hide the cursor
+    console.sink = radar.add_log
+    try:
+        while alive():
+            cols, rows = shutil.get_terminal_size()
+            sys.stdout.write(radar.render(cols, rows, title))
+            sys.stdout.flush()
+            # Redraw on new data, and at least every 0.2 s for ages and trails
+            radar.changed.wait(0.2)
+            radar.changed.clear()
+            time.sleep(0.03)  # at most ~30 redraws per second
+    finally:
+        console.sink = None
+        sys.stdout.write("\033[?25h\033[?1049l")
+        sys.stdout.flush()
+        for line in list(radar.log)[-5:]:
+            print(line)
+
+
+def replay_log(path, radar, fps):
+    """Feed a saved log (--record, or `monitor` output) to the radar, `fps`
+    frames per second (the log has no timestamps)."""
+    try:
+        stream = sys.stdin if path == "-" else open(path, errors="replace")
+    except OSError as error:
+        raise CliError(f"cannot read {path}: {error.strerror}") from None
+    parser = Ld2450Parser(radar.on_frame)
+
+    def run():
+        with stream:
+            for line in stream:
+                frames = radar.frames
+                if not parser.feed(line):
+                    if line.strip():
+                        radar.add_log(line)
+                elif radar.frames != frames and fps > 0:
+                    time.sleep(1 / fps)
+        radar.add_log(f"end of {path} ({radar.frames} frames), Ctrl-C to quit")
+
+    threading.Thread(target=run, daemon=True).start()
+
+
+def radar_live(device, radar, record):
+    """Draw the frames the board prints, `record` saves every line it sends."""
+    parser = Ld2450Parser(radar.on_frame)
+    try:
+        log_file = open(record, "w", buffering=1) if record else None
+    except OSError as error:
+        raise CliError(f"cannot write {record}: {error.strerror}") from None
+
+    def on_line(text):
+        if log_file is not None:
+            log_file.write(text + "\n")
+        return parser.feed(text)
+
+    device.on_line = on_line
+    try:
+        radar_view(radar, f"LD2450 radar - {device.port} - Ctrl-C to quit", lambda: device.connected)
+    finally:
+        device.on_line = None
+        if log_file is not None:
+            log_file.close()
+            console.info(f"saved the board's lines to {record}")
+
+
 # ---- Interactive shell
 
 SHELL_HELP = """\
@@ -1159,6 +1458,17 @@ def main():
                        help="also resend every N seconds while nothing changes (default: off)")
     players = sub.add_parser("players", parents=[common], help="list running MPRIS players (no board needed)")
     players.add_argument("--player", help="name filter")
+    radar = sub.add_parser("radar", parents=[common],
+                           help="live top-down view of the LD2450 mmWave targets the board prints")
+    radar.add_argument("--replay", metavar="FILE",
+                       help="draw a saved log instead (--record or monitor output, '-' = stdin), no board needed")
+    radar.add_argument("--fps", type=float, default=10.0,
+                       help="replay speed in frames per second (default: 10, the LD2450 rate)")
+    radar.add_argument("--record", metavar="FILE", help="also save every line the board sends to FILE")
+    radar.add_argument("--range", type=float, default=6.0, help="meters shown (default: 6, the LD2450 max)")
+    radar.add_argument("--trail", type=float, default=2.0,
+                       help="seconds of trail behind the targets (default: 2, 0 = off)")
+    radar.add_argument("--mirror", action="store_true", help="swap left and right")
 
     args = parser.parse_args()
     console.verbosity = 2 if getattr(args, "debug", False) else min(getattr(args, "verbose", 0), 2)
@@ -1169,6 +1479,18 @@ def main():
             console.error(error)
             return 1
         return 0
+    if args.command == "radar":
+        radar = Radar(args.range * 1000, args.trail, args.mirror)
+        if args.replay:
+            try:
+                replay_log(args.replay, radar, args.fps)
+                radar_view(radar, f"LD2450 radar - replay {args.replay} - Ctrl-C to quit", lambda: True)
+            except CliError as error:
+                console.error(error)
+                return 1
+            except KeyboardInterrupt:
+                pass
+            return 0
 
     device = None
     try:
@@ -1191,6 +1513,9 @@ def main():
             finally:
                 keys.close()
             return 1
+        elif args.command == "radar":
+            radar_live(device, radar, args.record)
+            return 0 if device.connected else 1
         elif args.command == "mpris":
             mpris_sync(device, args.player, args.interval, args.drift, args.resync,
                        args.volume_interval, args.volume_tolerance / 100, args.position_every)
