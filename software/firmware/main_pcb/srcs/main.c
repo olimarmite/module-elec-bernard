@@ -80,8 +80,7 @@ int main() {
         expressions_update();
         media_update();
         actualise_screen();
-        
-        volume_update();
+
         mmwave_update();
 
 
