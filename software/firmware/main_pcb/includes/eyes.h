@@ -30,12 +30,13 @@ typedef enum {
 } animation_mode_t;
 
 void eyes_init();
-void eyes_animation_start();
-void eyes_animation_resume();
-void eyes_manual_display_frame(eyes_frame_t *frame);
+// void eyes_animation_start();
+// void eyes_animation_resume();
+// void eyes_manual_display_frame(eyes_frame_t *frame);
 void eyes_animation_play(
     animation_t const *animation,
-    animation_mode_t animationMode
+    animation_mode_t animationMode,
+    uint8_t layer
 );
 void eyes_update();
 
