@@ -1,3 +1,4 @@
+#include "mmwave.h"
 #include "uart.h"
 #include "max7219.h"
 #include "spi.h"
@@ -64,7 +65,8 @@ int main() {
     screen_putstr("Hello World", 30, Line2);
     screen_putstr("pkorsako + olimarti = Bernard", 30, Line1);
 
-
+    mmwave_init();
+    
     // static uint16_t uwu;
 
     while (1)
@@ -80,6 +82,8 @@ int main() {
         actualise_screen();
         
         volume_update();
+        mmwave_update();
+
 
         // if (millis_since(uwu) > 10000)
         // {
