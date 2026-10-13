@@ -2,12 +2,6 @@
 #include "sk9822.h"
 #include "time.h"
 
-t_color compute_cheeck_pixel_color(
-    uint8_t ledId __attribute__((unused))
-){
-    
-    return (t_color) {255 , 0, 0 , 255};
-}
 
 // Inspired from FastLed Lib
 uint8_t triwave8(uint8_t input)
@@ -73,6 +67,7 @@ typedef struct
     uint16_t frameTime;
     t_color mainColor;
     t_color secondaryColor;
+    t_color cheekColor;
 } head_state_t;
 
 static head_state_t headState;
@@ -125,6 +120,12 @@ t_color compute_head_pixel_color(uint8_t ledId){
     return  inputColor;
 }
 
+t_color compute_cheek_pixel_color(
+    uint8_t ledId __attribute__((unused))
+){
+    
+    return headState.cheekColor;
+}
 
 t_color compute_pixel_color(uint8_t ledId){
     if (ledId == 0)
@@ -133,7 +134,7 @@ t_color compute_pixel_color(uint8_t ledId){
     }
     if (ledId <= 2) // TODO Check
     {
-        // return compute_cheeck_pixel_color(ledId);
+        return compute_cheek_pixel_color(ledId);
     }    
         return compute_head_pixel_color(ledId);
 }
@@ -142,6 +143,7 @@ t_color compute_pixel_color(uint8_t ledId){
 void head_led_init()
 {
     headState.mainColor = (t_color){ 255,255,255,255};
+    headState.cheekColor = (t_color){ 0,0,0,0 };
     SK9822_update_led_strip_shader(compute_pixel_color);
 }
 
@@ -154,4 +156,9 @@ void head_led_update()
 void head_led_set_main_color(t_color color)
 {
     headState.mainColor = color;
+}
+
+void head_led_set_cheek_color(t_color color)
+{
+    headState.cheekColor = color;
 }
