@@ -5,13 +5,12 @@
 #include "max7219.h"
 
 #include "eyes.h"
-#include "eyes_animations.h"
 
 
 typedef enum
 {
-    ANIMATION_PLAYING,
     ANIMATION_STOPPED,
+    ANIMATION_PLAYING,
     ANIMATION_FINISHED,
 } animation_player_status_t;
 
@@ -27,7 +26,8 @@ typedef struct {
 
 typedef struct
 {
-    animation_player_t currentAnimation;
+    animation_player_t layer1Animation;
+    animation_player_t layer2Animation;
 }
 eyes_state_t;
 
@@ -61,31 +61,36 @@ static void display_frame_eyes(eyes_frame_t const *frame)
     }
 }
 
-static void animation_player_update_keyframe(animation_player_t *animationPlayer)
+static void animation_player_update_keyframe(animation_player_t *animationPlayer, uint8_t display)
 {
     if (animationPlayer->animation->useProgmem)
     {
         animationPlayer->currentDuration = pgm_read_word_near(&animationPlayer->animation->keyframes[animationPlayer->keyframeId].duration);
-        uint8_t intensity = pgm_read_byte_near(&animationPlayer->animation->keyframes[animationPlayer->keyframeId].intensity);
-        MAX7219_transmission_start();
-        MAX7219_transmission_send(MAX7219_REG_INTENSITY, (intensity & 0xF0) >> 4);
-        MAX7219_transmission_send(MAX7219_REG_INTENSITY, intensity & 0x0F);
-        MAX7219_transmission_stop();
-        display_frame_eyes_prgm(pgm_read_ptr_near(&animationPlayer->animation->keyframes[animationPlayer->keyframeId].frame));
+        if (display)
+        {
+            uint8_t intensity = pgm_read_byte_near(&animationPlayer->animation->keyframes[animationPlayer->keyframeId].intensity);
+            MAX7219_transmission_start();
+            MAX7219_transmission_send(MAX7219_REG_INTENSITY, (intensity & 0xF0) >> 4);
+            MAX7219_transmission_send(MAX7219_REG_INTENSITY, intensity & 0x0F);
+            MAX7219_transmission_stop();
+            display_frame_eyes_prgm(pgm_read_ptr_near(&animationPlayer->animation->keyframes[animationPlayer->keyframeId].frame));
+        }
     }
     else {
         animationPlayer->currentDuration = animationPlayer->animation->keyframes[animationPlayer->keyframeId].duration;
-        uint8_t intensity = animationPlayer->animation->keyframes[animationPlayer->keyframeId].intensity;
-        MAX7219_transmission_start();
-        MAX7219_transmission_send(MAX7219_REG_INTENSITY, (intensity & 0xF0) >> 4);
-        MAX7219_transmission_send(MAX7219_REG_INTENSITY, intensity & 0x0F);
-        MAX7219_transmission_stop();
-        display_frame_eyes(animationPlayer->animation->keyframes[animationPlayer->keyframeId].frame);
-        
+        if (display)
+        {
+            uint8_t intensity = animationPlayer->animation->keyframes[animationPlayer->keyframeId].intensity;
+            MAX7219_transmission_start();
+            MAX7219_transmission_send(MAX7219_REG_INTENSITY, (intensity & 0xF0) >> 4);
+            MAX7219_transmission_send(MAX7219_REG_INTENSITY, intensity & 0x0F);
+            MAX7219_transmission_stop();
+            display_frame_eyes(animationPlayer->animation->keyframes[animationPlayer->keyframeId].frame);
+        }
     }
 }
 
-static void animation_player_update(animation_player_t *animationPlayer)
+static void animation_player_update(animation_player_t *animationPlayer, uint8_t display)
 {
     if (animationPlayer->animationStatus != ANIMATION_PLAYING)
     {
@@ -112,7 +117,7 @@ static void animation_player_update(animation_player_t *animationPlayer)
         {
             animationPlayer->keyframeId ++;
         }
-        animation_player_update_keyframe(animationPlayer);
+        animation_player_update_keyframe(animationPlayer, display);
     }
 }
 
@@ -133,46 +138,72 @@ static void animation_player_init(
 
 // API ---------- 
 
-void eyes_animation_start()
+static void animation_player_start(animation_player_t *animationPlayer, uint8_t display)
 {
-    eyes_module_state.currentAnimation.keyframeId = 0;
-    eyes_module_state.currentAnimation.animationTick = 0;
-    eyes_module_state.currentAnimation.animationStatus = ANIMATION_PLAYING;
-    animation_player_update_keyframe(&eyes_module_state.currentAnimation);
+    animationPlayer->keyframeId = 0;
+    animationPlayer->animationTick = 0;
+    animationPlayer->animationStatus = ANIMATION_PLAYING;
+    animation_player_update_keyframe(animationPlayer, display);
 }
 
-void eyes_animation_stop()
-{
-    eyes_module_state.currentAnimation.animationStatus = ANIMATION_STOPPED;
-}
+// void eyes_animation_stop()
+// {
+//     eyes_module_state.layer1Animation.animationStatus = ANIMATION_STOPPED;
+// }
 
-void eyes_animation_resume()
-{
-    eyes_module_state.currentAnimation.animationStatus = ANIMATION_PLAYING;
-}
+// void eyes_animation_resume()
+// {
+//     eyes_module_state.layer1Animation.animationStatus = ANIMATION_PLAYING;
+// }
 
-void eyes_manual_display_frame(eyes_frame_t *frame)
-{
-    eyes_animation_stop();
-    display_frame_eyes(frame);
-}
+// void eyes_manual_display_frame(eyes_frame_t *frame)
+// {
+//     // eyes_animation_stop();
+//     // display_frame_eyes(frame);
+// }
 
 void eyes_update()
 {
-    animation_player_update(&eyes_module_state.currentAnimation);
+    animation_player_t *layer1 = &eyes_module_state.layer1Animation;
+    animation_player_t *layer2 = &eyes_module_state.layer2Animation;
+
+    if (layer2->animationStatus == ANIMATION_PLAYING)
+    {
+        animation_player_update(layer2, 1);
+        animation_player_update(layer1, 0);
+
+        if (layer2->animationStatus == ANIMATION_FINISHED && layer1->animationStatus == ANIMATION_PLAYING)
+        {
+            animation_player_update_keyframe(layer1, 1);
+        }
+        return;
+    }
+    animation_player_update(layer1, 1);
 }
 
 void eyes_animation_play(
     animation_t const *animation,
-    animation_mode_t animationMode
+    animation_mode_t animationMode,
+    uint8_t layer
 )
-{
-    animation_player_init(&eyes_module_state.currentAnimation, animation, animationMode);
-    eyes_animation_start();
+{ 
+    switch (layer) {
+        case 0:
+            animation_player_init(&eyes_module_state.layer1Animation, animation, animationMode);
+            animation_player_start(&eyes_module_state.layer1Animation,
+                eyes_module_state.layer2Animation.animationStatus != ANIMATION_PLAYING);
+            break;
+        case 1:
+            animation_player_init(&eyes_module_state.layer2Animation, animation, animationMode);
+            animation_player_start(&eyes_module_state.layer2Animation, 1);
+            break;
+        default:
+            break;
+    }
 }
+
 
 void eyes_init()
 {
-    eyes_animation_play(&eyeAnimationMap[EYES_ANIMATION_IDLE], ANIMATION_MODE_LOOP);
+    // eyes_animation_play(&eyeAnimationMap[EYES_ANIMATION_MOOD_IDLE], ANIMATION_MODE_LOOP, 0);
 }
-
