@@ -6,7 +6,7 @@
 /* ASCII printable characters: 0x20 (space) to 0x7E (~). */
 /* Each glyph is 8 pixels wide x 16 pixels high. */
 /* Access: font[ch - 0x20][row] */
-static const uint8_t font[97][16] = {
+static const uint8_t font[98][16] = {
     /* 0x20  space */ {
         0x00,
         0x00,
@@ -1753,7 +1753,24 @@ static const uint8_t font[97][16] = {
         0b0000000,
         0b0000000 //no char here
     },
-
+    /* 0x81  progress bar */ {
+        0b00000000,
+        0b00000000,
+        0b00000000,
+        0b00000000,
+        0b00000000,
+        0b11111111,//6
+        0b11111111,
+        0b11111111,//8
+        0b11111111,
+        0b11111111,//6
+        0b00000000,
+        0b00000000,
+        0b00000000,
+        0b00000000,
+        0b00000000,
+        0b00000000 //no char here
+    },
 };
 
 #endif

@@ -105,9 +105,10 @@ void actualise_duration(const uint16_t duration){
 } 
 
 void actualise_title(const char *title){
-    screen_putstr("                            ", 30, Line2);
+    screen_putstr("                               ", 30, Line2);
     screen_putstr(title, 30, Line2);
 }
+
 
 void actualise_position(uint16_t position){
     char time[6];
@@ -122,6 +123,20 @@ void actualise_position(uint16_t position){
     time[5] = '\0';
 
     screen_putstr(time, LineStart, Line3);
+}
+
+void progress_bar(uint16_t position, uint16_t duration){
+    static uint16_t last_position;
+    if(duration == 0)
+        return;
+    uint32_t progress_value = position * 18 / duration;
+
+    if(position < last_position)
+        screen_putstr("|__________________|", XOffsetDurationBar, Line3);
+    
+    for(uint8_t i = 0; i < progress_value && i < 18; i ++)
+        screen_print_char(Progress, XOffsetDurationBar + 2 + (i * 2), Line3);
+    last_position = position;
 }
 
 void actualise_screen(){
@@ -147,13 +162,14 @@ void actualise_screen(){
     if(prev_position != state->position)
     {
         actualise_position(state->position);
+        progress_bar(state->position, state->duration);
         prev_position = state->position;
     }
     if(prev_media_status != state->status)
     {
         if (state->status == MEDIA_PLAYING)
-            screen_print_char(Play + 0x20, XOffsetPlayPause, Line1);
+            screen_print_char(Play, XOffsetPlayPause, Line1);
         if (state->status == MEDIA_STOPPED)
-            screen_print_char(Play + 0x20, XOffsetPlayPause, Line1);
+            screen_print_char(Pause, XOffsetPlayPause, Line1);
     }
 }

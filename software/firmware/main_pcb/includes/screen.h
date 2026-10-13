@@ -11,9 +11,10 @@
 #define LineStart 30
 #define XOffsetDuration 80
 #define XOffsetDurationBar 40 
-#define XOffsetPlayPause 84
-#define Play 0x7F
-#define Pause 0x80
+#define XOffsetPlayPause 85
+#define Pause 0x7F
+#define Play 0x80
+#define Progress 0x81
 
 
 void screen_init();
