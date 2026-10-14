@@ -12,6 +12,7 @@
 # include "eyes.h"
 #include <avr/sfr_defs.h>
 #include "sk9822.h"
+#include "heat.h"
 
 # include "api_uart.h"
 #include "time.h"

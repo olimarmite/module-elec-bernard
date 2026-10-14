@@ -1,9 +1,12 @@
 #include "heat.h"
 
-void change_expression()
+void change_expression(){
+
+}
 
 void checkheat(){
     uint8_t adcRet = 0;
+    static uint8_t normalHeat = 150;
 
     //select ADC0 (heat)
     ADMUX &= ~((1 << MUX0) | (1 << MUX1) | (1 << MUX2) | (1 << MUX3) | (1 << MUX4));
@@ -16,9 +19,9 @@ void checkheat(){
     adcRet = ADCH;
 
     if(adcRet < normalHeat)
-        cold();
+        change_expression();
     else if(adcRet > normalHeat)
-        hot();
+        change_expression();
     else
-        average();
+        change_expression();
 }
