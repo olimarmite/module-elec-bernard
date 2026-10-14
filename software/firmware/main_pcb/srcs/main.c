@@ -87,7 +87,8 @@ int main() {
         //     // screen_putstr("                         ", 30, Line2);
         // }
         // screen_putstr(media_get_state()->title, 30, Line2);
-        
+    
+        checkheat();
 
         if (is_button_short_pressed(BUTTON_ID_PAUSE))
         {
@@ -95,7 +96,7 @@ int main() {
             media_pause();
         }
 
-        
+
         if (is_button_short_pressed(BUTTON_ID_NEXT))
         {
             // uart_printstr("Short press on Pause\r\n");
@@ -113,6 +114,8 @@ int main() {
             uart_printstr("TAP\r\n");
             
         }
+
+    
 
         if (has_volume_changed())
         {
