@@ -1,5 +1,3 @@
-#include <util/delay.h>
-
 #include "volume.h"
 
 typedef struct {

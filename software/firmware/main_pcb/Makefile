@@ -27,6 +27,7 @@ SRCS=./srcs/main.c
 SRCS+=./srcs/sensors/buttons.c
 SRCS+=./srcs/sensors/volume.c
 SRCS+=./srcs/sensors/mmwave.c
+SRCS+=./srcs/sensors/heat.c
 SRCS+=./srcs/services/api/api_uart.c
 SRCS+=./srcs/services/media/media.c
 SRCS+=./srcs/actuators/eyes/eyes.c
