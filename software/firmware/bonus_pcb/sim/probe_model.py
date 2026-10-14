@@ -1,3 +1,8 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.10"
+# dependencies = []
+# ///
 # Cycle-level model of the LRCLK calibration (USART1 MSPIM + Timer1 + probe),
 # mirrors srcs/i2s/i2s_probe.c. simavr cannot emulate MSPIM, this covers it.
 # Cycle-level model of USART1 MSPIM + Timer1 LRCLK + probe capture, mirroring i2s_probe.c

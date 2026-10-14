@@ -36,6 +36,7 @@ void i2s_stop(void);
 void i2s_fill(int16_t left, int16_t right);
 uint8_t i2s_free_frames(void);
 void i2s_write_frame(int16_t left, int16_t right);
+void i2s_write_mono_le(const uint8_t *src, uint16_t *pos, uint16_t mask, uint8_t frames);
 void i2s_resync(void);
 uint8_t i2s_take_underrun(void);
 void i2s_shift_lrclk(int16_t cycles, int16_t write_latency);

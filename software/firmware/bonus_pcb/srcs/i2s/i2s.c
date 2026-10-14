@@ -113,6 +113,28 @@ void i2s_write_frame(int16_t left, int16_t right) {
   i2s_wr = (uint8_t)(i + 4); // publish after the data (single byte store, atomic)
 }
 
+/* Bulk path for the SD player: `frames` mono s16le samples from a byte
+ * ring of mask+1 bytes (power of 2, *pos even) into L and R. The caller
+ * checked the space on both sides. ~20 cycles per frame instead of ~100
+ * through next_sample() + i2s_write_frame(). */
+void i2s_write_mono_le(const uint8_t *src, uint16_t *pos, uint16_t mask, uint8_t frames) {
+  uint8_t w = i2s_wr;
+  uint16_t p = *pos;
+
+  while (frames--) {
+    uint8_t lo = src[p];
+    uint8_t hi = src[p + 1]; // p even: never wraps between the two bytes
+    p = (p + 2) & mask;
+    i2s_ring[w] = hi;
+    i2s_ring[(uint8_t)(w + 1)] = lo;
+    i2s_ring[(uint8_t)(w + 2)] = hi;
+    i2s_ring[(uint8_t)(w + 3)] = lo;
+    w = (uint8_t)(w + 4);
+    i2s_wr = w; // publish each frame
+  }
+  *pos = p;
+}
+
 /* After the ring idled (boot, long blocking work), the ISR may sit just
  * behind i2s_wr and catch it once. Restart the producer a few bytes
  * ahead of the ISR, on a frame boundary (5..8 bytes = 2+ byte times). */

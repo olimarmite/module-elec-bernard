@@ -16,12 +16,6 @@ console text, and we only send while (sent - received) < free.
   uv run tools/stream.py --tone 440 --seconds 5
   uv run tools/stream.py music.mp3 --port /dev/ttyUSB5 --volume 0.5
   uv run tools/stream.py music.mp3 --db -20                       # start at -20 dB
-  uv run tools/stream.py music.mp3 --bass 5 --bass-cutoff 180     # stronger virtual bass
-  uv run tools/stream.py music.mp3 --bass 0                       # no virtual bass
-
-Virtual bass = Calf Bass Enhancer (LV2 plugin, run by ffmpeg): harmonics of
-the low bass the speaker cannot play, so the ear rebuilds the missing
-fundamental. Needs the Calf plugins: sudo dnf install calf (or nix).
   uv run tools/stream.py music.mp3 --format s16 --baud 1000000   # CH340 + s16 firmware
 
 Keys while playing (mu-law only): + / - volume by 1 dB, m mute, q quit.
@@ -32,10 +26,8 @@ after the board buffer (~0.2 s): the command travels with the audio.
 The console text from the board is printed as it arrives.
 """
 import argparse
-import glob
 import math
 import os
-import re
 import select
 import struct
 import subprocess
@@ -72,58 +64,10 @@ def encode_args(fmt):
     return ["-f", "mulaw", "-acodec", "pcm_mulaw"] if fmt == "ulaw" else ["-f", "s16le"]
 
 
-CALF_BASS = "http\\\\://calf.sourceforge.net/plugins/BassEnhancer"  # ':' escaped twice for ffmpeg -af
-
-
-def find_calf():
-    """LV2 path holding calf.lv2: $LV2_PATH, the system dirs, else nix."""
-    dirs = os.environ.get("LV2_PATH", "").split(":") + ["/usr/lib64/lv2", "/usr/lib/lv2",
-                                                         os.path.expanduser("~/.lv2")]
-    for d in dirs:
-        if d and os.path.isdir(os.path.join(d, "calf.lv2")):
-            return d
-    try:
-        out = subprocess.run(["nix", "build", "nixpkgs#calf", "--no-link", "--print-out-paths"],
-                             check=True, capture_output=True, text=True, timeout=600).stdout.split()
-        for path in out:
-            if glob.glob(os.path.join(path, "lib/lv2/calf.lv2")):
-                return os.path.join(path, "lib/lv2")
-    except (OSError, subprocess.SubprocessError):
-        pass
-    sys.exit("Calf LV2 plugins not found: sudo dnf install calf, or run with --bass 0")
-
-
-def bass_chain(volume, highpass, bass, bass_cutoff):
-    """Calf Bass Enhancer works in stereo, the board is mono. After it, a
-    high-pass removes the fundamentals the speaker cannot play (they only
-    eat headroom and cone excursion), the harmonics stay."""
-    calf = f"lv2=p={CALF_BASS}:c=amount={bass}|drive=8.5|blend=0|freq={min(bass_cutoff, 250)}"
-    # mono first (same downmix as -ac 1), then an exact copy to both sides: aformat to
-    # stereo would apply a -3 dB pan law. Both Calf outputs are then equal, keep one.
-    chain = [speaker_filters(volume, highpass, False), "aformat=channel_layouts=mono", "pan=stereo|c0=c0|c1=c0",
-             calf, "pan=mono|c0=c0"] + [f"highpass=f={0.8 * bass_cutoff:.0f}:poles=2"] * 2  # 24 dB/oct
-    return ",".join(chain)
-
-
-def decode(path, rate, volume, fmt, highpass, limit, bass, bass_cutoff):
-    if bass <= 0:
-        cmd = ["ffmpeg", "-loglevel", "error", "-i", path, "-af", speaker_filters(volume, highpass, limit),
-               "-ac", "1", "-ar", str(rate), *encode_args(fmt), "-"]
-        return subprocess.run(cmd, check=True, stdout=subprocess.PIPE).stdout
-
-    env = dict(os.environ, LV2_PATH=find_calf())
-    chain = bass_chain(volume, highpass, bass, bass_cutoff)
-    # pass 1: peak after the bass enhancer, so one static gain keeps it at -1 dBFS
-    # (the limiter then has nothing to squash, it only stays as a safety)
-    probe = subprocess.run(["ffmpeg", "-hide_banner", "-i", path, "-af", chain + ",volumedetect", "-f", "null", "-"],
-                           check=True, env=env, capture_output=True, text=True).stderr
-    peak = float(re.search(r"max_volume: (-?[\d.]+) dB", probe).group(1))
-    gain = min(0.0, -1.0 - peak)
-    print(f"# virtual bass: Calf amount {bass}, below {bass_cutoff:.0f} Hz, peak {peak:+.1f} dB, gain {gain:+.1f} dB",
-          flush=True)
-    final = chain + f",volume={gain:.2f}dB," + speaker_filters(1.0, 0, limit)
-    cmd = ["ffmpeg", "-loglevel", "error", "-i", path, "-af", final, "-ar", str(rate), *encode_args(fmt), "-"]
-    return subprocess.run(cmd, check=True, env=env, stdout=subprocess.PIPE).stdout
+def decode(path, rate, volume, fmt, highpass, limit):
+    cmd = ["ffmpeg", "-loglevel", "error", "-i", path, "-af", speaker_filters(volume, highpass, limit),
+           "-ac", "1", "-ar", str(rate), *encode_args(fmt), "-"]
+    return subprocess.run(cmd, check=True, stdout=subprocess.PIPE).stdout
 
 
 def ulaw_encode(x):
@@ -148,15 +92,50 @@ def tone(freq, seconds, rate, volume, fmt):
 
 class Board:
     def __init__(self, port, baud):
+        self.port, self.baud = port, baud
         self.ser = serial.Serial(port, baud, timeout=0)
         self.text = bytearray()
         self.pending = bytearray()
         self.free = None
         self.received = None
         self.base = None  # board's received counter when we started sending
+        self.sent_at_base = 0  # our bytes sent at that point
+        self.last_sent = 0
+        self.restarts = 0  # board reboots seen: callers resend their volume
+        self.last_flow = time.monotonic()  # when the board last reported (silent: rebooting)
+    def _reconnect(self):
+        """The adapter vanished or the port broke (USB cable, bad contact): wait for it to come
+        back. Reopening resets the board (DTR), so this is handled like a board restart."""
+        print(f"# serial port lost, waiting for {self.port}...", flush=True)
+        try:
+            self.ser.close()
+        except (OSError, serial.SerialException):
+            pass
+        while True:
+            time.sleep(0.5)
+            try:
+                self.ser = serial.Serial(self.port, self.baud, timeout=0)
+                break
+            except (OSError, serial.SerialException):
+                continue
+        self.pending.clear()
+        self.text.clear()
+        self.free, self.received = None, None
+        self.restarts += 1
+        print("# serial port back: resuming when the board is ready", flush=True)
+
+    def write(self, data):
+        try:
+            self.ser.write(data)
+        except (OSError, serial.SerialException):
+            self._reconnect()
 
     def poll(self):
-        data = self.ser.read(4096)
+        try:
+            data = self.ser.read(4096)
+        except (OSError, serial.SerialException):
+            self._reconnect()
+            return
         if data:
             self.pending += data
         while self.pending:
@@ -165,21 +144,31 @@ class Board:
                     break
                 free, received = struct.unpack("<HI", bytes(self.pending[1:FLOW_LEN]))
                 del self.pending[:FLOW_LEN]
+                if self.base is None or self.received is None or received < self.received:
+                    # first message, or the board rebooted (its counter restarted): count from here,
+                    # whatever we sent before is lost
+                    self.base, self.sent_at_base = received, self.last_sent
                 self.free, self.received = free, received
-                if self.base is None:
-                    self.base = received
+                self.last_flow = time.monotonic()
                 continue
             byte = self.pending.pop(0)
             if byte == ord("\n"):
-                print(self.text.decode(errors="replace").rstrip("\r"), flush=True)
+                line = self.text.decode(errors="replace").rstrip("\r")
+                print(line, flush=True)
                 self.text.clear()
+                if "=== bonus_pcb" in line and self.received is not None:
+                    # the board is booting: stop sending until its first flow message
+                    self.free, self.received = None, None
+                    self.restarts += 1
+                    print("# board restarted: resuming when it is ready", flush=True)
             else:
                 self.text.append(byte)
 
     def allowed(self, sent):
+        self.last_sent = sent
         if self.free is None:
             return 0
-        in_flight = sent - (self.received - self.base)
+        in_flight = (sent - self.sent_at_base) - (self.received - self.base)
         return max(0, self.free - in_flight)
 
 
@@ -219,10 +208,6 @@ def main():
     ap.add_argument("--highpass", type=float, default=0,
                     help="extra PC-side high-pass in Hz, 24 dB/oct (0 = off, default: the TAS DSP already does it)")
     ap.add_argument("--no-limit", action="store_true", help="disable the anti-clipping limiter")
-    ap.add_argument("--bass", type=float, default=3.0,
-                    help="virtual bass: Calf Bass Enhancer amount (0 = off, 3 default, up to ~8)")
-    ap.add_argument("--bass-cutoff", type=float, default=150.0,
-                    help="virtual bass: bass below this gets harmonics, and is then removed (Hz, max 250)")
     ap.add_argument("--tone", type=float, help="send a sine at this frequency instead of a file (no filters)")
     ap.add_argument("--seconds", type=float, default=5.0, help="length of --tone")
     args = ap.parse_args()
@@ -230,8 +215,7 @@ def main():
     if args.tone:
         audio = tone(args.tone, args.seconds, args.rate, args.volume, args.format)
     elif args.file:
-        audio = decode(args.file, args.rate, args.volume, args.format, args.highpass, not args.no_limit,
-                       args.bass, args.bass_cutoff)
+        audio = decode(args.file, args.rate, args.volume, args.format, args.highpass, not args.no_limit)
     else:
         ap.error("give a file or --tone")
 
@@ -250,6 +234,7 @@ def main():
 
     db, muted = args.db, False
     pending = bytearray(volume_command(db, muted) if commands else b"")
+    restarts_seen = 0
     pos = 0   # audio bytes sent
     sent = 0  # all bytes sent (audio + commands), for the flow control
     start = None
@@ -257,6 +242,9 @@ def main():
     try:
         while pos < total:
             board.poll()
+            if board.restarts != restarts_seen and commands:
+                restarts_seen = board.restarts
+                pending = bytearray(volume_command(db, muted))  # the board came back at its default volume
             for key in keys.read():
                 if key == "q":
                     raise KeyboardInterrupt
@@ -274,13 +262,13 @@ def main():
                 print(f"# asking {'mute' if muted else f'{db:+.1f} dB'}", flush=True)
             room = board.allowed(sent)
             if pending and room >= len(pending):
-                board.ser.write(pending)
+                board.write(pending)
                 sent += len(pending)
                 room -= len(pending)
                 pending.clear()
             n = min(room, CHUNK, total - pos)
             if n > 0:
-                board.ser.write(audio[pos:pos + n])
+                board.write(audio[pos:pos + n])
                 pos += n
                 sent += n
                 if start is None:

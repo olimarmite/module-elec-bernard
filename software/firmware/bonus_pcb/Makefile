@@ -5,7 +5,7 @@ MMCU=atmega1284p
 PROGRAMMER=urclock # urclock for atmega1284p with MightyCore bootloader (Urboot)
 
 UPLOAD_BAUDS=115200
-UPLOAD_DEVICE=/dev/ttyUSB5
+UPLOAD_DEVICE=/dev/ttyUSB0
 
 I2S_UBRR=5 # 5 -> fs 41.667kHz (works). 6 -> 35.714kHz: needs FS_MODE=6
 # Speaker profile: power cap (analog gain + loudest digital volume) and DSP high-pass, all in the TAS.
@@ -15,29 +15,56 @@ I2S_UBRR=5 # 5 -> fs 41.667kHz (works). 6 -> 35.714kHz: needs FS_MODE=6
 # power even as a full scale square wave (worst case, hard clipped music). The TAS analog gain
 # (0 = 29.5V peak at full scale, 0.5dB steps, max -15.5dB) does it, the digital volume does the rest.
 #   small3w: 4 ohm / 3W test speaker
-#   nd91:    Dayton ND91-4, 4 ohm / 30W RMS, Fs 74Hz, Xmax 4.6mm, 85.6dB @2.83V/1m.
-#            High-pass 60Hz 2nd order: computed from its Thiele-Small parameters (Re 4.3, Bl 4.59,
-#            Mms 4.8g, Cms 0.96mm/N, Qms 4.24), free air, full scale sine at max volume at PVDD 10V
-#            (9.88Vpk): worst cone excursion 3.57mm = 78% of Xmax (80Hz: 2.74mm = 60%).
-#            Do not go lower in free air (50Hz: 90%). Without filter: 8.8mm at 20Hz.
-# Check what a profile gives with: make profile SPEAKER=... PVDD=...
+#   nd91:    Dayton ND91-4, 4 ohm / 30W RMS, Thiele-Small from its DATS measurement (Fs 74Hz, Xmax 4.6mm).
+#            ENCLOSURE=revd (default): sealed "stade" box rev D, 0.629 L net, fc 128Hz Qtc 0.71
+#              (../../freecad/enceinte_enclosure/design/revD). Fixed EQ: high-pass 35Hz, Linkwitz
+#              128Hz Q0.709 -> 70Hz Q0.707 (+8.7dB max), low-pass 17kHz: F3 71Hz. A 100Hz bass shelf
+#              follows the volume (cut when loud, up to +4dB when quiet) to keep the cone < 80% Xmax.
+#              With stuffing the box looks bigger: lower LT_F0 a bit (about 122Hz).
+#            ENCLOSURE=free: free air, high-pass 60Hz, 150Hz shelf up to +8dB (the 2026-10-04 tuning).
+# Check what a profile gives with: make profile SPEAKER=... PVDD=... (the dsp: line)
 SPEAKER=nd91
+ENCLOSURE=revd
 PVDD=10 # volts on J4
 ifeq ($(strip $(SPEAKER)),nd91)
 SPK_OHMS=4
 SPK_WATTS=30
-# Thiele-Small (Dayton datasheet), for the loudness table: Re, Le, Bl, Mms, Cms, Qms, Xmax (SI units)
-SPK_TS=--re 4.3 --le 0.83e-3 --bl 4.59 --mms 4.8e-3 --cms 0.96e-3 --qms 4.24 --xmax 4.6e-3
-HPF_HZ=60 # see above
+# Thiele-Small (DATS measurement), SI units
+SPK_TS=--re 4.28 --le 0.832e-3 --bl 4.59 --mms 4.8e-3 --cms 0.96e-3 --qms 4.24 --xmax 4.6e-3 --sd 30.4e-4
+ifeq ($(strip $(ENCLOSURE)),revd)
+BOX_L=0.629
+HPF_HZ=35
 HPF_ORDER=2
-LPF_HZ=17000 # top of its usable range (65Hz - 17kHz)
+LT_F0=128.1
+LT_Q0=0.709
+LT_FP=70
+LT_QP=0.707
+LPF_HZ=17000
+SHELF_HZ=100
+SHELF_MIN_DB=-12
+SHELF_MAX_DB=4
+else
+BOX_L=0
+HPF_HZ=60
+HPF_ORDER=2
+LT_F0=0
+LPF_HZ=17000
+SHELF_HZ=150
+SHELF_MIN_DB=0
+SHELF_MAX_DB=8
+endif
 else
 SPK_OHMS=4
 SPK_WATTS=3
 SPK_TS=
+BOX_L=0
 HPF_HZ=150
 HPF_ORDER=4
+LT_F0=0
 LPF_HZ=0
+SHELF_HZ=150
+SHELF_MIN_DB=0
+SHELF_MAX_DB=0
 endif
 
 # cap in 0.5dB steps below 29.5V: ceil(40 * log10(29.5 / full_scale))
@@ -47,11 +74,8 @@ CAP_STEPS=$(shell awk 'BEGIN { fs = sqrt($(strip $(SPK_WATTS)) * $(strip $(SPK_O
 AGAIN=$(shell awk 'BEGIN { n = $(CAP_STEPS); printf "0x%02X", (n > 31 ? 31 : n) }')
 VOLUME_LOUDEST=$(shell awk 'BEGIN { n = $(CAP_STEPS); printf "0x%02X", 48 + (n > 31 ? n - 31 : 0) }')
 
-# ND91-4 without high-pass (flat EQ test, HPF_HZ=0): bass excursion is then only limited by the
-# volume. At PVDD 10V, -8dB keeps a full scale 20Hz sine at 3.5mm (76% of Xmax), 0dB would be 8.8mm.
-ifeq ($(strip $(SPEAKER))$(strip $(HPF_HZ)),nd910)
-VOLUME_LOUDEST=0x40
-endif
+# Without high-pass (HPF_HZ=0) the generator still keeps the cone safe: bass cut first, then a
+# volume cap (DSP_VOLUME_LOUDEST in the generated header) if the cut is not enough.
 
 SOURCE=stream # stream = audio from the PC (tools/stream.py), tone = test tone
 STREAM_FORMAT=ulaw # ulaw = 8-bit mu-law (500kbaud ok), s16 = 16-bit raw (needs UART_BAUD=1000000, not a CP2102)
@@ -59,7 +83,7 @@ UART_BAUD=500000 # console + stream. Bootloader flashing stays at UPLOAD_BAUDS
 TONE_HZ=440 # test tone (SOURCE=tone), 0 = silence
 FS_MODE=0 # TAS rate detection: 0 auto, else forced (6 = 32k, 8 = 44.1k, 9 = 48k). UBRR 6 + FS_MODE 6 plays
 SWEEP=0 # 1 = 100Hz..8kHz, 2s per step (ignores TONE_HZ)
-VOLUME=0x40 # DIG_VOL raw at boot: 0x30 = 0dB, 0.5dB per step (0x40 = -8dB), never louder than the profile cap (build error), see make profile
+VOLUME=0x40 # DIG_VOL raw at boot: 0x30 = 0dB, 0.5dB per step (0x40 = -8dB), never louder than the profile cap (build error), see make profile. Not tracked by make: make re after a change
 
 #--------
 
@@ -86,16 +110,13 @@ SRCS+=./srcs/i2s/i2s.c
 SRCS+=./srcs/i2s/i2s_probe.c
 SRCS+=./srcs/tone/tone.c
 SRCS+=./srcs/stream/stream.c
+SRCS+=./srcs/sd/sd.c
+SRCS+=./srcs/player/player.c
 
 
 ARTIFACTS_DIR=$(BUILD_DIR)artifacts/
 GEN_DIR=$(BUILD_DIR)gen/
-LOUDNESS_H=$(GEN_DIR)loudness.h
-
-# Loudness: bass shelf (corner LOUDNESS_HZ) whose gain follows the volume, up to LOUDNESS_DB,
-# keeping the cone under 80% of Xmax. Table computed at build time from the speaker profile.
-LOUDNESS_HZ=150
-LOUDNESS_DB=8
+DSP_H=$(GEN_DIR)dsp_gen.h
 NAME_BIN=$(ARTIFACTS_DIR)main.bin
 
 #--------
@@ -109,7 +130,7 @@ CPPFLAGS += -D F_CPU=$(CPU_FREQUENCY)UL
 CPPFLAGS += -D I2S_UBRR=$(I2S_UBRR)
 CPPFLAGS += -D STREAM_ULAW=$(if $(filter ulaw,$(strip $(STREAM_FORMAT))),1,0)
 CPPFLAGS += -D AUDIO_STREAM=$(if $(filter stream,$(strip $(SOURCE))),1,0) -D UART_BAUD=$(strip $(UART_BAUD))UL
-CPPFLAGS += -D TAS_AGAIN_INIT=$(strip $(AGAIN)) -D TAS_VOLUME_LOUDEST=$(strip $(VOLUME_LOUDEST)) -D TAS_HPF_HZ=$(strip $(HPF_HZ)) -D TAS_HPF_ORDER=$(strip $(HPF_ORDER)) -D TAS_LPF_HZ=$(strip $(LPF_HZ))
+CPPFLAGS += -D TAS_AGAIN_INIT=$(strip $(AGAIN)) -D TAS_VOLUME_LOUDEST=$(strip $(VOLUME_LOUDEST))
 CPPFLAGS += -D TONE_HZ=$(TONE_HZ) -D TAS_VOLUME_INIT=$(VOLUME) -D SWEEP=$(SWEEP) -D TAS_FS_MODE=$(FS_MODE)
 
 NAME_HEX=$(NAME_BIN:%.bin=%.hex)
@@ -117,16 +138,19 @@ OBJS=$(SRCS:$(SRCS_DIR)%.c=$(OBJ_DIR)%.o)
 
 all: hex size
 
+# All the DSP coefficients (fixed EQ + volume-following bass shelf), from the speaker profile.
 # Always regenerated (cheap): it depends on Makefile variables, not on files
-$(LOUDNESS_H): FORCE
+$(DSP_H): FORCE
 	$(MKDIR) $(@D)
-	python3 tools/gen_loudness.py --out $@.tmp --rate $(shell awk 'BEGIN { printf "%.4f", $(CPU_FREQUENCY) / (64 * ($(strip $(I2S_UBRR)) + 1)) }') \
+	uv run -q --script tools/gen_dsp.py --out $@.tmp --rate $(shell awk 'BEGIN { printf "%.4f", $(CPU_FREQUENCY) / (64 * ($(strip $(I2S_UBRR)) + 1)) }') \
 		--fs-vpk $(shell awk 'BEGIN { n = $(CAP_STEPS); if (n > 31) n = 31; printf "%.4f", 29.5 * 10 ^ (-n / 40) }') \
-		--hpf $(strip $(HPF_HZ)) --hpf-order $(strip $(HPF_ORDER)) --lpf $(strip $(LPF_HZ)) \
-		--shelf $(strip $(LOUDNESS_HZ)) --max-db $(strip $(LOUDNESS_DB)) $(SPK_TS)
+		--hpf $(strip $(HPF_HZ)) --hpf-order $(strip $(HPF_ORDER)) --lpf $(strip $(LPF_HZ)) --vb $(strip $(BOX_L)) \
+		$(if $(filter-out 0,$(strip $(LT_F0))),--lt $(strip $(LT_F0)) $(strip $(LT_Q0)) $(strip $(LT_FP)) $(strip $(LT_QP))) \
+		--shelf $(strip $(SHELF_HZ)) --min-db $(strip $(SHELF_MIN_DB)) --max-db $(strip $(SHELF_MAX_DB)) $(SPK_TS)
+	mv $@.tmp.expect $@.expect
 	cmp -s $@.tmp $@ && rm $@.tmp || mv $@.tmp $@
 
-$(OBJ_DIR)%.o: $(SRCS_DIR)%.c | $(LOUDNESS_H)
+$(OBJ_DIR)%.o: $(SRCS_DIR)%.c | $(DSP_H)
 	$(MKDIR) $(@D)
 	$(CC) -c $(CFLAGS) $(CPPFLAGS) -o $@ $<
 
@@ -165,28 +189,38 @@ $(SIM_BIN): sim/tas_sim.c
 
 sim: $(SIM_BIN)
 	$(MAKE) BUILD_DIR=build/sim-tone/ SOURCE=tone hex
-	HPF_HZ=$(strip $(HPF_HZ)) HPF_ORDER=$(strip $(HPF_ORDER)) LPF_HZ=$(strip $(LPF_HZ)) AGAIN=$(strip $(AGAIN)) \
-		LOUDNESS_DB_EXPECT=$$(python3 sim/loudness_expect.py build/sim-tone/gen/loudness.h $(strip $(VOLUME))) \
-		$(SIM_BIN) build/sim-tone/artifacts/main.bin $(SIM_SECONDS)
-	python3 sim/probe_model.py
+	DSP_EXPECT=build/sim-tone/gen/dsp_gen.h.expect AGAIN=$(strip $(AGAIN)) \
+		VOLUME=$(strip $(VOLUME)) $(SIM_BIN) build/sim-tone/artifacts/main.bin $(SIM_SECONDS)
+	uv run -q --script sim/probe_model.py
 
 # PVDD cut at 30% and restored at 60% of a 40s simulated run (~1 min)
 sim-pvdd: $(SIM_BIN)
 	$(MAKE) BUILD_DIR=build/sim-tone/ SOURCE=tone hex
-	AGAIN=$(AGAIN) $(SIM_BIN) build/sim-tone/artifacts/main.bin 40 pvdd-cut
+	DSP_EXPECT=build/sim-tone/gen/dsp_gen.h.expect AGAIN=$(AGAIN) VOLUME=$(strip $(VOLUME)) $(SIM_BIN) build/sim-tone/artifacts/main.bin 40 pvdd-cut
 
 # DC fault injected on the speaker output at 30% of a 25s run: must latch off, never re-armed
 sim-fault: $(SIM_BIN)
 	$(MAKE) BUILD_DIR=build/sim-tone/ SOURCE=tone hex
-	AGAIN=$(AGAIN) $(SIM_BIN) build/sim-tone/artifacts/main.bin 25 dc-fault
+	DSP_EXPECT=build/sim-tone/gen/dsp_gen.h.expect AGAIN=$(AGAIN) VOLUME=$(strip $(VOLUME)) $(SIM_BIN) build/sim-tone/artifacts/main.bin 25 dc-fault
 
 # The bench plays the PC: sends a sample pattern over UART0 RX on the board's flow messages.
 # Both formats: mu-law @500kbaud (default) and s16 @1Mbaud.
 sim-stream: $(SIM_BIN)
 	$(MAKE) BUILD_DIR=build/sim-stream/ SOURCE=stream STREAM_FORMAT=ulaw UART_BAUD=500000 hex
-	VOLUME_LOUDEST=$(VOLUME_LOUDEST) AGAIN=$(AGAIN) $(SIM_BIN) build/sim-stream/artifacts/main.bin 12 stream
+	DSP_EXPECT=build/sim-stream/gen/dsp_gen.h.expect VOLUME_LOUDEST=$(VOLUME_LOUDEST) AGAIN=$(AGAIN) \
+		VOLUME=$(strip $(VOLUME)) $(SIM_BIN) build/sim-stream/artifacts/main.bin 12 stream
 	$(MAKE) BUILD_DIR=build/sim-stream-s16/ SOURCE=stream STREAM_FORMAT=s16 UART_BAUD=1000000 hex
-	AGAIN=$(AGAIN) $(SIM_BIN) build/sim-stream-s16/artifacts/main.bin 12 stream-s16
+	AGAIN=$(AGAIN) VOLUME=$(strip $(VOLUME)) $(SIM_BIN) build/sim-stream-s16/artifacts/main.bin 12 stream-s16
+
+# Fake SD card with a 3-track playlist (one with a wrong rate): gapless, sample exact, skip key, PC takeover
+sim-sd: $(SIM_BIN)
+	$(MAKE) BUILD_DIR=build/sim-stream/ SOURCE=stream STREAM_FORMAT=ulaw UART_BAUD=500000 hex
+	DSP_EXPECT=build/sim-stream/gen/dsp_gen.h.expect AGAIN=$(AGAIN) VOLUME=$(strip $(VOLUME)) $(SIM_BIN) build/sim-stream/artifacts/main.bin 5 sd
+
+# Same firmware on an image made by tools/sdcard.py: make sim-sd-image SD_IMAGE=card.img
+sim-sd-image: $(SIM_BIN)
+	$(MAKE) BUILD_DIR=build/sim-stream/ SOURCE=stream STREAM_FORMAT=ulaw UART_BAUD=500000 hex
+	SD_IMAGE=$(SD_IMAGE) AGAIN=$(AGAIN) VOLUME=$(strip $(VOLUME)) $(SIM_BIN) build/sim-stream/artifacts/main.bin 2 sd
 
 clean:
 	$(RM) $(BUILD_DIR) $(NAME_HEX) $(NAME_BIN)
@@ -200,7 +234,7 @@ flash: $(NAME_HEX)
 
 FORCE:
 
-.PHONY: all re clean hex size disasm profile flash FORCE sim sim-pvdd sim-stream sim-fault
+.PHONY: all re clean hex size disasm profile flash FORCE sim sim-pvdd sim-stream sim-fault sim-sd sim-sd-image
 
 -include $(OBJS:.o=.d)
 

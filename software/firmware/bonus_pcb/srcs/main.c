@@ -5,8 +5,10 @@
 #include "i2c.h"
 #include "i2s.h"
 #include "i2s_probe.h"
+#include "player.h"
 #include "tas5805m.h"
 #include "tas5805m_regs.h"
+#include "sd.h"
 #include "stream.h"
 #include "tone.h"
 #include "uart.h"
@@ -29,10 +31,10 @@ static const uint16_t sweep_hz[] = { 100, 200, 440, 1000, 2000, 4000, 8000 };
 
 static void print_err(const char *label, i2c_error_t err) {
   uart_print(label);
-  uart_print(err == I2C_ERROR_OK ? " -> OK\r\n" : " -> I2C error 0x");
+  uart_print_P(err == I2C_ERROR_OK ? PSTR(" -> OK\r\n") : PSTR(" -> I2C error 0x"));
   if (err != I2C_ERROR_OK) {
     uart_print_hex8((uint8_t)err);
-    uart_print("\r\n");
+    uart_print_P(PSTR("\r\n"));
   }
 }
 
@@ -40,24 +42,32 @@ static uint8_t print_reg(const char *label, uint8_t reg) {
   uint8_t value = 0;
   i2c_error_t err = tas5805m_read_reg(reg, &value);
 
-  uart_print("  ");
+  uart_print_P(PSTR("  "));
   uart_print(label);
-  uart_print(" (0x");
+  uart_print_P(PSTR(" (0x"));
   uart_print_hex8(reg);
-  uart_print(") = ");
+  uart_print_P(PSTR(") = "));
   if (err == I2C_ERROR_OK) {
-    uart_print("0x");
+    uart_print_P(PSTR("0x"));
     uart_print_hex8(value);
   } else {
-    uart_print("read error 0x");
+    uart_print_P(PSTR("read error 0x"));
     uart_print_hex8((uint8_t)err);
   }
-  uart_print("\r\n");
+  uart_print_P(PSTR("\r\n"));
   return value;
 }
 
+// Signed half-dB value as "+4.5dB" (blocking, boot log)
+static void print_half_db(int16_t half_db) {
+  uint16_t mag = (uint16_t)(half_db < 0 ? -half_db : half_db);
+  uart_print_P(half_db < 0 ? PSTR("-") : PSTR("+"));
+  uart_print_udec(mag / 2);
+  uart_print_P(mag & 1 ? PSTR(".5dB") : PSTR(".0dB"));
+}
+
 static void print_clock_status(void) {
-  uart_print("\r\n--- clock / state ---\r\n");
+  uart_print_P(PSTR("\r\n--- clock / state ---\r\n"));
   uint8_t fs_mon = print_reg("FS_MON       ", TAS5805M_REG_FS_MON);
   uint8_t bck_mon = print_reg("BCK_MON      ", TAS5805M_REG_BCK_MON);
   uint8_t clkdet = print_reg("CLKDET_STATUS", TAS5805M_REG_CLKDET_STATUS);
@@ -65,64 +75,94 @@ static void print_clock_status(void) {
   print_reg("DIG_VOL_CTRL ", TAS5805M_REG_DIG_VOL_CTRL); // 0x30 = 0dB, +0.5dB quieter per step
   print_reg("AGAIN        ", TAS5805M_REG_AGAIN);
   print_reg("SIG_CH_CTRL  ", TAS5805M_REG_SIG_CH_CTRL); // 0x00 = auto detect
-  uart_print("  DSP high-pass ");
+  uart_print_P(PSTR("  DSP: box "));
+  uart_print_udec(tas5805m_box_ml());
+  uart_print_P(PSTR(" mL (0 = free air), high-pass "));
   uart_print_udec(tas5805m_highpass_hz());
-  uart_print(" Hz, order ");
+  uart_print_P(PSTR(" Hz order "));
   uart_print_udec(tas5805m_highpass_order());
-  uart_print(", low-pass ");
+  uart_print_P(PSTR(", Linkwitz to "));
+  uart_print_udec(tas5805m_linkwitz_hz());
+  uart_print_P(PSTR(" Hz, low-pass "));
   uart_print_udec(tas5805m_lowpass_hz());
-  uart_print(" Hz order 2 (0 Hz = off)\r\n  loudness bass shelf +");
-  uart_print_udec(tas5805m_loudness_x2() / 2);
-  uart_print(tas5805m_loudness_x2() & 1 ? ".5" : ".0");
-  uart_print(" dB at this volume\r\n");
+  uart_print_P(PSTR(" Hz (0 = off)\r\n  bass shelf "));
+  print_half_db(tas5805m_loudness_x2());
+  uart_print_P(PSTR(" at this volume\r\n"));
 
-  uart_print("  BCK per frame = ");
+  uart_print_P(PSTR("  BCK per frame = "));
   uart_print_dec((int16_t)((((uint16_t)fs_mon & 0x30) << 4) | bck_mon));
-  uart_print(" (expect 32), fs code = 0x");
+  uart_print_P(PSTR(" (expect 32), fs code = 0x"));
   uart_print_hex8(fs_mon & TAS5805M_FS_MON_FS_MASK);
-  uart_print(" (0 = fs error, 6 = 32k, 9 = 48k)\r\n");
-  uart_print((clkdet & TAS5805M_CLKDET_PLL_LOCKED) ? "  PLL locked" : "  PLL NOT locked");
-  if (clkdet & TAS5805M_CLKDET_FS_ERR) uart_print(", fs error");
-  if (clkdet & TAS5805M_CLKDET_BCK_INVALID) uart_print(", BCK invalid");
-  if (clkdet & TAS5805M_CLKDET_BCK_MISSING) uart_print(", BCK missing");
-  uart_print("\r\n");
+  uart_print_P(PSTR(" (0 = fs error, 6 = 32k, 9 = 48k)\r\n"));
+  uart_print_P((clkdet & TAS5805M_CLKDET_PLL_LOCKED) ? PSTR("  PLL locked") : PSTR("  PLL NOT locked"));
+  if (clkdet & TAS5805M_CLKDET_FS_ERR) uart_print_P(PSTR(", fs error"));
+  if (clkdet & TAS5805M_CLKDET_BCK_INVALID) uart_print_P(PSTR(", BCK invalid"));
+  if (clkdet & TAS5805M_CLKDET_BCK_MISSING) uart_print_P(PSTR(", BCK missing"));
+  uart_print_P(PSTR("\r\n"));
+}
+
+// Reads the 4 EQ biquads back from the DSP and compares them with what was written
+static void print_dsp_check(void) {
+  uart_print_P(PSTR("\r\n--- DSP readback (filters + cone protection) ---\r\n"));
+  uint8_t all_ok = 1;
+  for (uint8_t i = 0; i < 4; i++) {
+    uint8_t diff = 0;
+    i2c_error_t err = tas5805m_verify_biquad(i, &diff, 0);
+    uart_print_P(PSTR("  BQ"));
+    uart_print_udec(i + 1);
+    uart_print_P(i < 3 ? PSTR(" (fixed EQ)   ") : PSTR(" (bass shelf) "));
+    if (err != I2C_ERROR_OK) {
+      uart_print_P(PSTR("read error 0x"));
+      uart_print_hex8((uint8_t)err);
+      all_ok = 0;
+    } else if (diff) {
+      uart_print_P(PSTR("MISMATCH, "));
+      uart_print_udec(diff);
+      uart_print_P(PSTR(" bytes differ"));
+      all_ok = 0;
+    } else {
+      uart_print_P(PSTR("ok, 20/20 bytes match"));
+    }
+    uart_print_P(PSTR("\r\n"));
+  }
+  uart_print_P(all_ok ? PSTR("  -> DSP verified\r\n") : PSTR("  -> DSP CHECK FAILED\r\n"));
 }
 
 static void print_faults(void) {
   tas5805m_faults_t faults;
   i2c_error_t err = tas5805m_read_faults(&faults);
 
-  uart_print("\r\n--- faults ---\r\n");
+  uart_print_P(PSTR("\r\n--- faults ---\r\n"));
   if (err != I2C_ERROR_OK) {
     print_err("read faults", err);
     return;
   }
-  uart_print("  CHAN 0x");
+  uart_print_P(PSTR("  CHAN 0x"));
   uart_print_hex8(faults.chan_fault);
-  uart_print("  GLOBAL1 0x");
+  uart_print_P(PSTR("  GLOBAL1 0x"));
   uart_print_hex8(faults.global_fault1);
-  uart_print("  GLOBAL2 0x");
+  uart_print_P(PSTR("  GLOBAL2 0x"));
   uart_print_hex8(faults.global_fault2);
-  uart_print("  OT_WARN 0x");
+  uart_print_P(PSTR("  OT_WARN 0x"));
   uart_print_hex8(faults.ot_warning);
-  uart_print(tas5805m_fault_present(&faults) ? "  -> FAULT\r\n" : "  -> clean\r\n");
-  if (faults.global_fault1 & TAS5805M_FAULT1_CLK) uart_print("  clock fault\r\n");
-  if (faults.global_fault1 & TAS5805M_FAULT1_PVDD_UV) uart_print("  PVDD undervoltage\r\n");
-  if (faults.global_fault1 & TAS5805M_FAULT1_PVDD_OV) uart_print("  PVDD overvoltage\r\n");
+  uart_print_P(tas5805m_fault_present(&faults) ? PSTR("  -> FAULT\r\n") : PSTR("  -> clean\r\n"));
+  if (faults.global_fault1 & TAS5805M_FAULT1_CLK) uart_print_P(PSTR("  clock fault\r\n"));
+  if (faults.global_fault1 & TAS5805M_FAULT1_PVDD_UV) uart_print_P(PSTR("  PVDD undervoltage\r\n"));
+  if (faults.global_fault1 & TAS5805M_FAULT1_PVDD_OV) uart_print_P(PSTR("  PVDD overvoltage\r\n"));
 }
 
 static void calibrate_i2s(void) {
-  uart_print("\r\n--- I2S LRCLK alignment (software probe) ---\r\n");
+  uart_print_P(PSTR("\r\n--- I2S LRCLK alignment (software probe) ---\r\n"));
   int16_t error = i2s_probe_calibrate();
   if (error == I2S_PROBE_ERROR_NO_DATA) {
-    uart_print("  no SDIN activity seen on PD3, USART1 not running?\r\n");
+    uart_print_P(PSTR("  no SDIN activity seen on PD3, USART1 not running?\r\n"));
     return;
   }
-  uart_print("  LRCLK edge vs left MSB: ");
+  uart_print_P(PSTR("  LRCLK edge vs left MSB: "));
   uart_print_dec(error);
-  uart_print(" cycles (tolerance +-");
+  uart_print_P(PSTR(" cycles (tolerance +-"));
   uart_print_dec(I2S_BIT_CYCLES / 2);
-  uart_print(")\r\n");
+  uart_print_P(PSTR(")\r\n"));
   i2s_probe_measure(); // fresh capture to show
   i2s_probe_print();
 }
@@ -142,9 +182,9 @@ static i2c_error_t amp_recover(void) {
 
 static void queue_err(const char *label, i2c_error_t err) {
   uart_queue(label);
-  uart_queue(" -> 0x");
+  uart_queue_P(PSTR(" -> 0x"));
   uart_queue_hex8((uint8_t)err);
-  uart_queue("\r\n");
+  uart_queue_P(PSTR("\r\n"));
 }
 
 /* Set on an over-current / DC / over-temperature fault: something is wrong
@@ -164,11 +204,11 @@ static void handle_fault(uint8_t *fault1) {
   if (chan || (fault2 & TAS5805M_FAULT2_OTSD)) {
     speaker_fault = 1;
     tas5805m_write_reg(TAS5805M_REG_DEVICE_CTRL_2, TAS5805M_STATE_HIZ); // keep it off
-    uart_queue("SPEAKER FAULT chan=0x");
+    uart_queue_P(PSTR("SPEAKER FAULT chan=0x"));
     uart_queue_hex8(chan);
-    uart_queue(" fault2=0x");
+    uart_queue_P(PSTR(" fault2=0x"));
     uart_queue_hex8(fault2);
-    uart_queue(": output off, check wiring/speaker, reset to retry\r\n");
+    uart_queue_P(PSTR(": output off, check wiring/speaker, reset to retry\r\n"));
     return;
   }
   tas5805m_clear_faults();
@@ -191,7 +231,7 @@ static uint8_t amp_watchdog(uint8_t *amp_up, uint8_t *state, uint8_t *fault1) {
     if (tas5805m_probe() != I2C_ERROR_OK) {
       return 0;
     }
-    uart_queue("amp answers again, re-init\r\n");
+    uart_queue_P(PSTR("amp answers again, re-init\r\n"));
     i2c_error_t err = amp_recover();
     queue_err("re-init", err);
     *amp_up = (err == I2C_ERROR_OK);
@@ -209,9 +249,9 @@ static uint8_t amp_watchdog(uint8_t *amp_up, uint8_t *state, uint8_t *fault1) {
     return 1;
   }
   if ((ctrl2 & (TAS5805M_STATE_MASK | TAS5805M_DIS_DSP_BIT)) != TAS5805M_STATE_PLAY) {
-    uart_queue("amp registers reset (ctrl2=0x");
+    uart_queue_P(PSTR("amp registers reset (ctrl2=0x"));
     uart_queue_hex8(ctrl2);
-    uart_queue("), re-init\r\n");
+    uart_queue_P(PSTR("), re-init\r\n"));
     err = amp_recover();
     queue_err("re-init", err);
     *amp_up = (err == I2C_ERROR_OK);
@@ -225,10 +265,18 @@ static uint8_t amp_watchdog(uint8_t *amp_up, uint8_t *state, uint8_t *fault1) {
   return 0;
 }
 
+/* With AUDIO_STREAM the board plays the SD card when it holds a playlist
+ * (tools/sdcard.py), else the PC stream. A PC stream starting while the
+ * SD plays takes over; 3 s after it stops the SD card plays again. */
+typedef enum { SOURCE_PC, SOURCE_SD } source_t;
+static source_t source = SOURCE_PC;
+
 static int16_t next_sample(void) {
   int16_t sample = 0;
 
-  if (AUDIO_STREAM) {
+  if (AUDIO_STREAM && source == SOURCE_SD) {
+    player_next(&sample); // stays 0 while paused or between tracks
+  } else if (AUDIO_STREAM) {
     stream_next(&sample); // stays 0 while prebuffering or starved
   } else {
     sample = tone_next();
@@ -240,50 +288,172 @@ static int16_t next_sample(void) {
  * again right after anything slow (I2C, amp recovery), before the next
  * slow step: the ring only holds ~1.5ms. Returns the frames written. */
 static uint8_t produce(void) {
-  uint8_t todo = i2s_free_frames();
-  uint8_t done = todo;
+  uint8_t done = 0;
+  uint8_t todo;
 
-  while (todo--) {
-    int16_t sample = next_sample();
-    i2s_write_frame(sample, sample); // mono: PBTL only reads the left slot
+  // re-check after each batch: the ISR keeps eating while we fill, leave the ring really full
+  while ((todo = i2s_free_frames()) != 0) {
+    done += todo;
+    if (AUDIO_STREAM && source == SOURCE_SD) {
+      todo -= player_produce(todo); // bulk copy, silence for what the card has not delivered
+    }
+    while (todo--) {
+      int16_t sample = next_sample();
+      i2s_write_frame(sample, sample); // mono: PBTL only reads the left slot
+    }
   }
   return done;
 }
 
+// Signed half-dB value as "+4.5dB"
+static void queue_half_db(int16_t half_db) {
+  uint16_t mag = (uint16_t)(half_db < 0 ? -half_db : half_db);
+  uart_queue_P(half_db < 0 ? PSTR("-") : PSTR("+"));
+  uart_queue_udec(mag / 2);
+  uart_queue_P(mag & 1 ? PSTR(".5dB") : PSTR(".0dB"));
+}
+
 // "volume -8.5dB" (raw 0x30 = 0dB, 0.5dB per step, 0xFF = mute)
 static void queue_volume(uint8_t raw) {
-  uart_queue("volume ");
+  uart_queue_P(PSTR("volume "));
   if (raw == TAS5805M_VOLUME_MUTE) {
-    uart_queue("mute\r\n");
+    uart_queue_P(PSTR("mute\r\n"));
     return;
   }
-  int16_t half_db = (int16_t)TAS5805M_VOLUME_0DB - raw;
-  uint16_t mag = (uint16_t)(half_db < 0 ? -half_db : half_db);
-  uint8_t bass = tas5805m_loudness_x2();
-  uart_queue(half_db < 0 ? "-" : "+");
-  uart_queue_udec(mag / 2);
-  uart_queue(mag & 1 ? ".5dB" : ".0dB");
-  uart_queue(", loudness bass +");
-  uart_queue_udec(bass / 2);
-  uart_queue(bass & 1 ? ".5dB\r\n" : ".0dB\r\n");
+  queue_half_db((int16_t)TAS5805M_VOLUME_0DB - raw);
+  uart_queue_P(PSTR(", bass shelf "));
+  queue_half_db(tas5805m_loudness_x2());
+  uart_queue_P(PSTR("\r\n"));
 }
 
 static void produce_idle(void) {
   produce();
 }
 
-/* Volume command from the PC stream. With the loudness biquad it is several
- * I2C transactions (~2ms in all at 400kHz, the ring holds 1.5ms): the ring
- * is topped up between them. */
-static void apply_volume(uint8_t amp_up) {
-  int16_t v = stream_take_volume();
-  if (v < 0) {
-    return;
-  }
+/* Bass shelf + volume writes, then the shelf is read back from the DSP.
+ * Several I2C transactions (~3ms in all at 400kHz, the ring holds 1.5ms):
+ * the ring is topped up between them. */
+static void set_volume(uint8_t v, uint8_t amp_up) {
+  uint8_t diff = 0;
+  i2c_error_t err = I2C_ERROR_OK;
   if (amp_up) {
     tas5805m_set_volume((uint8_t)v, produce_idle); // clamped to the speaker cap
+    err = tas5805m_verify_biquad(3, &diff, produce_idle); // read the cone protection back from the DSP
   }
   queue_volume(tas5805m_volume());
+  if (amp_up) {
+    if (err != I2C_ERROR_OK) {
+      queue_err("  bass shelf readback", err);
+    } else {
+      uart_queue_P(diff ? PSTR("  bass shelf readback MISMATCH\r\n") : PSTR("  bass shelf readback ok\r\n"));
+    }
+  }
+}
+
+// Volume command from the PC stream
+static void apply_volume(uint8_t amp_up) {
+  int16_t v = stream_take_volume();
+  if (v >= 0) {
+    set_volume((uint8_t)v, amp_up);
+  }
+}
+
+static void print_keys(void) {
+  uart_queue_P(PSTR("keys: n next, p previous, 1-9 track, space pause, + louder, - quieter, m mute, h help\r\n"));
+}
+
+/* Console keys while the SD card plays (picocom -b 500000 /dev/ttyUSB0).
+ * Volume steps are 1 dB, clamped to the speaker cap by the driver. */
+static void sd_key(uint8_t key, uint8_t amp_up) {
+  static uint8_t before_mute = TAS_VOLUME_INIT;
+  uint8_t v = tas5805m_volume();
+
+  switch (key) {
+  case 'n': player_skip(1); break;
+  case 'p': player_skip(-1); break;
+  case ' ': player_toggle_pause(); break;
+  case '+':
+  case '=': set_volume(v == TAS5805M_VOLUME_MUTE ? before_mute : (uint8_t)(v >= 2 ? v - 2 : 0), amp_up); break;
+  case '-':
+    if (v != TAS5805M_VOLUME_MUTE) {
+      set_volume(v >= 0xFC ? 0xFE : (uint8_t)(v + 2), amp_up);
+    }
+    break;
+  case 'm':
+    if (v == TAS5805M_VOLUME_MUTE) {
+      set_volume(before_mute, amp_up);
+    } else {
+      before_mute = v;
+      set_volume(TAS5805M_VOLUME_MUTE, amp_up);
+    }
+    break;
+  case 'h':
+  case '?': print_keys(); break;
+  default:
+    if (key >= '1' && key <= '9') {
+      player_goto((uint8_t)(key - '1'));
+    }
+    break;
+  }
+}
+
+/* While the SD plays, UART RX bytes are either keys typed in a terminal
+ * (a few bytes, then nothing) or the start of a PC stream (stream.py sends
+ * up to a full buffer at once). >= TAKEOVER_BYTES pending = a stream: it
+ * takes over. Fewer bytes, unchanged for KEY_QUIET_FRAMES = keys. */
+#define TAKEOVER_BYTES   32
+#define KEY_QUIET_FRAMES 400 // ~10 ms
+
+static void sd_console(uint8_t produced, uint8_t amp_up) {
+  static uint16_t last_fill;
+  static uint16_t quiet;
+  uint16_t fill = stream_fill();
+
+  if (fill >= TAKEOVER_BYTES) {
+    player_stop();
+    stream_rearm(); // prebuffer from what already arrived
+    source = SOURCE_PC;
+    uart_queue_P(PSTR("PC stream: SD playback stopped, the PC plays\r\n"));
+    last_fill = 0;
+    quiet = 0;
+    return;
+  }
+  if (fill != last_fill || fill == 0) {
+    last_fill = fill;
+    quiet = 0;
+    return;
+  }
+  quiet += produced;
+  if (quiet < KEY_QUIET_FRAMES) {
+    return;
+  }
+  int16_t key;
+  while ((key = stream_pop_byte()) >= 0) {
+    sd_key((uint8_t)key, amp_up);
+  }
+  last_fill = 0;
+  quiet = 0;
+}
+
+// Once per second: back to the SD card when the PC stream has stopped for 3 s
+static void pc_idle_check(void) {
+  static uint32_t last_received;
+  static uint8_t idle_seconds;
+  uint32_t received = stream_received();
+
+  if (received != last_received || stream_playing()) {
+    last_received = received;
+    idle_seconds = 0;
+    return;
+  }
+  if (++idle_seconds < 3) {
+    return;
+  }
+  idle_seconds = 0;
+  stream_discard();
+  player_restart();
+  source = SOURCE_SD;
+  uart_queue_P(PSTR("no PC stream for 3 s: back to the SD card\r\n"));
 }
 
 /* Keep the ring full, everything else is non-blocking or short. */
@@ -298,11 +468,22 @@ static void audio_loop(uint8_t amp_up) {
   tone_init(tone_hz);
   if (AUDIO_STREAM) {
     stream_init();
+    source = player_count() ? SOURCE_SD : SOURCE_PC;
   }
   i2s_resync(); // the ring idled during boot
+  sd_set_idle(produce_idle); // track changes block a few ms: keep the I2S ring fed
   for (;;) {
-    frames += produce();
-    if (AUDIO_STREAM) {
+    uint8_t produced = produce();
+    frames += produced;
+    if (AUDIO_STREAM && source == SOURCE_SD) {
+      player_service();
+      frames += produce(); // a track change may have taken a while
+      stream_service();    // counts the RX bytes, keeps the flow messages going
+      sd_console(produced, amp_up);
+      if (player_take_starved() && starved < 255) {
+        starved++;
+      }
+    } else if (AUDIO_STREAM) {
       apply_volume(amp_up);
       stream_service();
       if (stream_take_starved() && starved < 255) {
@@ -326,28 +507,46 @@ static void audio_loop(uint8_t amp_up) {
     if (recovered) {
       i2s_take_underrun(); // recovery blocked the producer on purpose
     }
-    uart_queue("t=");
+    uart_queue_P(PSTR("t="));
     uart_queue_hex8(seconds);
-    uart_queue(" underruns=");
+    uart_queue_P(PSTR(" underruns="));
     uart_queue_hex8(underruns);
-    uart_queue(" state=");
+    uart_queue_P(PSTR(" state="));
     uart_queue_hex8(state);
-    uart_queue(" fault1=");
+    uart_queue_P(PSTR(" fault1="));
     uart_queue_hex8(fault1);
-    if (AUDIO_STREAM) {
-      uart_queue(stream_playing() ? " play buf=" : " wait buf=");
-      uart_queue_udec(stream_fill());
-      uart_queue(" starved=");
+    if (AUDIO_STREAM && source == SOURCE_SD) {
+      uint16_t pos = player_seconds();
+      uart_queue_P(player_paused() ? PSTR(" sd PAUSED ") : PSTR(" sd "));
+      uart_queue_udec(player_track() + 1);
+      uart_queue_P(PSTR("/"));
+      uart_queue_udec(player_count());
+      uart_queue_P(PSTR(" "));
+      uart_queue_udec(pos / 60);
+      uart_queue_P(pos % 60 < 10 ? PSTR(":0") : PSTR(":"));
+      uart_queue_udec(pos % 60);
+      uart_queue_P(PSTR(" buf="));
+      uart_queue_udec(player_fill());
+      uart_queue_P(PSTR(" starved="));
       uart_queue_hex8(starved);
       stream_tick();
+    } else if (AUDIO_STREAM) {
+      uart_queue_P(stream_playing() ? PSTR(" pc play buf=") : PSTR(" pc wait buf="));
+      uart_queue_udec(stream_fill());
+      uart_queue_P(PSTR(" starved="));
+      uart_queue_hex8(starved);
+      stream_tick();
+      if (player_count()) {
+        pc_idle_check();
+      }
     } else {
-      uart_queue(" f=");
+      uart_queue_P(PSTR(" f="));
       uart_queue_udec(tone_hz);
     }
     if (speaker_fault) {
-      uart_queue(" SPEAKER FAULT, output off");
+      uart_queue_P(PSTR(" SPEAKER FAULT, output off"));
     }
-    uart_queue(tas5805m_fault_pin_active() ? " FAULT pin LOW\r\n" : " fault pin ok\r\n");
+    uart_queue_P(tas5805m_fault_pin_active() ? PSTR(" FAULT pin LOW\r\n") : PSTR(" fault pin ok\r\n"));
 
     if (SWEEP && seconds % SWEEP_SECONDS == 0) {
       sweep_step = (uint8_t)((sweep_step + 1) % SWEEP_STEPS);
@@ -357,20 +556,90 @@ static void audio_loop(uint8_t amp_up) {
   }
 }
 
+// Read-only SD check: init, identify. Writes nothing to the card.
+static void print_sd_probe(void) {
+  static const char *const types[] = { "none", "SDSC v1", "SDSC v2", "SDHC/SDXC" };
+  static const char *const errors[] = { "ok", "no card (no answer to CMD0: inserted? wiring? 3.3V?)",
+                                        "CMD8 echo wrong", "init timeout (ACMD41)", "command error",
+                                        "data timeout", "data error token" };
+  uint8_t reg[16];
+
+  uart_print_P(PSTR("\r\n--- SD card (read only) ---\r\n"));
+  sd_error_t err = sd_init();
+  if (err != SD_OK) {
+    uart_print_P(PSTR("  init failed: "));
+    uart_print(errors[err]);
+    uart_print_P(PSTR(", last R1 0x"));
+    uart_print_hex8(sd_last_r1());
+    uart_print_P(PSTR("\r\n"));
+    return;
+  }
+  uart_print_P(PSTR("  type "));
+  uart_print(types[sd_type()]);
+  if (sd_read_csd(reg) == SD_OK) {
+    uart_print_P(PSTR(", capacity "));
+    uart_print_udec((uint16_t)sd_capacity_mb(reg)); // up to 65535 MB shown, enough to identify
+    uart_print_P(PSTR(" MB"));
+  }
+  uart_print_P(PSTR("\r\n"));
+  if (sd_read_cid(reg) == SD_OK) {
+    uart_print_P(PSTR("  CID: manufacturer 0x"));
+    uart_print_hex8(reg[0]);
+    uart_print_P(PSTR(", OEM "));
+    uart_putc((char)reg[1]);
+    uart_putc((char)reg[2]);
+    uart_print_P(PSTR(", product "));
+    for (uint8_t i = 3; i < 8; i++) {
+      uart_putc(reg[i] >= 0x20 && reg[i] < 0x7F ? (char)reg[i] : '.');
+    }
+    uart_print_P(PSTR("\r\n"));
+  }
+}
+
+// MCUSR bits: why the board (re)started. Brown-out level from the extended fuse.
+static void print_reset_cause(void) {
+  uint8_t f = board_reset_flags();
+  uart_print_P(PSTR("reset cause:"));
+  if (f & _BV(PORF)) uart_print_P(PSTR(" power-on"));
+  if (f & _BV(EXTRF)) uart_print_P(PSTR(" reset-pin"));
+  if (f & _BV(BORF)) uart_print_P(PSTR(" BROWN-OUT (5V rail dipped)"));
+  if (f & _BV(WDRF)) {
+    // no watchdog in this firmware: Urboot starts the app with a watchdog reset after it ran,
+    // i.e. after a reset-pin reset (DTR when a PC program opens the port, or the button)
+    uart_print_P(PSTR(" reset-pin via bootloader (Urboot exits with a watchdog reset)"));
+  }
+  if (f & _BV(JTRF)) uart_print_P(PSTR(" jtag"));
+  if (!(f & 0x1F)) uart_print_P(PSTR(" none flagged (software jump to 0 / crash?)"));
+  uart_print_P(PSTR(" (MCUSR 0x"));
+  uart_print_hex8(board_reset_mcusr());
+  uart_print_P(PSTR(", bootloader r2 0x"));
+  uart_print_hex8(board_reset_r2());
+  uart_print_P(PSTR(")\r\nbrown-out detector: "));
+  switch (board_extended_fuse() & 0x07) { // BODLEVEL[2:0], ATmega1284P
+  case 0x04: uart_print_P(PSTR("4.3V")); break;
+  case 0x05: uart_print_P(PSTR("2.7V")); break;
+  case 0x06: uart_print_P(PSTR("1.8V")); break;
+  case 0x07: uart_print_P(PSTR("off")); break;
+  default: uart_print_P(PSTR("reserved")); break;
+  }
+  uart_print_P(PSTR("\r\n"));
+}
+
 int main(void) {
   board_init();
   uart_init();
-  uart_print("\r\n=== bonus_pcb TAS5805M beta ===\r\n");
-  uart_print("fs = ");
+  uart_print_P(PSTR("\r\n=== bonus_pcb TAS5805M beta ===\r\n"));
+  print_reset_cause();
+  uart_print_P(PSTR("fs = "));
   uart_print_udec((uint16_t)I2S_SAMPLE_RATE);
-  uart_print(" Hz (UBRR ");
+  uart_print_P(PSTR(" Hz (UBRR "));
   uart_print_dec(I2S_UBRR);
   if (AUDIO_STREAM) {
-    uart_print(STREAM_ULAW ? "), source: UART stream mu-law mono\r\n" : "), source: UART stream s16le mono\r\n");
+    uart_print_P(STREAM_ULAW ? PSTR("), source: UART stream mu-law mono\r\n") : PSTR("), source: UART stream s16le mono\r\n"));
   } else {
-    uart_print("), tone ");
+    uart_print_P(PSTR("), tone "));
     uart_print_dec(TONE_HZ);
-    uart_print(" Hz\r\n");
+    uart_print_P(PSTR(" Hz\r\n"));
   }
 
   tas5805m_gpio_init();
@@ -380,9 +649,9 @@ int main(void) {
   i2c_error_t err = tas5805m_probe();
   uint8_t amp_ok = (err == I2C_ERROR_OK);
   if (amp_ok) {
-    uart_print("amp found at 0x");
+    uart_print_P(PSTR("amp found at 0x"));
     uart_print_hex8(tas5805m_address());
-    uart_print("\r\n");
+    uart_print_P(PSTR("\r\n"));
     print_reg("DIE_ID", TAS5805M_REG_DIE_ID);
   } else {
     print_err("amp not found at 0x2C / 0x2D (PVDD? PDN?)", err);
@@ -396,16 +665,21 @@ int main(void) {
   i2s_fill(0, 0); // silence before Play (the probe pattern is full scale DC)
 
   if (amp_ok) {
-    uart_print("\r\n--- amp init ---\r\n");
+    uart_print_P(PSTR("\r\n--- amp init ---\r\n"));
     print_err("tas5805m_init", tas5805m_init());
     print_clock_status();
+    print_dsp_check();
     print_faults();
   }
+  print_sd_probe();
 
-  if (AUDIO_STREAM) {
-    uart_print("\r\nwaiting for the PC stream (tools/stream.py), status every second\r\n");
+  if (AUDIO_STREAM && player_init()) {
+    uart_print_P(PSTR("\r\nplaying the SD card, a PC stream (tools/stream.py) takes over, status every second\r\n"));
+    print_keys();
+  } else if (AUDIO_STREAM) {
+    uart_print_P(PSTR("\r\nwaiting for the PC stream (tools/stream.py), status every second\r\n"));
   } else {
-    uart_print(SWEEP ? "\r\nsweep 100Hz..8kHz, 2s per step\r\n" : "\r\nplaying, status every second\r\n");
+    uart_print_P(SWEEP ? PSTR("\r\nsweep 100Hz..8kHz, 2s per step\r\n") : PSTR("\r\nplaying, status every second\r\n"));
   }
   audio_loop(amp_ok);
 }

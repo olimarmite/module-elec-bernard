@@ -33,5 +33,9 @@
 #define I2C_BDIV 12 // 400kHz SCL @ 16MHz, prescaler 1: ((F_CPU / SCL) - 16) / 2 (72 = 100kHz)
 
 void board_init(void);
+uint8_t board_reset_flags(void);
+uint8_t board_reset_mcusr(void);
+uint8_t board_reset_r2(void);
+uint8_t board_extended_fuse(void);
 
 #endif

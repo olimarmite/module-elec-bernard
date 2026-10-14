@@ -37,5 +37,9 @@ uint16_t stream_fill(void);
 uint8_t stream_playing(void);
 uint8_t stream_take_starved(void);
 int16_t stream_take_volume(void);
+uint32_t stream_received(void);
+int16_t stream_pop_byte(void); // one received byte as a console key (not audio), -1 if none
+void stream_rearm(void);       // wait for a new prebuffer before playing (keeps the data)
+void stream_discard(void);     // drop everything buffered
 
 #endif

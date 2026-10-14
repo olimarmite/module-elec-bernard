@@ -19,6 +19,7 @@
 #include <string.h>
 
 #include "avr_ioport.h"
+#include "avr_spi.h"
 #include "avr_timer.h"
 #include "avr_twi.h"
 #include "avr_uart.h"
@@ -157,10 +158,206 @@ static avr_cycle_count_t stream_feed(avr_t *a, avr_cycle_count_t when, void *par
   return when + (stream_ulaw ? 360 : 180);
 }
 
+/* ---------- fake SD card (SPI, SDHC) holding a tools/sdcard.py image ---------- */
+/* Track 1 and 3 are valid (WAV PCM 16-bit mono 41667 Hz, known sample
+ * patterns), track 2 is 44.1 kHz and must be skipped. The playlist loops. */
+#define SD_DIR_SECTORS 64
+#define SD_T1 6000
+#define SD_T3 4000
+static int sd_test;
+static uint8_t *sd_img;
+static uint32_t sd_sectors;
+static int sd_cs = 1, sd_ready, sd_acmd, sd_acmd41_calls;
+static uint8_t sd_frame[6];
+static int sd_frame_len;
+static uint8_t sd_out[2048];
+static int sd_out_head, sd_out_tail;
+static int sd_streaming;
+static uint32_t sd_stream_lba;
+static unsigned long sd_cmd18, sd_cmd12, sd_cmd17, sd_bad_stop;
+static avr_irq_t *spi_in;
+static avr_cycle_count_t key_at, takeover_at, playing_after_key;
+static int saw_skip_msg, saw_takeover_msg, sd_playing_msgs, sd_any_playing, sd_any_skip;
+
+static int16_t sd_pattern(int track, long i) { // odd values: never 0, never the probe pattern
+  return (int16_t)(((track * 7919L + i * 37L) % 30000L - 15000L) | 1);
+}
+
+static uint32_t crc32_buf(const uint8_t *p, size_t n) {
+  uint32_t c = 0xFFFFFFFFu;
+  while (n--) {
+    c ^= *p++;
+    for (int b = 0; b < 8; b++) c = (c >> 1) ^ (0xEDB88320u & -(c & 1));
+  }
+  return c ^ 0xFFFFFFFFu;
+}
+
+static void put16(uint8_t *p, uint32_t v) { p[0] = (uint8_t)v; p[1] = (uint8_t)(v >> 8); }
+static void put32(uint8_t *p, uint32_t v) { put16(p, v); put16(p + 2, v >> 16); }
+
+static uint32_t sd_add_track(uint32_t lba, int index, int track, long samples, uint32_t rate, const char *title) {
+  uint8_t *w = sd_img + (size_t)lba * 512;
+  uint32_t data = (uint32_t)samples * 2;
+  memcpy(w, "RIFF", 4); put32(w + 4, 36 + data); memcpy(w + 8, "WAVEfmt ", 8); put32(w + 16, 16);
+  put16(w + 20, 1); put16(w + 22, 1); put32(w + 24, rate); put32(w + 28, rate * 2); put16(w + 32, 2);
+  put16(w + 34, 16); memcpy(w + 36, "data", 4); put32(w + 40, data);
+  for (long i = 0; i < samples; i++) put16(w + 44 + i * 2, (uint16_t)sd_pattern(track, i));
+  uint8_t *e = sd_img + 512 + index * 128; // version 2 entry
+  put32(e, lba); put32(e + 4, 44 + data); put32(e + 8, 44); put32(e + 12, data);
+  put32(e + 16, (uint32_t)(samples * 1000 / 41667)); strcpy((char *)e + 20, title);
+  strcpy((char *)e + 60, "Bench"); strcpy((char *)e + 96, "Virtual");
+  return lba + (44 + data + 511) / 512;
+}
+
+static int sd_external; // SD_IMAGE=card.img: an image made by tools/sdcard.py
+
+static void sd_make_image(void) {
+  const char *path = getenv("SD_IMAGE");
+  if (path) {
+    FILE *f = fopen(path, "rb");
+    if (!f) { perror(path); exit(2); }
+    fseek(f, 0, SEEK_END);
+    long size = ftell(f);
+    fseek(f, 0, SEEK_SET);
+    sd_sectors = (uint32_t)((size + 511) / 512);
+    sd_img = calloc(sd_sectors, 512);
+    if (fread(sd_img, 1, (size_t)size, f) != (size_t)size) { perror(path); exit(2); }
+    fclose(f);
+    sd_external = 1;
+    return;
+  }
+  sd_sectors = 1024;
+  sd_img = calloc(sd_sectors, 512);
+  uint32_t lba = SD_DIR_SECTORS;
+  lba = sd_add_track(lba, 0, 1, SD_T1, 41667, "pattern one");
+  lba = sd_add_track(lba, 1, 2, 2000, 44100, "wrong rate");
+  lba = sd_add_track(lba, 2, 3, SD_T3, 41667, "pattern three");
+  memcpy(sd_img, "BRNRDSD1", 8); put16(sd_img + 8, 2); put16(sd_img + 10, 3); put32(sd_img + 12, 41667);
+  put16(sd_img + 16, SD_DIR_SECTORS); put32(sd_img + 20, lba); put32(sd_img + 24, crc32_buf(sd_img + 512, 3 * 128));
+}
+
+static void sd_push(uint8_t b) {
+  sd_out[sd_out_head] = b;
+  sd_out_head = (sd_out_head + 1) % (int)sizeof(sd_out);
+}
+
+static void sd_push_block(const uint8_t *data, int n, int gap) {
+  for (int i = 0; i < gap; i++) sd_push(0xFF); // access time
+  sd_push(0xFE);
+  for (int i = 0; i < n; i++) sd_push(data[i]);
+  sd_push(0x5A); sd_push(0xA5); // CRC (not checked)
+}
+
+static void sd_command(void) {
+  uint8_t cmd = sd_frame[0] & 0x3F;
+  uint32_t arg = (uint32_t)sd_frame[1] << 24 | sd_frame[2] << 16 | sd_frame[3] << 8 | sd_frame[4];
+  int acmd = sd_acmd;
+  sd_acmd = 0;
+  sd_out_head = sd_out_tail = 0;
+  if (cmd == 12) { // stop: stuff byte, R1, a little busy
+    sd_cmd12++;
+    if (!sd_streaming) sd_bad_stop++;
+    sd_streaming = 0;
+    sd_push(0x3C); sd_push(0x00); sd_push(0x00); sd_push(0x00); sd_push(0xFF);
+    return;
+  }
+  sd_push(0xFF); // Ncr
+  if (acmd && cmd == 41) {
+    sd_ready = ++sd_acmd41_calls >= 3;
+    sd_push(sd_ready ? 0x00 : 0x01);
+    return;
+  }
+  uint8_t idle = sd_ready ? 0x00 : 0x01;
+  switch (cmd) {
+  case 0: sd_ready = 0; sd_acmd41_calls = 0; sd_push(0x01); break;
+  case 8: sd_push(idle); sd_push(0); sd_push(0); sd_push(0x01); sd_push((uint8_t)arg); break;
+  case 55: sd_acmd = 1; sd_push(idle); break;
+  case 58: sd_push(idle); sd_push(0xC0); sd_push(0xFF); sd_push(0x80); sd_push(0x00); break; // CCS: SDHC
+  case 9: { // CSD v2: C_SIZE 1023 -> 512 MB
+    uint8_t csd[16] = {0x40, 0x0E, 0x00, 0x32, 0x5B, 0x59, 0x00, 0x00, 0x03, 0xFF, 0x7F, 0x80, 0x0A, 0x40, 0x00, 0x01};
+    sd_push(0x00); sd_push_block(csd, 16, 2);
+    break;
+  }
+  case 10: {
+    uint8_t cid[16] = {0x42, 'S', 'M', 'F', 'A', 'K', 'E', 'S', 0x10, 1, 2, 3, 4, 0x01, 0x8A, 0x01};
+    sd_push(0x00); sd_push_block(cid, 16, 2);
+    break;
+  }
+  case 17:
+    sd_cmd17++;
+    if (!sd_ready || arg >= sd_sectors) { sd_push(0x40); break; } // parameter error
+    sd_push(0x00); sd_push_block(sd_img + (size_t)arg * 512, 512, 20);
+    break;
+  case 18:
+    sd_cmd18++;
+    if (!sd_ready || arg >= sd_sectors) { sd_push(0x40); break; }
+    sd_push(0x00);
+    sd_streaming = 1;
+    sd_stream_lba = arg;
+    break;
+  default: sd_push(0x04); break; // illegal command
+  }
+}
+
+static void sd_spi_hook(avr_irq_t *irq, uint32_t value, void *param) {
+  (void)irq; (void)param;
+  uint8_t reply = 0xFF;
+  if (!sd_cs) {
+    if (sd_frame_len > 0 || (value & 0xC0) == 0x40) { // command frame from the AVR
+      sd_frame[sd_frame_len++] = (uint8_t)value;
+      if (sd_frame_len == 6) {
+        sd_frame_len = 0;
+        sd_command();
+      }
+      if (sd_streaming && sd_out_head != sd_out_tail) { // data keeps flowing during the frame
+        reply = sd_out[sd_out_tail];
+        sd_out_tail = (sd_out_tail + 1) % (int)sizeof(sd_out);
+      }
+    } else {
+      if (sd_out_head == sd_out_tail && sd_streaming && sd_stream_lba < sd_sectors) {
+        sd_push_block(sd_img + (size_t)sd_stream_lba * 512, 512, 6);
+        sd_stream_lba++;
+      }
+      if (sd_out_head != sd_out_tail) {
+        reply = sd_out[sd_out_tail];
+        sd_out_tail = (sd_out_tail + 1) % (int)sizeof(sd_out);
+      }
+    }
+  }
+  avr_raise_irq(spi_in, reply);
+}
+
+static void sd_cs_hook(avr_irq_t *irq, uint32_t value, void *param) {
+  (void)irq; (void)param;
+  sd_cs = value != 0;
+  if (sd_cs) {
+    sd_frame_len = 0;
+    if (!sd_streaming) sd_out_head = sd_out_tail = 0;
+  }
+}
+
+// Console input while the SD plays: a key, then a burst that looks like a PC stream
+static int burst_left;
+static avr_cycle_count_t sd_inject(avr_t *a, avr_cycle_count_t when, void *param) {
+  (void)a;
+  if (param == (void *)1) {
+    key_at = when;
+    avr_raise_irq(uart0_in, 'n');
+    return 0;
+  }
+  if (burst_left == 40) takeover_at = when;
+  if (burst_left-- > 0) {
+    avr_raise_irq(uart0_in, 0xFF);
+    return when + 360;
+  }
+  return 0;
+}
+
 /* ---------- consoles ---------- */
 static char line[128];
 static size_t line_len;
 static int underrun_lines, saw_lost, saw_reinit_ok, saw_speaker_fault, saw_vol_msg;
+static int saw_dsp_verified, saw_dsp_failed, shelf_readback_ok, shelf_readback_bad;
 
 static void uart0_hook(avr_irq_t *irq, uint32_t value, void *param) {
   (void)irq; (void)param;
@@ -183,6 +380,16 @@ static void uart0_hook(avr_irq_t *irq, uint32_t value, void *param) {
     if (strstr(line, "re-init -> 0x00")) saw_reinit_ok = 1;
     if (strstr(line, "SPEAKER FAULT chan=0x08")) saw_speaker_fault = 1;
     if (strstr(line, "volume -16.0dB")) saw_vol_msg = 1;
+    if (strstr(line, "-> DSP verified")) saw_dsp_verified = 1;
+    if (strstr(line, "DSP CHECK FAILED") || strstr(line, "MISMATCH, ")) saw_dsp_failed = 1;
+    if (strstr(line, "bass shelf readback ok")) shelf_readback_ok++;
+    if (strstr(line, "sd: track 2 skipped: not WAV")) saw_skip_msg = 1;
+    if (strstr(line, "sd: playing ")) sd_any_playing++;
+    if (strstr(line, "skipped")) sd_any_skip++;
+    if (strstr(line, "sd: playing 1/3: Bench - pattern one")) sd_playing_msgs++;
+    if (strstr(line, "sd: next track") && key_at && !playing_after_key) playing_after_key = avr->cycle;
+    if (strstr(line, "PC stream: SD playback stopped")) saw_takeover_msg = 1;
+    if (strstr(line, "bass shelf readback MISMATCH") || strstr(line, "bass shelf readback ->")) shelf_readback_bad++;
     line_len = 0;
   } else {
     line[line_len++] = (char)value;
@@ -258,6 +465,7 @@ static void tas_write(uint8_t reg, uint8_t val) {
 static uint8_t tas_read(uint8_t reg) {
   if (reg == 0x00) return page;
   if (reg == 0x7F) return book;
+  if (book == 0xAA && page == 0x24) return eq_page[reg]; // DSP readback
   if (page == 0) {
     switch (reg) {
     case 0x67: return 0x00;                  // DIE_ID (real value unknown)
@@ -341,37 +549,42 @@ static double bq_gain_db(int first, int last, double f, double fs) {
 static double eq_gain_db(double f, double fs) { return bq_gain_db(0, 3, f, fs); } // speaker filters
 static double loudness_db(double f) { return bq_gain_db(3, 4, f, F_CPU / 384.0); } // BQ4
 
-static void check_lowpass(double lpf) {
+/* DSP check against tools/gen_dsp.py: <dsp_gen.h>.expect lists the fixed EQ
+ * response (BQ1..BQ3) and the bass shelf table. The bytes the firmware wrote to
+ * the fake chip must give exactly that response, and BQ4 the shelf gain of the
+ * volume the chip ends with. */
+static void check_dsp(const char *path) {
   const double fs = F_CPU / 384.0;
-  if (lpf <= 0) {
-    check(fabs(eq_gain_db(15000, fs)) < 0.05, "no low-pass: flat up to 15kHz");
-    return;
-  }
-  printf("  low-pass %.0fHz: 1kHz %.2fdB, 10kHz %.2fdB, %.0fHz %.2fdB\n", lpf, eq_gain_db(1000, fs),
-         eq_gain_db(10000, fs), lpf, eq_gain_db(lpf, fs));
-  check(fabs(eq_gain_db(lpf, fs) + 3.01) < 0.2, "low-pass -3dB at its cutoff");
-  check(fabs(eq_gain_db(1000, fs)) < 0.1, "low-pass flat at 1kHz");
-}
+  FILE *in = fopen(path, "r");
+  char kind[16];
+  double a, b;
+  int table[256], n_table = 0, fixed_ok = 1, n_fixed = 0;
 
-static void check_highpass(double hpf, int order) {
-  const double fs = F_CPU / 384.0; // UBRR 5
-  if (hpf <= 0) {
-    printf("  DSP EQ bytes written: %d, flat: 20Hz %.2fdB, 100Hz %.2fdB, 10kHz %.2fdB\n", eq_writes,
-           eq_gain_db(20, fs), eq_gain_db(100, fs), eq_gain_db(10000, fs));
-    check(eq_writes == 80, "4 biquads written (high-pass off)");
-    check(fabs(eq_gain_db(20, fs)) < 0.01 && fabs(eq_gain_db(1000, fs)) < 0.01, "flat from 20Hz to 1kHz (no high-pass)");
+  if (!in) {
+    check(0, "DSP expectation file readable");
     return;
   }
-  printf("  DSP EQ bytes written: %d, high-pass response at fs %.0f Hz:", eq_writes, fs);
-  printf(" %.0fHz %.1fdB, %.0fHz %.1fdB, %.0fHz %.1fdB, 1kHz %.2fdB, 10kHz %.2fdB\n",
-         hpf / 2, eq_gain_db(hpf / 2, fs), hpf, eq_gain_db(hpf, fs), hpf * 2, eq_gain_db(hpf * 2, fs),
-         eq_gain_db(1000, fs), eq_gain_db(10000, fs));
-  check(eq_writes == 80, "4 biquads (80 bytes) written to book 0xAA page 0x24");
-  check(fabs(eq_gain_db(hpf, fs) + 3.01) < 0.2, "-3dB at the cutoff (Butterworth)");
-  double octave = -10 * log10(1 + pow(2, 2 * order)); // Butterworth one octave below
-  printf("  expected one octave below for order %d: %.1fdB\n", order, octave);
-  check(fabs(eq_gain_db(hpf / 2, fs) - octave) < 0.3, "Butterworth slope one octave below (order 2: -12.3dB, 4: -24.1dB)");
-  check(fabs(eq_gain_db(1000, fs)) < 0.1, "flat at 1kHz");
+  printf("  DSP EQ bytes written: %d; fixed EQ (BQ1..3) vs generator:", eq_writes);
+  while (fscanf(in, "%15s %lf %lf", kind, &a, &b) >= 2) {
+    if (!strcmp(kind, "fixed")) {
+      double got = eq_gain_db(a, fs);
+      printf(" %.0fHz %+.2f/%+.2f", a, got, b);
+      if (fabs(got - b) > 0.05) fixed_ok = 0;
+      n_fixed++;
+    } else if (!strcmp(kind, "shelf_x2") && n_table < 256) {
+      table[n_table++] = (int)b;
+    }
+  }
+  fclose(in);
+  printf("\n");
+  check(eq_writes >= 80, "4 EQ biquads (80 bytes) written to book 0xAA page 0x24");
+  check(n_fixed > 0 && fixed_ok, "fixed EQ response = generator (+-0.05dB)");
+  int idx = page0[0x4C] - 0x30;
+  if (idx >= n_table) idx = n_table - 1;
+  double want = idx >= 0 && n_table ? table[idx] / 2.0 : 0;
+  printf("  bass shelf (BQ4) at final volume 0x%02X: 10Hz %+.2fdB, 2kHz %+.2fdB (table %+.1fdB)\n",
+         page0[0x4C], loudness_db(10), loudness_db(2000), want);
+  check(fabs(loudness_db(10) - want) < 0.3 && fabs(loudness_db(2000)) < 0.1, "bass shelf matches the table for the volume");
 }
 
 /* ---------- checks for the UART stream mode ---------- */
@@ -418,9 +631,56 @@ static void check_uart_stream(void) {
     // last command: louder (0x50 -> cap 0x30): the bass boost must drop BEFORE the volume rises
     check(n_events >= 2 && events[n_events - 1] == 'V' && events[n_events - 2] == 'B',
           "going louder: loudness biquad rewritten before the volume");
-    printf("  loudness after max volume: 30Hz %+.2fdB\n", loudness_db(30));
-    check(fabs(loudness_db(30)) < 0.3, "no bass boost at max volume (cone margin used up)");
   }
+}
+
+/* ---------- checks for the SD card mode ---------- */
+static void check_sd(void) {
+  if (sd_external) { // real image: played without a refusal, audio on I2S, no underrun
+    size_t nonzero = 0;
+    for (size_t f = 0; f < i2s_count / 4; f++) {
+      const uint8_t *b = &i2s_bytes[f * 4];
+      if (b[0] | b[1]) nonzero++;
+    }
+    printf("  SD image: %d \"sd: playing\" lines, %d skipped, %zu non-silent frames\n", sd_any_playing,
+           sd_any_skip, nonzero);
+    check(sd_any_playing >= 1 && sd_any_skip == 0, "tools/sdcard.py image: tracks accepted and played");
+    check(nonzero > 1000, "audio from the card reaches I2S");
+    return;
+  }
+  size_t frames = i2s_count / 4, f = 0, matched = 0;
+  long i = 0, expect = SD_T1 + SD_T3 + 200;
+  int bad_lr = 0;
+
+  while (f < frames) { // first sample of track 1
+    const uint8_t *b = &i2s_bytes[f * 4];
+    if ((int16_t)((b[0] << 8) | b[1]) == sd_pattern(1, 0)) break;
+    f++;
+  }
+  size_t start = f;
+  for (; f < frames && i < expect; f++, i++) { // track 1, then 3 right after (2 skipped), then 1 again
+    const uint8_t *b = &i2s_bytes[f * 4];
+    int16_t l = (int16_t)((b[0] << 8) | b[1]);
+    int16_t r = (int16_t)((b[2] << 8) | b[3]);
+    int16_t want = i < SD_T1 ? sd_pattern(1, i) : i < SD_T1 + SD_T3 ? sd_pattern(3, i - SD_T1)
+                                                                    : sd_pattern(1, i - SD_T1 - SD_T3);
+    if (l != r) bad_lr++;
+    if (l == want) matched++;
+    else break;
+  }
+  printf("  SD: CMD17 %lu, CMD18 %lu, CMD12 %lu (%lu outside a stream); first track 1 sample at frame %zu\n",
+         sd_cmd17, sd_cmd18, sd_cmd12, sd_bad_stop, start);
+  printf("  SD: samples in order (track 1, track 3, track 1 again): %zu / %ld\n", matched, expect);
+  check(start < frames, "SD track 1 reaches I2S");
+  check(matched == (size_t)expect && !bad_lr, "tracks 1 -> 3 -> 1 gapless, in order, sample exact, L == R");
+  check(saw_skip_msg, "track 2 (44.1 kHz) refused: \"sd: track 2 skipped: not WAV...\"");
+  check(sd_cmd18 >= 4 && sd_bad_stop == 0, "continuous reads (CMD18), each stopped with CMD12");
+  // the key debounce counts I2S frames (10 ms on the board), the bench I2S runs ~11x slower
+  printf("  key 'n' at %.0f ms -> \"sd: next track\" %.1f ms later\n", MS(key_at),
+         playing_after_key ? MS(playing_after_key - key_at) : -1.0);
+  check(key_at && playing_after_key && MS(playing_after_key - key_at) < 200, "key 'n' skips to the next track");
+  check(saw_takeover_msg, "a burst of bytes on RX (PC stream) takes over the SD playback");
+  check(sd_playing_msgs >= 1, "directory v2 read: \"sd: playing 1/3: Bench - pattern one\"");
 }
 
 /* ---------- checks on the recorded I2S byte stream ---------- */
@@ -463,6 +723,7 @@ int main(int argc, char **argv) {
   stream_ulaw = stream_test && strcmp(argv[3], "stream-s16") != 0;
   stream_bytes = (long)STREAM_SAMPLES * (stream_ulaw ? 1 : 2) + (stream_ulaw ? CMD_BYTES : 0);
   fault_test = argc > 3 && !strcmp(argv[3], "dc-fault"); // DC fault injected at 30% of the run
+  sd_test = argc > 3 && !strcmp(argv[3], "sd"); // fake SD card with a 3-track playlist
   elf_firmware_t fw = {0};
 
   if (elf_read_firmware(elf, &fw)) {
@@ -492,6 +753,12 @@ int main(int argc, char **argv) {
   avr_connect_irq(avr_io_getirq(avr, AVR_IOCTL_TWI_GETIRQ(0), TWI_IRQ_OUTPUT), tas_irq + TWI_IRQ_OUTPUT);
   fix_twint_sticky();
   tas_reset();
+  if (sd_test) {
+    sd_make_image();
+    spi_in = avr_io_getirq(avr, AVR_IOCTL_SPI_GETIRQ(0), SPI_IRQ_INPUT);
+    avr_irq_register_notify(avr_io_getirq(avr, AVR_IOCTL_SPI_GETIRQ(0), SPI_IRQ_OUTPUT), sd_spi_hook, NULL);
+    avr_irq_register_notify(avr_io_getirq(avr, AVR_IOCTL_IOPORT_GETIRQ('B'), IOPORT_IRQ_PIN4), sd_cs_hook, NULL);
+  }
 
   avr_cycle_count_t limit = (avr_cycle_count_t)(seconds * F_CPU);
   if (fault_test) {
@@ -503,6 +770,11 @@ int main(int argc, char **argv) {
     pvdd_back_at = limit * 6 / 10;
     avr_cycle_timer_register(avr, pvdd_cut_at, pvdd_off, NULL);
     avr_cycle_timer_register(avr, pvdd_back_at, pvdd_on, NULL);
+  }
+  if (sd_test && !getenv("SD_IMAGE")) { // key at 70%, PC-like burst at 85% of the run
+    burst_left = 40;
+    avr_cycle_timer_register(avr, limit * 7 / 10, sd_inject, (void *)1);
+    avr_cycle_timer_register(avr, limit * 85 / 100, sd_inject, NULL);
   }
   int state = cpu_Running;
   while (avr->cycle < limit && state != cpu_Done && state != cpu_Crashed) {
@@ -524,13 +796,11 @@ int main(int argc, char **argv) {
   printf("  amp register writes: %lu, final book %u page %u\n", writes, book, page);
   check(book == 0 && page == 0, "back on book 0 / page 0");
   check(page0[0x02] == 0x04, "DEVICE_CTRL_1 = 0x04 (PBTL)");
-  if (getenv("HPF_HZ")) check_highpass(atof(getenv("HPF_HZ")), getenv("HPF_ORDER") ? atoi(getenv("HPF_ORDER")) : 4);
-  if (getenv("LPF_HZ")) check_lowpass(atof(getenv("LPF_HZ")));
-  if (getenv("LOUDNESS_DB_EXPECT") && !stream_test) {
-    double want = atof(getenv("LOUDNESS_DB_EXPECT"));
-    printf("  loudness shelf (BQ4) at the default volume: 30Hz %+.2fdB, 150Hz %+.2fdB, 1kHz %+.2fdB (expect +%.1f in the bass)\n",
-           loudness_db(30), loudness_db(150), loudness_db(1000), want);
-    check(fabs(loudness_db(30) - want) < 0.3 && fabs(loudness_db(1000)) < 0.3, "loudness bass shelf matches the table");
+  if (getenv("DSP_EXPECT")) check_dsp(getenv("DSP_EXPECT"));
+  check(saw_dsp_verified && !saw_dsp_failed, "boot DSP readback: firmware reports all 4 biquads verified");
+  if (stream_test && stream_ulaw) {
+    printf("  bass shelf readbacks after volume commands: %d ok, %d bad\n", shelf_readback_ok, shelf_readback_bad);
+    check(shelf_readback_ok >= 2 && !shelf_readback_bad, "bass shelf read back after each volume change");
   }
   if (fault_test) {
     printf("  DC fault injected at %.1f s, FAULT_CLEAR writes after it: %lu\n", MS(fault_at) / 1000.0, fault_clears_after);
@@ -543,7 +813,11 @@ int main(int argc, char **argv) {
   check(page0[0x33] == 0x30, "SAP_CTRL1 = 0x30 (left-justified, 16-bit)");
   check(page0[0x34] == 0x00, "SAP_CTRL2 = 0x00 (no data offset)");
   check(page0[0x28] == 0x00 && page0[0x29] == 0x00, "rate auto detection (SIG_CH_CTRL = CLOCK_DET_CTRL = 0x00)");
-  if (!stream_test) check(page0[0x4C] == 0x40, "DIG_VOL = 0x40 (-8dB)"); // the stream test changes it
+  long boot_vol = getenv("VOLUME") ? strtol(getenv("VOLUME"), NULL, 0) : 0x40;
+  if (!stream_test) { // the stream test changes it
+    printf("  DIG_VOL 0x%02X, boot volume (Makefile VOLUME) 0x%02lX\n", page0[0x4C], boot_vol);
+    check(page0[0x4C] == boot_vol, "DIG_VOL = boot volume from the Makefile");
+  }
   long again = getenv("AGAIN") ? strtol(getenv("AGAIN"), NULL, 0) : 0x1F;
   printf("  speaker profile: AGAIN expected 0x%02lX (-%.1fdB, full scale %.2fV peak)\n",
          again, again * 0.5, 29.5 * pow(10, -again * 0.5 / 20));
@@ -552,6 +826,7 @@ int main(int argc, char **argv) {
   check(page0[0x46] == 0x01 && page0[0x7D] == 0x11 && page0[0x7E] == 0xFF && page1[0x51] == 0x05,
         "factory values (0x46, 0x7D, 0x7E, page1 0x51) written");
   if (stream_test) check_uart_stream();
+  else if (sd_test) check_sd();
   else check_stream(pvdd_test);
   check(underrun_lines == 0, "status lines report underruns=00");
   if (pvdd_test) {

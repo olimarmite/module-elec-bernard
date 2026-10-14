@@ -234,3 +234,29 @@ uint8_t stream_next(int16_t *sample) {
   return 1;
 #endif
 }
+
+uint32_t stream_received(void) {
+  return received;
+}
+
+int16_t stream_pop_byte(void) {
+  if (stream_fill() == 0) {
+    return -1;
+  }
+  avail = 0; // cache no longer valid
+  consumed_since_flow++;
+  return read_byte();
+}
+
+void stream_rearm(void) {
+  playing = 0;
+  escape_pending = 0;
+}
+
+void stream_discard(void) {
+  tail = read_head();
+  avail = 0;
+  playing = 0;
+  escape_pending = 0;
+  send_flow(); // the PC may send a full buffer again
+}

@@ -164,7 +164,7 @@ static void print_row(const char *name, uint8_t bit) {
   for (uint8_t i = 0; i < I2S_PROBE_SAMPLES; i++) {
     uart_putc(level(i, bit) ? '#' : '_');
   }
-  uart_print("\r\n");
+  uart_print_P(PSTR("\r\n"));
 }
 
 // Last capture, one column = 3 CPU cycles, '^' = detected left MSB
@@ -172,9 +172,9 @@ void i2s_probe_print(void) {
   print_row("  SCLK  ", I2S_SCLK_BIT);
   print_row("  LRCLK ", I2S_LRCLK_BIT);
   print_row("  SDIN  ", I2S_SDIN_BIT);
-  uart_print("        ");
+  uart_print_P(PSTR("        "));
   for (int8_t i = 0; i < I2S_PROBE_SAMPLES; i++) {
     uart_putc(i == sdin_rise ? '^' : ' ');
   }
-  uart_print("\r\n");
+  uart_print_P(PSTR("\r\n"));
 }

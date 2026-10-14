@@ -39,6 +39,13 @@ void uart_print(const char *s) {
   }
 }
 
+void uart_print_P(const char *s) {
+  char c;
+  while ((c = (char)pgm_read_byte(s++)) != 0) {
+    uart_putc(c);
+  }
+}
+
 static char nibble_to_hex(uint8_t n) {
   return (char)(n < 10 ? ('0' + n) : ('A' + (n - 10)));
 }
@@ -102,6 +109,13 @@ void uart_queue_byte(uint8_t b) {
 void uart_queue(const char *s) {
   while (*s) {
     queue_putc(*s++);
+  }
+}
+
+void uart_queue_P(const char *s) {
+  char c;
+  while ((c = (char)pgm_read_byte(s++)) != 0) {
+    queue_putc(c);
   }
 }
 
