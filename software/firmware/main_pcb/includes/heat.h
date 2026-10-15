@@ -3,8 +3,13 @@
 
 #include <avr/io.h>
 #include <util/delay.h>
+#include "behaviour.h"
 
 
-void checkheat();
+#define COLD 100
+#define HOT 150
+
+emotion_func_t get_cold();
+emotion_func_t get_hot();
 
 #endif

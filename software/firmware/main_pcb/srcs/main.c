@@ -92,14 +92,12 @@ int main() {
         // }
         // screen_putstr(media_get_state()->title, 30, Line2);
     
-        checkheat();
 
         if (is_button_short_pressed(BUTTON_ID_PAUSE))
         {
             // uart_printstr("Short press on Pause\r\n");
             media_pause();
         }
-
 
         if (is_button_short_pressed(BUTTON_ID_NEXT))
         {
