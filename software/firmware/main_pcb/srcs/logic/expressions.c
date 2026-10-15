@@ -1,9 +1,9 @@
-
 #include "buttons.h"
-#include "eyes_animations.h"
 #include "eyes.h"
 #include "time.h"
 #include "head_led.h"
+#include "eyes_animations.h"
+
 
 // Color palette
 # define COLOR_ORANGE (t_color){255,80,10,255}
@@ -32,18 +32,23 @@ static void eyes_animation_play_by_id(
 
 }
 
-
-static void eye_play_mood(eyes_animations_id_t animationId)
+//play animation loop
+void eye_play_mood(eyes_animations_id_t animationId)
 {
     eyes_animation_play_by_id(animationId, ANIMATION_MODE_LOOP, 0);
 }
 
-static void eye_play_react(eyes_animations_id_t animationId)
+//play animation once
+void eye_play_react(eyes_animations_id_t animationId)
 {
     eyes_animation_play_by_id(animationId, ANIMATION_MODE_SINGLE, 1);
 }
 
-
+void is_cold()
+{
+    // eye_play_react()
+    // head_led_set_main
+}
 
 void mood_happy_start()
 {   

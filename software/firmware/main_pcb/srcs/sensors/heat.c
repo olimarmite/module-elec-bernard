@@ -1,11 +1,24 @@
 #include "heat.h"
+#include "eyes_animations.h"
+#include "expressions.h"
+
+uint8_t heat;
 
 void change_expression(){
 
 }
 
+emotion_func_t get_cold(){
+    if (heat < COLD)
+        return is_cold;
+    return 0;
+}
+
+emotion_func_t get_hot(){
+
+}
+
 void checkheat(){
-    uint8_t adcRet = 0;
     static uint8_t normalHeat = 150;
 
     //select ADC0 (heat)
@@ -16,12 +29,5 @@ void checkheat(){
     //start reading
     ADCSRA |= (1 << ADSC);
     while(ADCSRA & (1 << ADSC));
-    adcRet = ADCH;
-
-    if(adcRet < normalHeat)
-        change_expression();
-    else if(adcRet > normalHeat)
-        change_expression();
-    else
-        change_expression();
+    heat = ADCH;
 }
