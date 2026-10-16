@@ -11,6 +11,8 @@ void eye_play_mood(eyes_animations_id_t animationId);
 void eye_play_react(eyes_animations_id_t animationId);
 
 void is_cold();
-
+void is_hot();
+void is_bright();
+void is_dark();
 
 #endif

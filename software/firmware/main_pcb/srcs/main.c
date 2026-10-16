@@ -13,6 +13,8 @@
 #include <avr/sfr_defs.h>
 #include "sk9822.h"
 #include "heat.h"
+#include "light.h"
+#include "behaviour.h"
 
 # include "api_uart.h"
 #include "time.h"
@@ -77,7 +79,8 @@ int main() {
         buttons_update();
         volume_update();
         api_uart_tick();
-        
+        check_heat();
+        check_brightness();
         expressions_update();
         media_update();
         actualise_screen();
@@ -96,18 +99,21 @@ int main() {
         if (is_button_short_pressed(BUTTON_ID_PAUSE))
         {
             // uart_printstr("Short press on Pause\r\n");
+            reactive_emotion(BUTTON_ID_PAUSE);
             media_pause();
         }
 
         if (is_button_short_pressed(BUTTON_ID_NEXT))
         {
             // uart_printstr("Short press on Pause\r\n");
+            reactive_emotion(BUTTON_ID_NEXT);
             media_next();
         }
 
         if (is_button_short_pressed(BUTTON_ID_PREV))
         {
             // uart_printstr("Short press on Pause\r\n");
+            reactive_emotion(BUTTON_ID_PREV);
             media_previous();
         }
 

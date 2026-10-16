@@ -13,7 +13,6 @@
 #define HAPPY 245//167-245
 #define VERY_HAPPY 255//246-255
 
-#define SHORT_EMOTION_TAB_SIZE 5
 
 typedef void (*emotion_func_t)(void);
 
@@ -33,6 +32,7 @@ typedef enum
     SHADOW,
     LOOK,
     HUMAN_AROUND,
+    SHORT_EMOTION_TAB_SIZE,
 } shortEmotion;
 
 static struct behaviour_state
@@ -44,10 +44,11 @@ static struct behaviour_state
     uint16_t lastStimulationTime;
     uint16_t lastFun;
     uint16_t lastEmotionDurationSwitch;
+    uint16_t lastVitalCheck;
 } behaviourState;
 
 
 
-void reactive_animation();
+void reactive_emotion(uint8_t event);
 
 #endif

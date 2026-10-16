@@ -15,12 +15,13 @@ emotion_func_t get_cold(){
 }
 
 emotion_func_t get_hot(){
+    if(heat > HOT)
+        return is_hot;
+    return 0;
 
 }
 
-void checkheat(){
-    static uint8_t normalHeat = 150;
-
+void check_heat(){
     //select ADC0 (heat)
     ADMUX &= ~((1 << MUX0) | (1 << MUX1) | (1 << MUX2) | (1 << MUX3) | (1 << MUX4));
     ADCSRB &= ~((1 << MUX5));

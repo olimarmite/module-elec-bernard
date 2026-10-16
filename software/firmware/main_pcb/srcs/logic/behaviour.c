@@ -1,7 +1,12 @@
+#include <stdint.h>
+
 #include "behaviour.h"
 #include "time.h"
 #include "buttons.h"
-#include "eyes_animation.h"
+#include "eyes_animations.h"
+#include "heat.h"
+#include "light.h"
+#include "expressions.h"
 
 void change_happyness(int8_t changeValue){
     if (changeValue < 0)
@@ -37,7 +42,7 @@ uint8_t ask_stimulation(){
 }
 
 //must be called when exterior stimulation is trigered
-void reactive_emotion(event){
+void reactive_emotion(uint8_t event){
     behaviourState.emotionDuration = SHORT;
     behaviourState.lastEmotionDurationSwitch = millis();
 
@@ -55,19 +60,47 @@ void reactive_emotion(event){
     }
 }
 
- 
-void short_emotion(){
-    behaviourState.emotionDuration = SHORT;
-    behaviourState.lastEmotionDurationSwitch = millis();
 
+emotion_func_t *get_emotion_tab(){
     emotion_func_t emotionTab[SHORT_EMOTION_TAB_SIZE];
 
     emotionTab[COLD] = get_cold();
     emotionTab[HOT] = get_hot();
-    emotionTab[BRIGTH] = get_brigth();
+    emotionTab[BRIGTH] = get_bright();
     emotionTab[SHADOW] = get_shadow();
-    emotionTab[LOOK] = get_human_position(); 
-    emotionTab[HUMAN_AROUND] = get_presence();
+    // emotionTab[LOOK] = get_human_position(); 
+    // emotionTab[HUMAN_AROUND] = get_presence();
+
+    return emotionTab;
+}
+
+void check_vital(){
+    behaviourState.lastVitalCheck = millis();
+
+    emotion_func_t *emotionTab = get_emotion_tab();
+
+
+    if(emotionTab[COLD])
+        change_happyness(-2); 
+    if(emotionTab[HOT])
+        change_happyness(-2);
+    if(emotionTab[BRIGTH])
+        change_happyness(+2);
+    if(emotionTab[SHADOW])
+        change_happyness(-2);
+    if(emotionTab[LOOK])
+        change_happyness(0);
+    if(emotionTab[HUMAN_AROUND])
+        change_happyness(-10);
+}
+ 
+//add fonction in expression.c and return it with a get fnct  
+void short_emotion(){
+    uint8_t ran;
+    behaviourState.emotionDuration = SHORT;
+    behaviourState.lastEmotionDurationSwitch = millis();
+
+    emotion_func_t *emotionTab = get_emotion_tab();
 
     for(uint8_t i = 0; i < 20; i ++)
     {
@@ -86,13 +119,14 @@ void behaviour_update(){
         behaviourState.readyForNewStimulation = YES;
     if (millis_since(behaviourState.lastFun) > 60000)//after 1min without stimulation, B is slowly geting bored
         change_happyness(-1);
+    if(millis_since(behaviourState.lastVitalCheck > 1000))//check vitals every sec
+        check_vital();
 
-    reactive_emotion();
 
-    if (behaviourState.emotionDuration == LONG && millis_since(behaviourState.lastEmotionDurationSwitch) > 8000)//
+    if (behaviourState.emotionDuration == LONG && millis_since(behaviourState.lastEmotionDurationSwitch) > 8000)//2sec on 10 play a short animation
         short_emotion();
 
-    if (behaviourState.emotionDuration == SHORT && millis_since(behaviourState.lastEmotionDurationSwitch) > 2000)
+    if (behaviourState.emotionDuration == SHORT && millis_since(behaviourState.lastEmotionDurationSwitch) > 2000)//rest of time, play mood
     {
         behaviourState.emotionDuration = LONG;
         behaviourState.lastEmotionDurationSwitch = millis();
@@ -100,27 +134,22 @@ void behaviour_update(){
         if(behaviourState.happyness < VERY_SAD)
         {
             eye_play_mood(EYES_ANIMATION_MOOD_CRY);//is very sad;
-            break;
         }
-        if else(behaviourState.happyness < SAD)
+        else if(behaviourState.happyness < SAD)
         {
             eye_play_mood(EYES_ANIMATION_MOOD_SAD);//is very sad;
-            break;
         }
-        if else(behaviourState.happyness < NORMAL)
+        else if(behaviourState.happyness < NORMAL)
         {
             eye_play_mood(EYES_ANIMATION_MOOD_IDLE);//is ok
-            break;
         }
-        if else(behaviourState.happyness < HAPPY)
+        else if(behaviourState.happyness < HAPPY)
         {
             eye_play_mood(EYES_ANIMATION_MOOD_HAPPY);//is very sad;
-            break;
         }
-        if else(behaviourState.happyness < VERY_HAPPY)
+        else if(behaviourState.happyness < VERY_HAPPY)
         {
             eye_play_mood(EYES_ANIMATION_REACT_SMILE_SPARKLE);
-            break;
         }
     }
 }

@@ -28,6 +28,7 @@ SRCS+=./srcs/sensors/buttons.c
 SRCS+=./srcs/sensors/volume.c
 SRCS+=./srcs/sensors/mmwave.c
 SRCS+=./srcs/sensors/heat.c
+SRCS+=./srcs/sensors/light.c
 SRCS+=./srcs/services/api/api_uart.c
 SRCS+=./srcs/services/media/media.c
 SRCS+=./srcs/actuators/eyes/eyes.c
@@ -36,6 +37,7 @@ SRCS+=./srcs/actuators/led_strip_shader.c
 SRCS+=./srcs/actuators/head_leds/head_led.c
 SRCS+=./srcs/utils/deltatime.c
 SRCS+=./srcs/logic/expressions.c
+SRCS+=./srcs/logic/behaviour.c
 SRCS+=./srcs/screen/ssd1322.c
 SRCS+=./srcs/screen/screen.c
 
