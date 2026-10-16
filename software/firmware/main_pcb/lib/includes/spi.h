@@ -7,6 +7,7 @@
 # define DD_MOSI DDB2
 # define DD_MISO DDB3
 # define DD_SCK DDB1
+# define DD_SS DDB0
 
 
 

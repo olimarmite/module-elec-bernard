@@ -7,8 +7,8 @@
 
 void MAX7219_transmission_start()
 {
-    // Set SS low to select the device
-    PORTB &= ~(1 << SPI_SS_PIN);
+    // Set CS low to select the device
+    MAX7219_CS_PORT &= ~(1 << MAX7219_CS_PIN);
 }
 
 void MAX7219_transmission_send(uint8_t address, uint8_t data)
@@ -19,8 +19,8 @@ void MAX7219_transmission_send(uint8_t address, uint8_t data)
 
 void MAX7219_transmission_stop()
 {
-    // Set SS low to select the device
-    PORTB |= (1 << SPI_SS_PIN);
+    // Set CS high to select the device
+    MAX7219_CS_PORT |= (1 << MAX7219_CS_PIN);
 }
 
 
@@ -52,17 +52,22 @@ void MAX7219_send_to_matrix_id(uint8_t address, uint8_t data, uint8_t matrixId)
     MAX7219_transmission_stop();
 }
 
-void MAX7219_init()
+void MAX7219_send_settings()
 {
-    /* Set SS output */
-    DDR_SPI |= _BV(SPI_SS_PIN);
-
-    // MAX7219 Initialization 8x8 matrix mode
+    MAX7219_broadcast(MAX7219_REG_DISPLAY_TEST, 0x0); // Display Test: off
     MAX7219_broadcast(MAX7219_REG_DECODE_MODE, 0x0); // Decode Mode: No decode
     MAX7219_broadcast(MAX7219_REG_SCAN_LIMIT, 0x7); // Scan Limit: Display all lines
-    MAX7219_broadcast(MAX7219_REG_INTENSITY, 0xF);
     MAX7219_broadcast(MAX7219_REG_SHUTDOWN, 0x1); // Shutdown: Normal operation
-    
+}
+
+void MAX7219_init()
+{
+    // Set CS output, high
+    MAX7219_CS_PORT |= _BV(MAX7219_CS_PIN);
+    MAX7219_CS_DDR |= _BV(MAX7219_CS_PIN);
+
+    MAX7219_send_settings();
+    MAX7219_broadcast(MAX7219_REG_INTENSITY, 0xF);
 }
 
 

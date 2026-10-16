@@ -5,7 +5,10 @@
 #include <avr/io.h>
 
 # define MATRIX_COUNT 2
-# define SPI_SS_PIN DDB0
+
+# define MAX7219_CS_DDR DDRE
+# define MAX7219_CS_PORT PORTE
+# define MAX7219_CS_PIN PE4
 
 
 # define MAX7219_REG_NO_OP 0x0
