@@ -11,5 +11,6 @@
 
 emotion_func_t get_cold();
 emotion_func_t get_hot();
+void check_heat();
 
 #endif

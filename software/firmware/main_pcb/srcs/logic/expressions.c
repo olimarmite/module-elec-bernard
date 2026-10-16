@@ -47,7 +47,23 @@ void eye_play_react(eyes_animations_id_t animationId)
 void is_cold()
 {
     // eye_play_react()
-    // head_led_set_main
+    head_led_set_main_color(COLOR_BLUE);
+}
+
+void is_hot()
+{
+    // eye_play_react()
+    head_led_set_main_color(COLOR_RED);
+}
+
+void is_bright()
+{
+
+}
+
+void is_dark()
+{
+
 }
 
 void mood_happy_start()
