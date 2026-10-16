@@ -48,7 +48,7 @@ static struct behaviour_state
 } behaviourState;
 
 
-
+void behaviour_update();
 void reactive_emotion(uint8_t event);
 
 #endif

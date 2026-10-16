@@ -14,5 +14,8 @@ void is_cold();
 void is_hot();
 void is_bright();
 void is_dark();
+void mood_sad_start();
+void mood_idle_start();
+void mood_happy_start();
 
 #endif

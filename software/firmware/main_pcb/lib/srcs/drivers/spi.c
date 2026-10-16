@@ -4,8 +4,10 @@
 
 void SPI_master_init(void)
 {
-/* Set MOSI and SCK output, all others input */
-DDR_SPI |= _BV(DD_MOSI)|_BV(DD_SCK);
+    /* Set MOSI and SCK output, all others input */
+    DDR_SPI |= _BV(DD_MOSI)|_BV(DD_SCK);
+    PORTB |= (1 << DD_SS);
+    DDR_SPI |= _BV(DD_SS);
 
 // Master mode
 PORTB |= _BV(DD_SS);

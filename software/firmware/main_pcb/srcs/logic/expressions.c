@@ -85,6 +85,12 @@ void mood_grumpy_start()
 
 }
 
+void mood_cry_start()
+{
+    eye_play_mood(EYES_ANIMATION_MOOD_CRY);//is very sad;
+    head_led_set_main_color(COLOR_BLUE);
+}
+
 void mood_idle_start()
 {
     eye_play_mood(EYES_ANIMATION_MOOD_IDLE);
@@ -194,6 +200,7 @@ void expressions_update()
     // }
 
     behaviour_logic();
+    // behaviour_update();
     eyes_update();
     head_led_update();
 }

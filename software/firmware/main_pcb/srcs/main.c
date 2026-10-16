@@ -81,7 +81,7 @@ int main() {
         api_uart_tick();
         check_heat();
         check_brightness();
-        expressions_update();
+        // expressions_update();
         media_update();
         actualise_screen();
 
@@ -123,11 +123,13 @@ int main() {
             
         }
 
-    
 
         if (has_volume_changed())
         {
             media_change_volume(volume_get());
         }
+        behaviour_update();
+        eyes_update();
+        head_led_update();
     }
 }
