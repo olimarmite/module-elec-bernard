@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "ld2450.h"
 #include "uart.h"
 
@@ -72,6 +73,27 @@ void mmwave_update()
     }
 }
 
+
+static uint32_t distance_sq(const ld2450_target_t *t)
+{
+    return (int32_t)t->xDistance * t->xDistance + (int32_t)t->yDistance * t->yDistance;
+}
+
+// Return the closest target, or NULL if none (empty slot = x 0, y 0)
+const ld2450_target_t *mmwave_get_closest_target(void)
+{
+    const ld2450_target_t *closest = NULL;
+    const ld2450_target_t *t = &mmwaveState.exposedFrame.target1;
+
+    for (uint8_t i = 0; i < 3; i++, t++)
+    {
+        if (distance_sq(t) == 0)
+            continue;
+        if (closest == NULL || distance_sq(t) < distance_sq(closest))
+            closest = t;
+    }
+    return closest;
+}
 
 // TODO: Maybe move this to lib part ? idk
 void __attribute__((__signal__, __used__)) USART2_RX_vect(void)
