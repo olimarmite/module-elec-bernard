@@ -19,8 +19,8 @@ emotion_func_t get_shadow(){
 
 void check_brightness(){
     //select ADC0 (heat)
-    ADMUX &= ~((1 << MUX0) | (1 << MUX2) | (1 << MUX3) | (1 << MUX4));
-    ADMUX |= (1 << MUX1);
+    ADMUX &= ~((1 << MUX1) | (1 << MUX2) | (1 << MUX3) | (1 << MUX4));
+    ADMUX |= (1 << MUX0);
     ADCSRB &= ~((1 << MUX5));
 
     _delay_us(10); // TODO: Use global state instead
@@ -29,7 +29,7 @@ void check_brightness(){
     while(ADCSRA & (1 << ADSC));
     light = ADCH;
 
-    uart_printstr("ADC light ret :");
-    uart_print_nbr(light);
-    uart_printstr("\r\n");
+    // uart_printstr("ADC light ret :");
+    // uart_print_nbr(light);
+    // uart_printstr("\r\n");
 }

@@ -7,8 +7,8 @@
 
 void check_brightness();
 
-#define SHADOW_LIMIT 100
-#define BRIGTH_LIMIT 150
+#define SHADOW_LIMIT 150
+#define BRIGTH_LIMIT 50
 
 void check_brightness();
 
