@@ -9,13 +9,13 @@ uint8_t heat;
 
 
 emotion_func_t get_cold(){
-    if (heat < COLD_LIMIT)
+    if (heat > COLD_LIMIT)
         return react_cold;
     return 0;
 }
 
 emotion_func_t get_hot(){
-    if(heat > HOT_LIMIT)
+    if(heat < HOT_LIMIT)
         return react_hot;
     return 0;
 
@@ -31,8 +31,4 @@ void check_heat(){
     ADCSRA |= (1 << ADSC);
     while(ADCSRA & (1 << ADSC));
     heat = ADCH;
-
-    // uart_printstr("heat value is :");
-    // uart_print_nbr(heat);
-    // uart_printstr("\r\n");
 }
