@@ -112,7 +112,7 @@ void check_vital(){
 void short_emotion(){
     uint16_t rand_react;
     // behaviourState.emotionDuration = SHORT;
-    behaviourState.lastEmotionDurationSwitch = millis();
+    behaviourState.lastEmotionDurationSwitch = millis();//restart 10sec chrono
 
     refresh_emotion_tab();
 
@@ -165,7 +165,7 @@ void behaviour_update(){
     if(behaviourState.mood != behaviourState.lastMood)
     {
         // behaviourState.emotionDuration = LONG;
-        behaviourState.lastEmotionDurationSwitch = millis();
+        behaviourState.lastEmotionDurationSwitch = millis();//restart 10sec chrono
 
     
         if(behaviourState.happyness < 10)

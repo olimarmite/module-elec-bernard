@@ -136,7 +136,7 @@ int main() {
             media_change_volume(volume_get());
         }
         behaviour_update();
-        eyes_update();
+        // eyes_update();
         head_led_update();
     }
 }

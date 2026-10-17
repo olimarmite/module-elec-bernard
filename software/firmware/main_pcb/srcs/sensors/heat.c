@@ -1,6 +1,8 @@
 #include "heat.h"
 #include "eyes_animations.h"
 #include "expressions.h"
+#include "uart.h"
+#include <stdint.h>
 
 uint8_t heat;
 
@@ -29,4 +31,8 @@ void check_heat(){
     ADCSRA |= (1 << ADSC);
     while(ADCSRA & (1 << ADSC));
     heat = ADCH;
+
+    // uart_printstr("heat value is :");
+    // uart_print_nbr(heat);
+    // uart_printstr("\r\n");
 }

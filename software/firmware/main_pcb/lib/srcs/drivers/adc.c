@@ -1,6 +1,9 @@
 #include "adc.h"
 
 void adc_init(){
+
+    DDRF &= ~(1 << DDF0);//set heat in input
+
     //ADC enable
     ADCSRA |= (1 << ADEN);
 
