@@ -1,7 +1,7 @@
 #include "light.h"
 #include <stdint.h>
 #include "expressions.h"
-
+#include "uart.h"
 
 uint8_t light;
 
@@ -28,4 +28,8 @@ void check_brightness(){
     ADCSRA |= (1 << ADSC);
     while(ADCSRA & (1 << ADSC));
     light = ADCH;
+
+    uart_printstr("ADC light ret :");
+    uart_print_nbr(light);
+    uart_printstr("\r\n");
 }
