@@ -1,6 +1,8 @@
 #ifndef BEHAVIOUR_H
 #define BEHAVIOUR_H
 
+#include "mmwave.h"
+
 
 #define YES 1
 #define NO 0
@@ -25,13 +27,15 @@ typedef enum
     VERY_HAPPY//246-255
 } mood;
 
+// reactive_emotion() events
 typedef enum
 {
-    NEXT_BUTTON,
-    PREV_BUTTON,
-    PAT_PAT,
-    SHORT_REACT_EMOTION_TAB_SIZE,
-} shortReactEmotion;
+    EVENT_BUTTON_PREV,
+    EVENT_BUTTON_NEXT,
+    EVENT_BUTTON_PAUSE,
+    EVENT_BUTTON_HEAD,
+    EVENT_HUMAN_ENTERED,
+} reactive_event_t;
 
 typedef enum
 {
@@ -40,7 +44,7 @@ typedef enum
     BRIGTH,
     SHADOW,
     LOOK,
-    HUMAN_AROUND,
+    LONELY,
     SHORT_EMOTION_TAB_SIZE,
 } shortEmotion;
 
@@ -60,7 +64,11 @@ static struct behaviour_state
 
 
 void behaviour_update();
-void reactive_emotion(uint8_t event);
+void reactive_emotion(reactive_event_t event);
 void change_happyness(int16_t changeValue);
+
+emotion_func_t get_look_at_human();
+emotion_func_t get_lonely();
+void look_at(const ld2450_target_t *target);
 
 #endif

@@ -290,8 +290,8 @@ static const keyframe_t eyesAnimationreact_look_right[] PROGMEM = {
   { 60, 0xFF, &eyesFramesreact_look_right[0] }
 };
 
-// react_look_right2: 7 keyframes, 3 frames, 1060 ms
-static const eyes_frame_t eyesFramesreact_look_right2[3] PROGMEM = {
+// react_look_left: 7 keyframes, 3 frames, 1060 ms
+static const eyes_frame_t eyesFramesreact_look_left[3] PROGMEM = {
   { // 0
     { // left
       0b00000000,
@@ -360,14 +360,93 @@ static const eyes_frame_t eyesFramesreact_look_right2[3] PROGMEM = {
   }
 };
 
-static const keyframe_t eyesAnimationreact_look_right2[] PROGMEM = {
-  { 200, 0xFF, &eyesFramesreact_look_right2[0] },
-  { 300, 0xFF, &eyesFramesreact_look_right2[1] },
-  { 100, 0xBB, &eyesFramesreact_look_right2[1] },
-  { 200, 0xFF, &eyesFramesreact_look_right2[1] },
-  { 100, 0xCC, &eyesFramesreact_look_right2[2] },
-  { 100, 0xFF, &eyesFramesreact_look_right2[1] },
-  { 60, 0xFF, &eyesFramesreact_look_right2[0] }
+static const keyframe_t eyesAnimationreact_look_left[] PROGMEM = {
+  { 200, 0xFF, &eyesFramesreact_look_left[0] },
+  { 300, 0xFF, &eyesFramesreact_look_left[1] },
+  { 100, 0xBB, &eyesFramesreact_look_left[1] },
+  { 200, 0xFF, &eyesFramesreact_look_left[1] },
+  { 100, 0xCC, &eyesFramesreact_look_left[2] },
+  { 100, 0xFF, &eyesFramesreact_look_left[1] },
+  { 60, 0xFF, &eyesFramesreact_look_left[0] }
+};
+
+// react_look_front: 6 keyframes, 3 frames, 1410 ms
+static const eyes_frame_t eyesFramesreact_look_front[3] PROGMEM = {
+  { // 0
+    { // left
+      0b00000000,
+      0b00000000,
+      0b00000000,
+      0b00111100,
+      0b00111100,
+      0b00000000,
+      0b00000000,
+      0b00000000
+    },
+    { // right
+      0b00000000,
+      0b00000000,
+      0b00000000,
+      0b00111100,
+      0b00111100,
+      0b00000000,
+      0b00000000,
+      0b00000000
+    }
+  },
+  { // 1
+    { // left
+      0b00000000,
+      0b00000000,
+      0b00011000,
+      0b00011000,
+      0b00011000,
+      0b00011000,
+      0b00011000,
+      0b00000000
+    },
+    { // right
+      0b00000000,
+      0b00000000,
+      0b00011000,
+      0b00011000,
+      0b00011000,
+      0b00011000,
+      0b00011000,
+      0b00000000
+    }
+  },
+  { // 2
+    { // left
+      0b00000000,
+      0b00011000,
+      0b00011000,
+      0b00011000,
+      0b00011000,
+      0b00011000,
+      0b00011000,
+      0b00000000
+    },
+    { // right
+      0b00000000,
+      0b00011000,
+      0b00011000,
+      0b00011000,
+      0b00011000,
+      0b00011000,
+      0b00011000,
+      0b00000000
+    }
+  }
+};
+
+static const keyframe_t eyesAnimationreact_look_front[] PROGMEM = {
+  { 70, 0x99, &eyesFramesreact_look_front[0] },
+  { 120, 0xCC, &eyesFramesreact_look_front[1] },
+  { 600, 0xFF, &eyesFramesreact_look_front[2] },
+  { 250, 0xFF, &eyesFramesreact_look_front[1] },
+  { 70, 0xAA, &eyesFramesreact_look_front[0] },
+  { 300, 0xFF, &eyesFramesreact_look_front[1] }
 };
 
 // react_heart: 7 keyframes, 1 frames, 1010 ms
@@ -1557,90 +1636,8 @@ static const keyframe_t eyesAnimationreact_cold[] PROGMEM = {
   { 200, 0xFF, &eyesFramesreact_cold[3] }
 };
 
-// react_heat: 9 keyframes, 3 frames, 1800 ms
-static const eyes_frame_t eyesFramesreact_heat[3] PROGMEM = {
-  { // 0
-    { // left
-      0b00000000,
-      0b00011100,
-      0b00100010,
-      0b00101010,
-      0b00101010,
-      0b00100010,
-      0b00011100,
-      0b00000000
-    },
-    { // right
-      0b00000000,
-      0b00011100,
-      0b00100010,
-      0b00101010,
-      0b00101010,
-      0b00100010,
-      0b00011100,
-      0b00000000
-    }
-  },
-  { // 1
-    { // left
-      0b00000000,
-      0b00000000,
-      0b00011100,
-      0b00101010,
-      0b00101010,
-      0b00100010,
-      0b00011100,
-      0b00000000
-    },
-    { // right
-      0b00000000,
-      0b00000000,
-      0b00011100,
-      0b00101010,
-      0b00101010,
-      0b00100010,
-      0b00011100,
-      0b00000000
-    }
-  },
-  { // 2
-    { // left
-      0b00000000,
-      0b00111100,
-      0b01000010,
-      0b00100010,
-      0b01000100,
-      0b01100010,
-      0b00111100,
-      0b00000000
-    },
-    { // right
-      0b00000000,
-      0b00111100,
-      0b01000010,
-      0b00100100,
-      0b01000010,
-      0b01100010,
-      0b00111100,
-      0b00000000
-    }
-  }
-};
-
-static const keyframe_t eyesAnimationreact_heat[] PROGMEM = {
-  { 200, 0xFF, &eyesFramesreact_heat[0] },
-  { 200, 0xFF, &eyesFramesreact_heat[1] },
-  { 200, 0xFF, &eyesFramesreact_heat[0] },
-  { 200, 0xFF, &eyesFramesreact_heat[0] },
-  { 200, 0xFF, &eyesFramesreact_heat[1] },
-  { 200, 0xFF, &eyesFramesreact_heat[0] },
-  { 200, 0xFF, &eyesFramesreact_heat[2] },
-  { 200, 0xFF, &eyesFramesreact_heat[0] },
-  { 200, 0xFF, &eyesFramesreact_heat[0] }
-};
-
-// react_heatCopyCopy: 12 keyframes, 12 frames, 1920 ms
-static const eyes_frame_t eyesFramesreact_heatCopyCopy[12] PROGMEM = {
+// react_heat: 12 keyframes, 12 frames, 1920 ms
+static const eyes_frame_t eyesFramesreact_heat[12] PROGMEM = {
   { // 0
     { // left
       0b00100010,
@@ -1907,26 +1904,280 @@ static const eyes_frame_t eyesFramesreact_heatCopyCopy[12] PROGMEM = {
   }
 };
 
-static const keyframe_t eyesAnimationreact_heatCopyCopy[] PROGMEM = {
-  { 160, 0xFF, &eyesFramesreact_heatCopyCopy[0] },
-  { 160, 0xFF, &eyesFramesreact_heatCopyCopy[1] },
-  { 160, 0xFF, &eyesFramesreact_heatCopyCopy[2] },
-  { 160, 0xFF, &eyesFramesreact_heatCopyCopy[3] },
-  { 160, 0xFF, &eyesFramesreact_heatCopyCopy[4] },
-  { 160, 0xFF, &eyesFramesreact_heatCopyCopy[5] },
-  { 160, 0xFF, &eyesFramesreact_heatCopyCopy[6] },
-  { 160, 0xFF, &eyesFramesreact_heatCopyCopy[7] },
-  { 160, 0xFF, &eyesFramesreact_heatCopyCopy[8] },
-  { 160, 0xFF, &eyesFramesreact_heatCopyCopy[9] },
-  { 160, 0xFF, &eyesFramesreact_heatCopyCopy[10] },
-  { 160, 0xFF, &eyesFramesreact_heatCopyCopy[11] }
+static const keyframe_t eyesAnimationreact_heat[] PROGMEM = {
+  { 160, 0xFF, &eyesFramesreact_heat[0] },
+  { 160, 0xFF, &eyesFramesreact_heat[1] },
+  { 160, 0xFF, &eyesFramesreact_heat[2] },
+  { 160, 0xFF, &eyesFramesreact_heat[3] },
+  { 160, 0xFF, &eyesFramesreact_heat[4] },
+  { 160, 0xFF, &eyesFramesreact_heat[5] },
+  { 160, 0xFF, &eyesFramesreact_heat[6] },
+  { 160, 0xFF, &eyesFramesreact_heat[7] },
+  { 160, 0xFF, &eyesFramesreact_heat[8] },
+  { 160, 0xFF, &eyesFramesreact_heat[9] },
+  { 160, 0xFF, &eyesFramesreact_heat[10] },
+  { 160, 0xFF, &eyesFramesreact_heat[11] }
+};
+
+// react_too_close: 11 keyframes, 5 frames, 1960 ms
+static const eyes_frame_t eyesFramesreact_too_close[5] PROGMEM = {
+  { // 0
+    { // left
+      0b00000000,
+      0b00011100,
+      0b00100010,
+      0b00101010,
+      0b00101010,
+      0b00100010,
+      0b00011100,
+      0b00000000
+    },
+    { // right
+      0b00000000,
+      0b00011100,
+      0b00100010,
+      0b00101010,
+      0b00101010,
+      0b00100010,
+      0b00011100,
+      0b00000000
+    }
+  },
+  { // 1
+    { // left
+      0b00000000,
+      0b00000000,
+      0b00011100,
+      0b00100010,
+      0b00101010,
+      0b00100010,
+      0b00011100,
+      0b00000000
+    },
+    { // right
+      0b00000000,
+      0b00000000,
+      0b00011100,
+      0b00100010,
+      0b00101010,
+      0b00100010,
+      0b00011100,
+      0b00000000
+    }
+  },
+  { // 2
+    { // left
+      0b00000000,
+      0b00000000,
+      0b00001110,
+      0b00100010,
+      0b00101010,
+      0b00100010,
+      0b00011100,
+      0b00000000
+    },
+    { // right
+      0b00000000,
+      0b00000000,
+      0b01110000,
+      0b01000100,
+      0b01010100,
+      0b01000100,
+      0b00111000,
+      0b00000000
+    }
+  },
+  { // 3
+    { // left
+      0b00000000,
+      0b00000000,
+      0b00001110,
+      0b00110010,
+      0b01001010,
+      0b01000010,
+      0b00111100,
+      0b00000000
+    },
+    { // right
+      0b00000000,
+      0b00000000,
+      0b01110000,
+      0b01001100,
+      0b01010010,
+      0b01000010,
+      0b00111100,
+      0b00000000
+    }
+  },
+  { // 4
+    { // left
+      0b00000000,
+      0b00000000,
+      0b00011100,
+      0b01100100,
+      0b10010100,
+      0b10000100,
+      0b01111000,
+      0b00000000
+    },
+    { // right
+      0b00000000,
+      0b00000000,
+      0b00111000,
+      0b00100110,
+      0b00101001,
+      0b00100001,
+      0b00011110,
+      0b00000000
+    }
+  }
+};
+
+static const keyframe_t eyesAnimationreact_too_close[] PROGMEM = {
+  { 120, 0xFF, &eyesFramesreact_too_close[0] },
+  { 90, 0xCC, &eyesFramesreact_too_close[1] },
+  { 90, 0xAA, &eyesFramesreact_too_close[2] },
+  { 300, 0x88, &eyesFramesreact_too_close[3] },
+  { 110, 0x88, &eyesFramesreact_too_close[4] },
+  { 110, 0x88, &eyesFramesreact_too_close[3] },
+  { 110, 0x88, &eyesFramesreact_too_close[4] },
+  { 600, 0x88, &eyesFramesreact_too_close[3] },
+  { 90, 0xAA, &eyesFramesreact_too_close[2] },
+  { 90, 0xCC, &eyesFramesreact_too_close[1] },
+  { 250, 0xFF, &eyesFramesreact_too_close[0] }
+};
+
+// mood_lonely: 8 keyframes, 5 frames, 5200 ms
+static const eyes_frame_t eyesFramesmood_lonely[5] PROGMEM = {
+  { // 0
+    { // left
+      0b00000000,
+      0b00001100,
+      0b00111110,
+      0b01101110,
+      0b01100110,
+      0b01100110,
+      0b00111100,
+      0b00000000
+    },
+    { // right
+      0b00000000,
+      0b00110000,
+      0b01111100,
+      0b01101110,
+      0b01100110,
+      0b01100110,
+      0b00111100,
+      0b00000000
+    }
+  },
+  { // 1
+    { // left
+      0b00000000,
+      0b00001100,
+      0b00111110,
+      0b01011110,
+      0b01001110,
+      0b01001110,
+      0b00111100,
+      0b00000000
+    },
+    { // right
+      0b00000000,
+      0b00110000,
+      0b01111100,
+      0b01011110,
+      0b01001110,
+      0b01001110,
+      0b00111100,
+      0b00000000
+    }
+  },
+  { // 2
+    { // left
+      0b00000000,
+      0b00001100,
+      0b00111110,
+      0b01110110,
+      0b01110010,
+      0b01110010,
+      0b00111100,
+      0b00000000
+    },
+    { // right
+      0b00000000,
+      0b00110000,
+      0b01111100,
+      0b01110110,
+      0b01110010,
+      0b01110010,
+      0b00111100,
+      0b00000000
+    }
+  },
+  { // 3
+    { // left
+      0b00000000,
+      0b00000000,
+      0b00000000,
+      0b01111110,
+      0b01111110,
+      0b00000000,
+      0b00000000,
+      0b00000000
+    },
+    { // right
+      0b00000000,
+      0b00000000,
+      0b00000000,
+      0b01111110,
+      0b01111110,
+      0b00000000,
+      0b00000000,
+      0b00000000
+    }
+  },
+  { // 4
+    { // left
+      0b00000000,
+      0b00000000,
+      0b00000000,
+      0b00000000,
+      0b00000000,
+      0b01111110,
+      0b01111110,
+      0b00000000
+    },
+    { // right
+      0b00000000,
+      0b00000000,
+      0b00000000,
+      0b00000000,
+      0b00000000,
+      0b01111110,
+      0b01111110,
+      0b00000000
+    }
+  }
+};
+
+static const keyframe_t eyesAnimationmood_lonely[] PROGMEM = {
+  { 1200, 0x99, &eyesFramesmood_lonely[0] },
+  { 600, 0x99, &eyesFramesmood_lonely[1] },
+  { 300, 0x99, &eyesFramesmood_lonely[0] },
+  { 600, 0x99, &eyesFramesmood_lonely[2] },
+  { 300, 0x99, &eyesFramesmood_lonely[0] },
+  { 700, 0x66, &eyesFramesmood_lonely[3] },
+  { 500, 0x55, &eyesFramesmood_lonely[4] },
+  { 1000, 0x99, &eyesFramesmood_lonely[0] }
 };
 
 const animation_t eyeAnimationMap[EYES_ANIMATION_COUNT] = {
   [EYES_ANIMATION_MOOD_HAPPY] = { eyesAnimationmood_happy, ARRAY_SIZE(eyesAnimationmood_happy), 1 },
   [EYES_ANIMATION_REACT_SMILE] = { eyesAnimationreact_smile, ARRAY_SIZE(eyesAnimationreact_smile), 1 },
   [EYES_ANIMATION_REACT_LOOK_RIGHT] = { eyesAnimationreact_look_right, ARRAY_SIZE(eyesAnimationreact_look_right), 1 },
-  [EYES_ANIMATION_REACT_LOOK_RIGHT2] = { eyesAnimationreact_look_right2, ARRAY_SIZE(eyesAnimationreact_look_right2), 1 },
+  [EYES_ANIMATION_REACT_LOOK_LEFT] = { eyesAnimationreact_look_left, ARRAY_SIZE(eyesAnimationreact_look_left), 1 },
+  [EYES_ANIMATION_REACT_LOOK_FRONT] = { eyesAnimationreact_look_front, ARRAY_SIZE(eyesAnimationreact_look_front), 1 },
   [EYES_ANIMATION_REACT_HEART] = { eyesAnimationreact_heart, ARRAY_SIZE(eyesAnimationreact_heart), 1 },
   [EYES_ANIMATION_MOOD_SAD] = { eyesAnimationmood_sad, ARRAY_SIZE(eyesAnimationmood_sad), 1 },
   [EYES_ANIMATION_MOOD_BORED] = { eyesAnimationmood_bored, ARRAY_SIZE(eyesAnimationmood_bored), 1 },
@@ -1936,5 +2187,6 @@ const animation_t eyeAnimationMap[EYES_ANIMATION_COUNT] = {
   [EYES_ANIMATION_REACT_SMILE_SPARKLE] = { eyesAnimationreact_smile_sparkle, ARRAY_SIZE(eyesAnimationreact_smile_sparkle), 1 },
   [EYES_ANIMATION_REACT_COLD] = { eyesAnimationreact_cold, ARRAY_SIZE(eyesAnimationreact_cold), 1 },
   [EYES_ANIMATION_REACT_HEAT] = { eyesAnimationreact_heat, ARRAY_SIZE(eyesAnimationreact_heat), 1 },
-  [EYES_ANIMATION_REACT_HEAT_COPY_COPY] = { eyesAnimationreact_heatCopyCopy, ARRAY_SIZE(eyesAnimationreact_heatCopyCopy), 1 }
+  [EYES_ANIMATION_REACT_TOO_CLOSE] = { eyesAnimationreact_too_close, ARRAY_SIZE(eyesAnimationreact_too_close), 1 },
+  [EYES_ANIMATION_MOOD_LONELY] = { eyesAnimationmood_lonely, ARRAY_SIZE(eyesAnimationmood_lonely), 1 }
 };

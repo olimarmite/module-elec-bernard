@@ -38,6 +38,7 @@ SRCS+=./srcs/actuators/head_leds/head_led.c
 SRCS+=./srcs/utils/deltatime.c
 SRCS+=./srcs/logic/expressions.c
 SRCS+=./srcs/logic/behaviour.c
+SRCS+=./srcs/logic/behaviour/behaviour_proximity.c
 SRCS+=./srcs/screen/ssd1322.c
 SRCS+=./srcs/screen/screen.c
 

@@ -99,31 +99,37 @@ int main() {
         if (is_button_short_pressed(BUTTON_ID_PAUSE))
         {
             // uart_printstr("Short press on Pause\r\n");
-            reactive_emotion(BUTTON_ID_PAUSE);
+            reactive_emotion(EVENT_BUTTON_PAUSE);
             media_pause();
         }
 
         if (is_button_short_pressed(BUTTON_ID_NEXT))
         {
             // uart_printstr("Short press on Pause\r\n");
-            reactive_emotion(BUTTON_ID_NEXT);
+            reactive_emotion(EVENT_BUTTON_NEXT);
             media_next();
         }
 
         if (is_button_short_pressed(BUTTON_ID_PREV))
         {
             // uart_printstr("Short press on Pause\r\n");
-            reactive_emotion(BUTTON_ID_PREV);
+            reactive_emotion(EVENT_BUTTON_PREV);
             media_previous();
         }
 
         if (is_button_short_pressed(BUTTON_ID_HEAD))
         {
-            reactive_emotion(BUTTON_ID_HEAD);
+            reactive_emotion(EVENT_BUTTON_HEAD);
             uart_printstr("TAP\r\n");
             
         }
 
+
+        if (mmwave_human_entered())
+            reactive_emotion(EVENT_HUMAN_ENTERED);
+
+        if (mmwave_is_target_moving())
+            look_at(mmwave_get_fastest_target());
 
         if (has_volume_changed())
         {

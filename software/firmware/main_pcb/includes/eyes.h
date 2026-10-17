@@ -39,6 +39,7 @@ void eyes_animation_play(
     uint8_t layer
 );
 void eyes_update();
+void eyes_animation_stop(uint8_t layer);
 
 
 #endif
