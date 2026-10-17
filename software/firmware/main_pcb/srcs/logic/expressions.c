@@ -46,24 +46,26 @@ void eye_play_react(eyes_animations_id_t animationId)
     eyes_animation_play_by_id(animationId, ANIMATION_MODE_SINGLE, 1);
 }
 
-void is_cold()
+void react_cold()
 {
+    head_led_set_cheek_color(COLOR_BLUE);
+    head_led_set_main_color(COLOR_WHITE);
+    head_led_set_secondary_color(COLOR_BLUE);
     eye_play_react(EYES_ANIMATION_REACT_COLD);
-    head_led_set_main_color(COLOR_BLUE);
 }
 
-void is_hot()
+void react_hot()
 {
     eye_play_react(EYES_ANIMATION_REACT_HEAT_COPY_COPY);
     head_led_set_main_color(COLOR_RED);
 }
 
-void is_bright()
+void react_bright()
 {
 
 }
 
-void is_dark()
+void react_dark()
 {
 
 }
