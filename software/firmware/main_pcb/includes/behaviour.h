@@ -7,14 +7,23 @@
 #define SHORT 1
 #define LONG 0
 
-#define VERY_SAD 10//0-9
-#define SAD 90//10-89
-#define NORMAL 166//90-166
-#define HAPPY 245//167-245
-#define VERY_HAPPY 255//246-255
+// #define VERY_SAD 10//0-9
+// #define SAD 90//10-89
+// #define NORMAL 166//90-166
+// #define HAPPY 245//167-245
+// #define VERY_HAPPY 255//246-255
 
 
 typedef void (*emotion_func_t)(void);
+
+typedef enum
+{
+    VERY_SAD,//0-9
+    SAD,//10-89
+    NORMAL,//90-166
+    HAPPY,//167-245
+    VERY_HAPPY//246-255
+} mood;
 
 typedef enum
 {
@@ -37,10 +46,12 @@ typedef enum
 
 static struct behaviour_state
 {
-    uint8_t happyness;
+    int16_t happyness;
     uint8_t stimulation;
     uint8_t readyForNewStimulation;
     uint8_t emotionDuration;
+    uint8_t mood;
+    uint8_t lastMood;
     uint16_t lastStimulationTime;
     uint16_t lastFun;
     uint16_t lastEmotionDurationSwitch;
@@ -50,5 +61,6 @@ static struct behaviour_state
 
 void behaviour_update();
 void reactive_emotion(uint8_t event);
+void change_happyness(int16_t changeValue);
 
 #endif

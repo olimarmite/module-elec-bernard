@@ -132,7 +132,7 @@ t_color compute_pixel_color(uint8_t ledId){
     {
         headState.frameTime = millis();
     }
-    if (ledId <= 2) // TODO Check
+    if (ledId < 2) // TODO Check
     {
         return compute_cheek_pixel_color(ledId);
     }    
