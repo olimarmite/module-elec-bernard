@@ -7,6 +7,8 @@
 #include "heat.h"
 #include "light.h"
 #include "expressions.h"
+#include "head_led.h"
+
 
 #include <stdint.h>
 
@@ -25,17 +27,17 @@ uint16_t xorshift16(void)
     return x;
 }
 
-void change_happyness(int8_t changeValue){
+void change_happyness(int16_t changeValue){
     if (changeValue < 0)
     {
-        if (behaviourState.happyness + changeValue > behaviourState.happyness)
+        if (behaviourState.happyness + changeValue < 0)
             behaviourState.happyness = 0;
         else
             behaviourState.happyness += changeValue;
     }
     else
     {
-        if (behaviourState.happyness + changeValue < behaviourState.happyness)
+        if (behaviourState.happyness + changeValue > 255)
             behaviourState.happyness = 255;
         else
             behaviourState.happyness += changeValue;
@@ -46,17 +48,17 @@ void stimulate(){
 
 }
 
-//check if bernard can be stimulated again
-uint8_t ask_stimulation(){
-    behaviourState.lastFun = millis();//set last stimulation for long term
-    if(behaviourState.readyForNewStimulation)//check if can be stimulated again
-    { 
-        behaviourState.lastStimulationTime = millis();//start timer for new stimulation
-        behaviourState.readyForNewStimulation = NO;//bernard is now not ready to be stimulated again
-        return YES;//can be stimulated
-    }
-    return NO;//can not
-}
+// //check if bernard can be stimulated again
+// uint8_t ask_stimulation(){
+//     behaviourState.lastFun = millis();//set last stimulation for long term
+//     if(behaviourState.readyForNewStimulation)//check if can be stimulated again
+//     { 
+//         behaviourState.lastStimulationTime = millis();//start timer for new stimulation
+//         behaviourState.readyForNewStimulation = NO;//bernard is now not ready to be stimulated again
+//         return YES;//can be stimulated
+//     }
+//     return NO;//can not
+// }
 
 //must be called when exterior stimulation is trigered
 void reactive_emotion(uint8_t event){
@@ -69,7 +71,7 @@ void reactive_emotion(uint8_t event){
             ;//play 'PREV' animaton
             break;
         case BUTTON_ID_HEAD:
-            ;//play PAT PAT
+            react_pat_pat();//play PAT PAT
             break;
         case BUTTON_ID_NEXT:
             ;//play next
@@ -106,7 +108,7 @@ void check_vital(){
     if(emotionTab[HOT])
         change_happyness(-2);
     if(emotionTab[BRIGTH])
-        change_happyness(+2);
+        change_happyness(-2);
     if(emotionTab[SHADOW])
         change_happyness(-2);
     if(emotionTab[LOOK])
@@ -115,13 +117,12 @@ void check_vital(){
         change_happyness(-10);
 }
  
-//add fonction in expression.c and return it with a get fnct  
+//add fonction in expression.c and return it with a get fnct
 void short_emotion(){
     uint16_t ran;
     behaviourState.emotionDuration = SHORT;
     behaviourState.lastEmotionDurationSwitch = millis();
 
-    // emotion_func_t *emotionTab = get_emotion_tab();
     refresh_emotion_tab();
 
     for(uint8_t i = 0; i < 20; i ++)
@@ -132,15 +133,33 @@ void short_emotion(){
     }
     if (emotionTab[ran])
         emotionTab[ran]();
+    // react_heart();
 }
 
 
+void update_mood(void)
+{
+    if (behaviourState.happyness < 10)
+        behaviourState.mood = VERY_SAD;
+    else if (behaviourState.happyness < 90)
+        behaviourState.mood = SAD;
+    else if (behaviourState.happyness < 167)
+        behaviourState.mood = NORMAL;
+    else if (behaviourState.happyness < 246)
+        behaviourState.mood = HAPPY;
+    else
+        behaviourState.mood = VERY_HAPPY;
+}
+
 
 void behaviour_update(){
-    if(millis_since(behaviourState.lastStimulationTime) > 10000)// make bernard able to be stimulated again 10sec after last stumulation
-        behaviourState.readyForNewStimulation = YES;
-    if(millis_since(behaviourState.lastFun) > 60000)//after 1min without stimulation, B is slowly geting bored
-        change_happyness(-1);
+    // if(millis_since(behaviourState.lastStimulationTime) > 10000)// make bernard able to be stimulated again 10sec after last stumulation
+    //     behaviourState.readyForNewStimulation = YES;
+    if(millis_since(behaviourState.lastFun) > 6000)//after 1min without stimulation, B is slowly geting bored
+    {
+        behaviourState.lastFun = millis(); 
+        change_happyness(-5);
+    }
     if(millis_since(behaviourState.lastVitalCheck) > 1000)//check vitals every sec
         check_vital();
 
@@ -148,30 +167,37 @@ void behaviour_update(){
     if(behaviourState.emotionDuration == LONG && millis_since(behaviourState.lastEmotionDurationSwitch) > 8000)//2sec on 10 play a short animation
         short_emotion();
 
-    if(behaviourState.emotionDuration == SHORT && millis_since(behaviourState.lastEmotionDurationSwitch) > 2000)//rest of time, play mood
+    update_mood();
+
+    // if(behaviourState.emotionDuration == SHORT && millis_since(behaviourState.lastEmotionDurationSwitch) > 2000)//rest of time, play mood
+    if(behaviourState.mood != behaviourState.lastMood)
     {
         behaviourState.emotionDuration = LONG;
         behaviourState.lastEmotionDurationSwitch = millis();
 
-        if(behaviourState.happyness < VERY_SAD)
+    
+        if(behaviourState.happyness < 10)
         {
-            eye_play_mood(EYES_ANIMATION_MOOD_CRY);//is very sad;
+            mood_cry_start();
         }
-        else if(behaviourState.happyness < SAD)
+        else if(behaviourState.happyness < 90)
         {
-            eye_play_mood(EYES_ANIMATION_MOOD_SAD);//is quite sad;
+            mood_sad_start();
         }
-        else if(behaviourState.happyness < NORMAL)
+        else if(behaviourState.happyness < 170)
         {
-            eye_play_mood(EYES_ANIMATION_MOOD_IDLE);//is ok
+            mood_idle_start();
         }
-        else if(behaviourState.happyness < HAPPY)
+        else if(behaviourState.happyness < 245)
         {
-            eye_play_mood(EYES_ANIMATION_MOOD_HAPPY);//is happy;
+            mood_happy_start();
         }
-        else if(behaviourState.happyness < VERY_HAPPY)
+        else if(behaviourState.happyness < 255)
         {
-            eye_play_mood(EYES_ANIMATION_REACT_SMILE_SPARKLE);//VERRY HAPPY
+            mood_idle_sparkle();
         }
+        behaviourState.lastMood = behaviourState.mood;
     }
+    eyes_update();
+    head_led_update();
 }

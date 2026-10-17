@@ -17,5 +17,9 @@ void is_dark();
 void mood_sad_start();
 void mood_idle_start();
 void mood_happy_start();
+void react_heart();
+void react_pat_pat();
+void mood_cry_start();
+void mood_idle_sparkle();
 
 #endif

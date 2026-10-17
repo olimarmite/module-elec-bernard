@@ -119,6 +119,7 @@ int main() {
 
         if (is_button_short_pressed(BUTTON_ID_HEAD))
         {
+            reactive_emotion(BUTTON_ID_HEAD);
             uart_printstr("TAP\r\n");
             
         }
