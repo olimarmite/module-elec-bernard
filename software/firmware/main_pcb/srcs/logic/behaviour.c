@@ -54,20 +54,26 @@ void change_happyness(int16_t changeValue){
 // }
 
 //must be called when exterior stimulation is trigered
-void reactive_emotion(uint8_t event){
+void reactive_emotion(reactive_event_t event){
     behaviourState.emotionDuration = SHORT;
     behaviourState.lastEmotionDurationSwitch = millis();
 
     switch (event)
     {
-        case BUTTON_ID_PREV:
+        case EVENT_BUTTON_PREV:
             ;//play 'PREV' animaton
             break;
-        case BUTTON_ID_HEAD:
+        case EVENT_BUTTON_HEAD:
             react_pat_pat();//play PAT PAT
             break;
-        case BUTTON_ID_NEXT:
+        case EVENT_BUTTON_NEXT:
             ;//play next
+            break;
+        case EVENT_BUTTON_PAUSE:
+            ;//play pause
+            break;
+        case EVENT_HUMAN_ENTERED:
+            look_at(mmwave_get_closest_target());
             break;
     }
 }
@@ -78,11 +84,8 @@ void refresh_emotion_tab(){
     emotionTab[HOT] = get_hot();
     emotionTab[BRIGTH] = get_bright();
     emotionTab[SHADOW] = get_shadow();
-    emotionTab[LOOK] = 0;
-    emotionTab[HUMAN_AROUND] = 0;
-
-    // emotionTab[LOOK] = get_human_position();
-    // emotionTab[HUMAN_AROUND] = get_presence();
+    emotionTab[LOOK] = get_look_at_human();
+    emotionTab[LONELY] = get_lonely();
 }
 
 void check_vital(){
@@ -101,7 +104,7 @@ void check_vital(){
         change_happyness(-2);
     if(emotionTab[LOOK])
         change_happyness(0);
-    if(emotionTab[HUMAN_AROUND])
+    if(emotionTab[LONELY])
         change_happyness(-10);
 }
  
@@ -120,7 +123,7 @@ void short_emotion(){
             break;
         rand_react = (rand_react + 1) % SHORT_EMOTION_TAB_SIZE;
     }
-    // emotionTab[rand_react] = is_hot;
+    // rand_react = LOOK;
     if(emotionTab[rand_react])
         emotionTab[rand_react]();
 }
@@ -153,7 +156,7 @@ void behaviour_update(){
         check_vital();
 
 
-    if(millis_since(behaviourState.lastEmotionDurationSwitch) > 10000)//2sec on 10 play a short animation
+    if(millis_since(behaviourState.lastEmotionDurationSwitch) > 5000)//2sec on 10 play a short animation
         short_emotion();
 
     update_mood();

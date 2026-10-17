@@ -46,6 +46,12 @@ void eye_play_react(eyes_animations_id_t animationId)
     eyes_animation_play_by_id(animationId, ANIMATION_MODE_SINGLE, 1);
 }
 
+//stop current react, back to mood
+void eye_stop_react()
+{
+    eyes_animation_stop(1);
+}
+
 void react_cold()
 {
     head_led_set_cheek_color(COLOR_BLUE);
@@ -56,7 +62,7 @@ void react_cold()
 
 void react_hot()
 {
-    eye_play_react(EYES_ANIMATION_REACT_HEAT_COPY_COPY);
+    eye_play_react(EYES_ANIMATION_REACT_HEAT);
     head_led_set_main_color(COLOR_RED);
 }
 
@@ -68,6 +74,31 @@ void react_bright()
 void react_dark()
 {
 
+}
+
+void react_look_left()
+{
+    eye_play_react(EYES_ANIMATION_REACT_LOOK_LEFT);
+}
+
+void react_look_right()
+{
+    eye_play_react(EYES_ANIMATION_REACT_LOOK_RIGHT);
+}
+
+void react_look_straight()
+{
+    eye_stop_react();
+}
+
+void react_too_close()
+{
+    eye_play_react(EYES_ANIMATION_REACT_TOO_CLOSE);
+}
+
+void react_lonely()
+{
+    eye_play_react(EYES_ANIMATION_MOOD_LONELY);
 }
 
 void react_pat_pat()

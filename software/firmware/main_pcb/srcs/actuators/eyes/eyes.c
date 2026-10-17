@@ -181,6 +181,28 @@ void eyes_update()
     animation_player_update(layer1, 1);
 }
 
+void eyes_animation_stop(uint8_t layer)
+{
+    animation_player_t *layer1 = &eyes_module_state.layer1Animation;
+    animation_player_t *layer2 = &eyes_module_state.layer2Animation;
+
+    switch (layer) {
+        case 0:
+            layer1->animationStatus = ANIMATION_STOPPED;
+            break;
+        case 1:
+            if (layer2->animationStatus != ANIMATION_PLAYING)
+                break;
+            layer2->animationStatus = ANIMATION_FINISHED;
+            // Show layer 0 again
+            if (layer1->animationStatus == ANIMATION_PLAYING)
+                animation_player_update_keyframe(layer1, 1);
+            break;
+        default:
+            break;
+    }
+}
+
 void eyes_animation_play(
     animation_t const *animation,
     animation_mode_t animationMode,
