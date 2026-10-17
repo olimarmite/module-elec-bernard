@@ -4,19 +4,17 @@
 
 uint8_t heat;
 
-void change_expression(){
 
-}
 
 emotion_func_t get_cold(){
-    if (heat < COLD)
-        return is_cold;
+    if (heat < COLD_LIMIT)
+        return react_cold;
     return 0;
 }
 
 emotion_func_t get_hot(){
-    if(heat > HOT)
-        return is_hot;
+    if(heat > HOT_LIMIT)
+        return react_hot;
     return 0;
 
 }

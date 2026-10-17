@@ -9,9 +9,6 @@
 #include "expressions.h"
 #include "head_led.h"
 
-
-#include <stdint.h>
-
 static emotion_func_t emotionTab[SHORT_EMOTION_TAB_SIZE];
 static uint16_t rng_state = 12345;
 
@@ -42,10 +39,6 @@ void change_happyness(int16_t changeValue){
         else
             behaviourState.happyness += changeValue;
     }
-}
-
-void stimulate(){
-
 }
 
 // //check if bernard can be stimulated again
@@ -81,9 +74,6 @@ void reactive_emotion(uint8_t event){
 
 
 void refresh_emotion_tab(){
-    // emotion_func_t emotionTab[SHORT_EMOTION_TAB_SIZE];
-
-
     emotionTab[COLD] = get_cold();
     emotionTab[HOT] = get_hot();
     emotionTab[BRIGTH] = get_bright();
@@ -93,8 +83,6 @@ void refresh_emotion_tab(){
 
     // emotionTab[LOOK] = get_human_position();
     // emotionTab[HUMAN_AROUND] = get_presence();
-
-    // return emotionTab;
 }
 
 void check_vital(){
@@ -119,21 +107,22 @@ void check_vital(){
  
 //add fonction in expression.c and return it with a get fnct
 void short_emotion(){
-    uint16_t ran;
-    behaviourState.emotionDuration = SHORT;
+    uint16_t rand_react;
+    // behaviourState.emotionDuration = SHORT;
     behaviourState.lastEmotionDurationSwitch = millis();
 
     refresh_emotion_tab();
 
-    for(uint8_t i = 0; i < 20; i ++)
+    rand_react = xorshift16() % SHORT_EMOTION_TAB_SIZE ;
+    for(uint8_t i = 0; i < SHORT_EMOTION_TAB_SIZE; i ++)
     {
-        ran = xorshift16() % SHORT_EMOTION_TAB_SIZE ;
-        if (emotionTab[ran])
+        if (emotionTab[rand_react])
             break;
+        rand_react = (rand_react + 1) % SHORT_EMOTION_TAB_SIZE;
     }
-    if (emotionTab[ran])
-        emotionTab[ran]();
-    // react_heart();
+    // emotionTab[rand_react] = is_hot;
+    if(emotionTab[rand_react])
+        emotionTab[rand_react]();
 }
 
 
@@ -164,7 +153,7 @@ void behaviour_update(){
         check_vital();
 
 
-    if(behaviourState.emotionDuration == LONG && millis_since(behaviourState.lastEmotionDurationSwitch) > 8000)//2sec on 10 play a short animation
+    if(millis_since(behaviourState.lastEmotionDurationSwitch) > 10000)//2sec on 10 play a short animation
         short_emotion();
 
     update_mood();
@@ -172,7 +161,7 @@ void behaviour_update(){
     // if(behaviourState.emotionDuration == SHORT && millis_since(behaviourState.lastEmotionDurationSwitch) > 2000)//rest of time, play mood
     if(behaviourState.mood != behaviourState.lastMood)
     {
-        behaviourState.emotionDuration = LONG;
+        // behaviourState.emotionDuration = LONG;
         behaviourState.lastEmotionDurationSwitch = millis();
 
     
@@ -198,6 +187,6 @@ void behaviour_update(){
         }
         behaviourState.lastMood = behaviourState.mood;
     }
-    eyes_update();
-    head_led_update();
+    // eyes_update();
+    // head_led_update();
 }

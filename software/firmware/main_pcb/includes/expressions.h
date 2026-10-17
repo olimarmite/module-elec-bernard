@@ -10,10 +10,10 @@ void expressions_init();
 void eye_play_mood(eyes_animations_id_t animationId);
 void eye_play_react(eyes_animations_id_t animationId);
 
-void is_cold();
-void is_hot();
-void is_bright();
-void is_dark();
+void react_cold();
+void react_hot();
+void react_bright();
+void react_dark();
 void mood_sad_start();
 void mood_idle_start();
 void mood_happy_start();

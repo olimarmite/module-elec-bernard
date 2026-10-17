@@ -7,13 +7,13 @@ uint8_t light;
 
 emotion_func_t get_bright(){
     if (light > BRIGTH)
-        return is_bright;
+        return react_bright;
     return 0;
 }
 
 emotion_func_t get_shadow(){
     if(light < SHADOW)
-        return is_dark;
+        return react_dark;
     return 0;
 }
 

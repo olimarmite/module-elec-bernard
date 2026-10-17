@@ -6,8 +6,8 @@
 #include "behaviour.h"
 
 
-#define COLD 100
-#define HOT 150
+#define COLD_LIMIT 100
+#define HOT_LIMIT 100
 
 emotion_func_t get_cold();
 emotion_func_t get_hot();

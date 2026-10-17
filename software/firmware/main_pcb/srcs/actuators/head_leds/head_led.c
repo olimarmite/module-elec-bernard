@@ -158,6 +158,11 @@ void head_led_set_main_color(t_color color)
     headState.mainColor = color;
 }
 
+void head_led_set_secondary_color(t_color color)
+{
+    headState.secondaryColor = color;
+}
+
 void head_led_set_cheek_color(t_color color)
 {
     headState.cheekColor = color;
