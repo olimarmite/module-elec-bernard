@@ -53,6 +53,11 @@ MKDIR=mkdir -p
 CPPFLAGS+=$(INC)
 CPPFLAGS += -D F_CPU=$(CPU_FREQUENCY)UL
 
+# make re I2S_PROBE=1 ...: builds the I2S logic analyser (lib/srcs/drivers/i2s.c)
+ifeq ($(I2S_PROBE),1)
+CPPFLAGS += -D I2S_PROBE
+endif
+
 NAME_HEX=$(NAME_BIN:%.bin=%.hex)
 OBJS=$(SRCS:$(SRCS_DIR)%.c=$(OBJ_DIR)%.o)
 OBJS+=$(LIB_SRCS:%.c=$(OBJ_DIR)lib/%.o)
