@@ -1,23 +1,40 @@
 #include <avr/interrupt.h>
 #include "i2c.h"
+#include "i2s.h"
 #include "link.h"
 #include "tas5805m.h"
 #include "time.h"
 #include "utils.h"
 
-/* TAS init test: once the amp answers (PVDD on), the start-up sequence up to
- * HiZ, then every 2 s its state, clock detection and faults logged to the
- * PC. No I2S clocks yet: a clock fault is expected. Init again if the amp
- * comes back after a PVDD loss. */
+/* I2S test: the clocks run first and the ring is fed with silence all the
+ * time. Once the amp answers: init, Play (volume muted, minimum gain),
+ * latched faults cleared. Every 2 s: state, clock detection, detected
+ * rate, faults and I2S underruns, logged to the PC. */
 
-// Test only: blocking, keeps the link going
+static uint8_t underruns;
+
+// Keeps the link going and the I2S ring full of silence
+static void service(void)
+{
+    link_service_update();
+    while (i2s_free_frames())
+    {
+        i2s_write_frame(0, 0);
+    }
+    if (i2s_take_underrun() && underruns < 255)
+    {
+        underruns++;
+    }
+}
+
+// Test only: blocking, keeps everything going
 static void wait_ms(uint16_t ms)
 {
     uint16_t start = millis();
 
     while (millis_since(start) < ms)
     {
-        link_service_update();
+        service();
     }
 }
 
@@ -25,7 +42,7 @@ static void log_wait(const char *text)
 {
     while (link_busy())
     {
-        link_service_update();
+        service();
     }
     link_log_ln(text);
 }
@@ -56,47 +73,67 @@ static void tas_report(void)
 {
     tas5805m_faults_t faults;
 
-    log_reg("POWER_STATE (2 = HiZ) ", TAS5805M_REG_POWER_STATE);
-    log_reg("CLKDET_STATUS ", TAS5805M_REG_CLKDET_STATUS);
+    log_reg("POWER_STATE (3 = Play) ", TAS5805M_REG_POWER_STATE);
+    log_reg("CLKDET_STATUS (8 = PLL locked) ", TAS5805M_REG_CLKDET_STATUS);
+    log_reg("FS_MON (9 = 48k class) ", TAS5805M_REG_FS_MON);
     if (tas5805m_read_faults(&faults) != I2C_ERROR_OK)
     {
         log_wait("TAS faults read failed");
         return;
     }
-    log_value("CHAN_FAULT ", faults.chanFault);
     log_value("GLOBAL_FAULT1 ", faults.globalFault1);
-    log_value("GLOBAL_FAULT2 ", faults.globalFault2);
-    log_value("OT_WARNING ", faults.otWarning);
+    log_value("CHAN_FAULT ", faults.chanFault);
     log_wait(tas5805m_fault_pin_active() ? "FAULTZ pin: fault" : "FAULTZ pin: ok");
+    if (faults.globalFault1 || faults.chanFault)
+    {
+        // Latched: cleared now, the next report shows if it comes back
+        tas5805m_clear_faults();
+        log_wait("faults cleared");
+    }
+    log_value("I2S underruns ", underruns);
+    underruns = 0;
+}
+
+static uint8_t tas_start(void)
+{
+    if (tas5805m_init() != I2C_ERROR_OK)
+    {
+        return 0;
+    }
+    wait_ms(5);
+    tas5805m_set_state(TAS5805M_STATE_PLAY);
+    wait_ms(10);
+    tas5805m_clear_faults();
+    log_value("TAS init + Play, addr ", tas5805m_address());
+    return 1;
 }
 
 int main(void)
 {
     time_init();
     link_init();
+    i2s_init();
     sei();
 
+    i2s_start(); // datasheet: the clocks before the amp's init
     log_wait("bonus boot");
     i2c_init(I2C_BDIV_400K);
     tas5805m_power_up();
 
-    uint8_t initialized = 0;
+    uint8_t started = 0;
 
     while (1)
     {
         if (!tas5805m_probe())
         {
             log_wait("TAS not found (PVDD on?)");
-            initialized = 0;
+            started = 0;
         }
-        else if (!initialized)
+        else if (!started)
         {
-            i2c_error_t error = tas5805m_init();
-            log_value(error == I2C_ERROR_OK ? "TAS init ok, addr " : "TAS init failed, addr ",
-                      tas5805m_address());
-            initialized = (error == I2C_ERROR_OK);
+            started = tas_start();
         }
-        if (initialized)
+        if (started)
         {
             tas_report();
         }
