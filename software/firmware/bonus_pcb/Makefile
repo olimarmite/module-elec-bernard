@@ -1,0 +1,93 @@
+# Config
+
+CPU_FREQUENCY=16000000
+MMCU=atmega1284p
+PROGRAMMER=urclock # urclock for atmega1284p with MightyCore bootloader (Urboot)
+
+UPLOAD_BAUDS=115200
+UPLOAD_DEVICE=/dev/ttyUSB0 # flash: USB-serial adapter on J1
+MAIN_DEVICE=/dev/ttyUSB0   # flash-main: the main board's USB, bonus on its J10
+
+#--------
+
+CC=avr-gcc
+CFLAGS=-Wall -Wextra -Os
+CPPFLAGS=-MMD -mmcu=$(MMCU)
+LDFLAGS=-Wall -mmcu=$(MMCU)
+
+COPY=avr-objcopy
+
+BUILD_DIR=build/
+OBJ_DIR=$(BUILD_DIR)objs/
+
+INC=-I includes/
+
+SRCS_DIR=./srcs/
+SRCS=./srcs/main.c
+
+
+LIB_DIR=lib/
+LIB_SRCS_DIR=$(LIB_DIR)srcs/
+INC+=-I $(LIB_DIR)includes/
+
+LIB_SRCS=
+
+
+ARTIFACTS_DIR=$(BUILD_DIR)artifacts/
+NAME_BIN=$(ARTIFACTS_DIR)main.bin
+
+FLASH_BONUS=../../../scripts/flash_bonus.sh
+
+#--------
+
+
+RM=rm -rf
+MKDIR=mkdir -p
+
+CPPFLAGS+=$(INC)
+CPPFLAGS += -D F_CPU=$(CPU_FREQUENCY)UL
+
+NAME_HEX=$(NAME_BIN:%.bin=%.hex)
+OBJS=$(SRCS:$(SRCS_DIR)%.c=$(OBJ_DIR)%.o)
+OBJS+=$(LIB_SRCS:%.c=$(OBJ_DIR)lib/%.o)
+
+all: hex
+
+$(OBJ_DIR)lib/%.o: $(LIB_SRCS_DIR)%.c
+	$(MKDIR) $(@D)
+	$(CC) -c $(CFLAGS) $(CPPFLAGS) -o $@ $<
+
+$(OBJ_DIR)%.o: $(SRCS_DIR)%.c
+	$(MKDIR) $(@D)
+	$(CC) -c $(CFLAGS) $(CPPFLAGS) -o $@ $<
+
+
+$(NAME_BIN): $(OBJS)
+	$(MKDIR) $(@D)
+	$(CC) $(LDFLAGS) $(LDLIBS) $^ -o $@
+
+%.hex: %.bin
+	$(COPY) -O ihex -R .eeprom $< $@
+
+hex: $(NAME_HEX)
+
+size: $(NAME_BIN)
+	avr-size $(NAME_BIN)
+
+clean:
+	$(RM) $(BUILD_DIR) $(NAME_HEX) $(NAME_BIN)
+
+re: clean all
+
+# Direct: USB-serial adapter on J1 (DTR resets the board into Urboot)
+flash: $(NAME_HEX)
+	avrdude -c $(PROGRAMMER) -p $(MMCU) -b $(UPLOAD_BAUDS) -P $(UPLOAD_DEVICE) -x nometadata -D -U flash:w:$(NAME_HEX):i
+
+# Through the main board (bonus on its J10): puts the flasher on the main,
+# flashes this firmware, puts main_pcb back
+flash-main: $(NAME_HEX)
+	$(FLASH_BONUS) --hex $(NAME_HEX) --port $(MAIN_DEVICE)
+
+.PHONY: all re clean hex size flash flash-main
+
+-include $(OBJS:.o=.d)
