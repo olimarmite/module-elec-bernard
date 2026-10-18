@@ -42,15 +42,36 @@ uint8_t link_send(bonus_frame_type_t type, const void *payload, uint8_t len)
     return 1;
 }
 
-uint8_t link_log(const char *str)
+static uint8_t text_len(const char *str, uint8_t max)
 {
     uint8_t len = 0;
 
-    while (str[len] && len < BONUS_LINK_MAX_PAYLOAD)
+    while (str[len] && len < max)
     {
         len++;
     }
-    return link_send(BONUS_FRAME_FORWARD, str, len);
+    return len;
+}
+
+uint8_t link_log(const char *str)
+{
+    return link_send(BONUS_FRAME_FORWARD, str, text_len(str, BONUS_LINK_MAX_PAYLOAD));
+}
+
+// Same, with "\r\n" added to the frame before it starts going out
+uint8_t link_log_ln(const char *str)
+{
+    uint8_t len = text_len(str, BONUS_LINK_MAX_PAYLOAD - 2);
+
+    if (!link_send(BONUS_FRAME_FORWARD, str, len))
+    {
+        return 0;
+    }
+    tx.buffer[FRAME_HEADER_SIZE + len] = '\r';
+    tx.buffer[FRAME_HEADER_SIZE + len + 1] = '\n';
+    tx.buffer[2] = len + 2;
+    tx.len += 2;
+    return 1;
 }
 
 void link_service_update(void)
