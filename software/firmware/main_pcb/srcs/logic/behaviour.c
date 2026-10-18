@@ -41,18 +41,6 @@ void change_happyness(int16_t changeValue){
     }
 }
 
-// //check if bernard can be stimulated again
-// uint8_t ask_stimulation(){
-//     behaviourState.lastFun = millis();//set last stimulation for long term
-//     if(behaviourState.readyForNewStimulation)//check if can be stimulated again
-//     { 
-//         behaviourState.lastStimulationTime = millis();//start timer for new stimulation
-//         behaviourState.readyForNewStimulation = NO;//bernard is now not ready to be stimulated again
-//         return YES;//can be stimulated
-//     }
-//     return NO;//can not
-// }
-
 //must be called when exterior stimulation is trigered
 void reactive_emotion(reactive_event_t event){
     behaviourState.emotionDuration = SHORT;
@@ -145,8 +133,6 @@ void update_mood(void)
 
 
 void behaviour_update(){
-    // if(millis_since(behaviourState.lastStimulationTime) > 10000)// make bernard able to be stimulated again 10sec after last stumulation
-    //     behaviourState.readyForNewStimulation = YES;
     if(millis_since(behaviourState.lastFun) > 6000)//after 1min without stimulation, B is slowly geting bored
     {
         behaviourState.lastFun = millis(); 
@@ -156,18 +142,14 @@ void behaviour_update(){
         check_vital();
 
 
-    if(millis_since(behaviourState.lastEmotionDurationSwitch) > 5000)//2sec on 10 play a short animation
+    if(millis_since(behaviourState.lastEmotionDurationSwitch) > 10000)//2sec on 10 play a short animation
         short_emotion();
 
     update_mood();
 
-    // if(behaviourState.emotionDuration == SHORT && millis_since(behaviourState.lastEmotionDurationSwitch) > 2000)//rest of time, play mood
     if(behaviourState.mood != behaviourState.lastMood)
     {
-        // behaviourState.emotionDuration = LONG;
         behaviourState.lastEmotionDurationSwitch = millis();//restart 10sec chrono
-
-    
         if(behaviourState.happyness < 10)
         {
             mood_cry_start();
