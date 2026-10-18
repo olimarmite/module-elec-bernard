@@ -24,13 +24,16 @@ INC=-I includes/
 
 SRCS_DIR=./srcs/
 SRCS=./srcs/main.c
+SRCS+=./srcs/services/link/link.c
+SRCS+=./srcs/utils/utils.c
 
 
 LIB_DIR=lib/
 LIB_SRCS_DIR=$(LIB_DIR)srcs/
 INC+=-I $(LIB_DIR)includes/
 
-LIB_SRCS=
+LIB_SRCS=drivers/uart.c
+LIB_SRCS+=drivers/time.c
 
 
 ARTIFACTS_DIR=$(BUILD_DIR)artifacts/
