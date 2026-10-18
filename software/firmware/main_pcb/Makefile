@@ -30,6 +30,7 @@ SRCS+=./srcs/sensors/mmwave.c
 SRCS+=./srcs/sensors/heat.c
 SRCS+=./srcs/sensors/light.c
 SRCS+=./srcs/services/api/api_uart.c
+SRCS+=./srcs/services/api/bonus_api.c
 SRCS+=./srcs/services/media/media.c
 SRCS+=./srcs/actuators/eyes/eyes.c
 SRCS+=./srcs/actuators/eyes/eyes_animations.c
@@ -55,6 +56,7 @@ LIB_SRCS+=drivers/time.c
 LIB_SRCS+=drivers/interrupts.c
 LIB_SRCS+=devices/max7219.c
 LIB_SRCS+=devices/ld2450.c
+LIB_SRCS+=devices/bonus_link.c
 LIB_SRCS+=devices/sk9822.c
 
 

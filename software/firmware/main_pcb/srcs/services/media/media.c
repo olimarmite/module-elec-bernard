@@ -3,6 +3,7 @@
 #include "uart.h"
 #include <stdint.h>
 #include "media.h"
+#include "bonus_api.h"
 
 media_state_t mediaState;
 
@@ -50,7 +51,10 @@ void media_state_print(void)
     uart_printstr("\r\n");
 }
 
-void media_update()
+// The source that last said it plays gets the buttons and the volume
+static media_source_t activeSource = MEDIA_SOURCE_PC;
+
+static void media_update_from_pc(void)
 {
     command_state_t *command = api_uart_get_received_command();
 
@@ -70,6 +74,8 @@ void media_update()
         ft_memcpy(mediaState.artistName, data->artist, sizeof(mediaState.artistName));
         mediaState.title[sizeof(mediaState.title) - 1] = 0;
         mediaState.artistName[sizeof(mediaState.artistName) - 1] = 0;
+        if (mediaState.status == MEDIA_PLAYING)
+            activeSource = MEDIA_SOURCE_PC;
 
         media_state_print();
 
@@ -77,20 +83,77 @@ void media_update()
     }
 }
 
+static void media_update_from_bonus(void)
+{
+    if (!bonus_api_has_received())
+        return;
+
+    const bonus_link_frame_t *frame = bonus_api_get_received();
+
+    switch (frame->type)
+    {
+    case BONUS_FRAME_MUSIC_STATE:
+    {
+        const bonus_music_state_t *data = &frame->musicState;
+
+        _Static_assert(sizeof(mediaState.title) == sizeof(data->title),
+                       "mediaState.title and bonus_music_state_t.title size mismatch");
+        _Static_assert(sizeof(mediaState.artistName) == sizeof(data->artist),
+                       "mediaState.artistName and bonus_music_state_t.artist size mismatch");
+
+        if (frame->len != sizeof(bonus_music_state_t) || data->status > MEDIA_STOPPED)
+            break;
+        mediaState.status = data->status;
+        mediaState.duration = data->duration;
+        mediaState.position = data->position;
+        ft_memcpy(mediaState.title, data->title, sizeof(mediaState.title));
+        ft_memcpy(mediaState.artistName, data->artist, sizeof(mediaState.artistName));
+        mediaState.title[sizeof(mediaState.title) - 1] = 0;
+        mediaState.artistName[sizeof(mediaState.artistName) - 1] = 0;
+        if (mediaState.status == MEDIA_PLAYING)
+            activeSource = MEDIA_SOURCE_BONUS;
+        break;
+    }
+    default: // SD_CARD_INSERTED: not handled yet
+        break;
+    }
+    bonus_api_clear_received();
+}
+
+void media_update()
+{
+    media_update_from_pc();
+    media_update_from_bonus();
+}
+
 void media_pause() {
-    api_uart_media_send_pause();
+    if (activeSource == MEDIA_SOURCE_PC)
+        api_uart_media_send_pause();
+    else if (mediaState.status == MEDIA_PLAYING)
+        bonus_api_send_pause();
+    else
+        bonus_api_send_play();
 }
 
 void media_next() {
-    api_uart_media_send_next();
+    if (activeSource == MEDIA_SOURCE_PC)
+        api_uart_media_send_next();
+    else
+        bonus_api_send_next();
 }
 
 void media_previous() {
-    api_uart_media_send_previous();
+    if (activeSource == MEDIA_SOURCE_PC)
+        api_uart_media_send_previous();
+    else
+        bonus_api_send_previous();
 }
 
 void media_change_volume(uint8_t volume) {
-    api_uart_media_send_volume(volume);
+    if (activeSource == MEDIA_SOURCE_PC)
+        api_uart_media_send_volume(volume);
+    else
+        bonus_api_send_volume(volume);
 }
 
 media_state_t const* media_get_state()

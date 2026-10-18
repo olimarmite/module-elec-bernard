@@ -11,6 +11,13 @@ typedef enum
 }
 media_status_t;
 
+typedef enum : uint8_t
+{
+    MEDIA_SOURCE_PC,
+    MEDIA_SOURCE_BONUS,
+}
+media_source_t;
+
 
 typedef struct 
 {
