@@ -23,6 +23,7 @@
 
 #include "head_led.h"
 #include "media.h"
+#include "bonus_api.h"
 
 void debug_led_init(){
     DDRJ |= (1 << DDJ6);
@@ -41,6 +42,7 @@ void init()
     _delay_ms(100);
     adc_init();
     uart_init(MYUBRR);
+    bonus_api_init();
     buttons_init();
     debug_led_init();
     SPI_master_init();
@@ -80,6 +82,7 @@ int main() {
         buttons_update();
         volume_update();
         api_uart_tick();
+        bonus_api_tick();
         check_heat();
         check_brightness();
         // expressions_update();
