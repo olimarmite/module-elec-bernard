@@ -35,6 +35,7 @@ INC+=-I $(LIB_DIR)includes/
 LIB_SRCS=drivers/uart.c
 LIB_SRCS+=drivers/time.c
 LIB_SRCS+=drivers/i2c.c
+LIB_SRCS+=drivers/i2s.c
 LIB_SRCS+=devices/tas5805m.c
 
 

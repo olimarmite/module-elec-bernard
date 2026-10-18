@@ -31,7 +31,9 @@ i2c_error_t tas5805m_write_reg(uint8_t reg, uint8_t value);
 // Start-up sequence up to HiZ: LJ 16 bits, PBTL, FAULTZ on ADR, minimum
 // analog gain, volume muted (blocking ~15 ms, boot only)
 i2c_error_t tas5805m_init(void);
+i2c_error_t tas5805m_set_state(uint8_t state); // TAS5805M_STATE_*, keeps the DSP on
 i2c_error_t tas5805m_read_faults(tas5805m_faults_t *faults);
+i2c_error_t tas5805m_clear_faults(void); // the latched ones (clock fault seen before the I2S...)
 uint8_t tas5805m_fault_pin_active(void); // FAULTZ low
 
 #endif

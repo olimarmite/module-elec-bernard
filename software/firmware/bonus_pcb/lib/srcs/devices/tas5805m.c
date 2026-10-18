@@ -146,6 +146,16 @@ i2c_error_t tas5805m_init(void)
     return I2C_ERROR_OK;
 }
 
+i2c_error_t tas5805m_set_state(uint8_t state)
+{
+    return tas5805m_write_reg(TAS5805M_REG_DEVICE_CTRL_2, state);
+}
+
+i2c_error_t tas5805m_clear_faults(void)
+{
+    return tas5805m_write_reg(TAS5805M_REG_FAULT_CLEAR, TAS5805M_ANALOG_FAULT_CLEAR);
+}
+
 i2c_error_t tas5805m_read_faults(tas5805m_faults_t *faults)
 {
     i2c_error_t error = tas5805m_read_reg(TAS5805M_REG_CHAN_FAULT, &faults->chanFault);
