@@ -3,17 +3,19 @@
 #include <avr/interrupt.h>
 #include <avr/io.h>
 
-#define STX 0x02
-#define ETX 0x03
+#define SOF 0xA5
 #define ACK 0x06
 
+#define FRAME_MUSIC_STATE 0x03
+#define FRAME_VOLUME      0x86
+
 #define STRING_SIZE 64
-#define UPDATE_SIZE (1 + 2 * STRING_SIZE + 5) // 'm' + api_media_update_t
-#define ACK_WINDOW  2
+#define STATE_SIZE  (5 + 2 * STRING_SIZE) // status, position, duration, title, artist
+#define FRAME_SIZE  (3 + STATE_SIZE)      // SOF, type, len, payload
 #define RX_SIZE     64 // power of 2
 
 /* RX: the ISR only stores the bytes. The main loop can block a few ms (SD
- * track change) while the main sends ACKs: the UART alone holds 2 bytes. */
+ * track change): the UART alone holds 2 bytes. */
 static volatile uint8_t rx_ring[RX_SIZE];
 static volatile uint8_t rx_head;
 static uint8_t rx_tail;
@@ -27,16 +29,19 @@ ISR(USART0_RX_vect) {
   }
 }
 
-// TX: one update at a time
-static uint8_t tx_buf[UPDATE_SIZE];
+// TX: one frame at a time, until the main ACKs it
+static uint8_t tx_buf[FRAME_SIZE];
 static uint8_t tx_len;   // 0 = nothing to send
 static uint8_t tx_sent;  // bytes written to the UART
-static uint8_t tx_acked; // ACKs received
-static uint8_t tx_moved; // started or ACKed since the last link_tick()
+static uint8_t tx_moved; // started since the last link_tick()
 
-// Commands from the main: STX <type> [volume] ETX
-static uint8_t rx_pos;   // 0 = waiting for STX
-static uint8_t rx_frame[3];
+// Frames from the main: SOF type len payload
+enum { RX_SOF, RX_TYPE, RX_LEN, RX_PAYLOAD };
+static uint8_t rx_step;
+static uint8_t rx_type;
+static uint8_t rx_len;
+static uint8_t rx_cursor;
+static uint8_t rx_payload; // only VOLUME has one, one byte
 static uint8_t command;
 static int16_t volume = -1;
 
@@ -49,36 +54,49 @@ void link_init(void) {
 }
 
 static void frame_done(void) {
-  uint8_t type = rx_frame[1];
-  if (type == 'v' && rx_pos == 3) {
-    volume = rx_frame[2];
-  } else if ((type == 'p' || type == 'n' || type == 'b') && rx_pos == 2) {
-    command = type;
+  if (rx_type == FRAME_VOLUME) {
+    if (rx_len == 1) {
+      volume = rx_payload;
+    }
+  } else if (rx_type >= LINK_PLAY && rx_type <= LINK_PREV) {
+    command = rx_type;
   }
 }
 
-// Outside a frame the main sends ACKs and its debug text (ignored)
+// Outside a frame the main only sends ACKs
 static void rx_byte(uint8_t b) {
-  if (rx_pos == 0) {
-    if (b == ACK && tx_acked < tx_sent) {
-      tx_acked++;
-      tx_moved = 1;
-    } else if (b == STX) {
-      rx_frame[rx_pos++] = b;
+  switch (rx_step) {
+  case RX_SOF:
+    if (b == ACK && tx_len && tx_sent == tx_len) {
+      tx_len = 0; // the main took our frame
+    } else if (b == SOF) {
+      rx_step = RX_TYPE;
     }
-    return;
-  }
-  if (b == ETX && rx_pos >= 2) { // the volume byte may be 0x03: only after it
-    if (rx_frame[1] != 'v' || rx_pos == 3) {
+    break;
+  case RX_TYPE:
+    rx_type = b;
+    rx_step = RX_LEN;
+    break;
+  case RX_LEN:
+    rx_len = b;
+    rx_cursor = 0;
+    if (b == 0) {
       frame_done();
-      rx_pos = 0;
-      return;
+      rx_step = RX_SOF;
+    } else {
+      rx_step = RX_PAYLOAD;
     }
-  }
-  if (rx_pos < sizeof(rx_frame)) {
-    rx_frame[rx_pos++] = b;
-  } else {
-    rx_pos = 0; // not a frame
+    break;
+  case RX_PAYLOAD:
+    if (rx_cursor == 0) {
+      rx_payload = b;
+    }
+    rx_cursor++;
+    if (rx_cursor == rx_len) {
+      frame_done();
+      rx_step = RX_SOF;
+    }
+    break;
   }
 }
 
@@ -87,16 +105,13 @@ void link_service(void) {
     rx_byte(rx_ring[rx_tail]);
     rx_tail = (uint8_t)((rx_tail + 1) & (RX_SIZE - 1));
   }
-  if (tx_len && tx_acked == tx_len) {
-    tx_len = 0; // the main read all of it
-  }
-  if (tx_sent < tx_len && tx_sent - tx_acked < ACK_WINDOW && (UCSR0A & _BV(UDRE0))) {
+  if (tx_sent < tx_len && (UCSR0A & _BV(UDRE0))) {
     UDR0 = tx_buf[tx_sent++];
   }
 }
 
-/* No ACK for a second: the main is busy or gone, and it drops a half-read
- * update after 500 ms. Give up: the next update starts again with 'm'. */
+/* No ACK for a second: the main is busy or gone. Give up, the next update
+ * carries the full state. */
 void link_tick(void) {
   if (tx_len && !tx_moved) {
     tx_len = 0;
@@ -123,20 +138,20 @@ void link_send_media(uint8_t status, const char *title, const char *artist, uint
     return;
   }
   uint8_t *p = tx_buf;
-  *p++ = 'm';
-  put_string(p, title);
-  p += STRING_SIZE;
-  put_string(p, artist);
-  p += STRING_SIZE;
+  *p++ = SOF;
+  *p++ = FRAME_MUSIC_STATE;
+  *p++ = STATE_SIZE;
   *p++ = status;
   *p++ = (uint8_t)position;
   *p++ = (uint8_t)(position >> 8);
   *p++ = (uint8_t)duration;
   *p++ = (uint8_t)(duration >> 8);
+  put_string(p, title);
+  p += STRING_SIZE;
+  put_string(p, artist);
   tx_sent = 0;
-  tx_acked = 0;
   tx_moved = 1;
-  tx_len = UPDATE_SIZE;
+  tx_len = FRAME_SIZE;
 }
 
 uint8_t link_take_command(void) {

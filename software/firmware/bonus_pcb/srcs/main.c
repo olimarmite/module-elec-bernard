@@ -478,9 +478,18 @@ static uint8_t volume_from_main(uint8_t v) {
 
 static void link_commands(uint8_t amp_up) {
   switch (link_take_command()) {
-  case 'p': player_toggle_pause(); break;
-  case 'n': player_skip(1); break;
-  case 'b': player_skip(-1); break;
+  case LINK_PLAY:
+    if (player_paused()) {
+      player_toggle_pause();
+    }
+    break;
+  case LINK_PAUSE:
+    if (!player_paused()) {
+      player_toggle_pause();
+    }
+    break;
+  case LINK_NEXT: player_skip(1); break;
+  case LINK_PREV: player_skip(-1); break;
   }
   int16_t v = link_take_volume();
   if (v >= 0) {
