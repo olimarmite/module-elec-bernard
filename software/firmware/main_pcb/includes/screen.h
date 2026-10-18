@@ -8,14 +8,15 @@
 #define Line1 1
 #define Line2 21
 #define Line3 43
-#define LineStart 30
+#define LineStart 28
 #define XOffsetDuration 80
-#define XOffsetDurationBar 40 
-#define XOffsetPlayPause 85
+#define XOffsetDurationBar 38 
+#define XOffsetPlayPause 89
 #define Pause 0x7F
 #define Play 0x80
 #define Progress 0x81
-
+#define MaxCharArtist 30
+#define MaxCharTitle 32
 
 void screen_init();
 void actualise_screen();

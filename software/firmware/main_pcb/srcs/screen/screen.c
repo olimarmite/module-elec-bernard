@@ -84,8 +84,20 @@ uint8_t ft_strlen(const char *str){
 }
 
 void actualise_artist(const char *artist){
+    char printArtist[64];
+    uint8_t artistNameLenght = ft_strlen(artist);
+
+    ft_memcpy(printArtist, artist, artistNameLenght + 1);
+    if(artistNameLenght > MaxCharArtist)
+    {
+        printArtist[MaxCharArtist] = 0;
+        printArtist[MaxCharArtist - 1] = '.';    
+        printArtist[MaxCharArtist - 2] = '.';    
+        printArtist[MaxCharArtist - 3] = '.';    
+    }
     screen_putstr("                               ", 30, Line1);
-    screen_putstr(artist, 30, Line1);
+    screen_putstr(printArtist, LineStart, Line1);
+    // screen_putstr(artist, LineStart, Line1);
 }
 
 void actualise_duration(const uint16_t duration){
@@ -100,13 +112,26 @@ void actualise_duration(const uint16_t duration){
     time[4] = '0' + seconde % 10;
     time[5] = '\0';
 
-    screen_putstr(time, XOffsetDuration, Line3);
     screen_putstr("|__________________|", XOffsetDurationBar, Line3);
+    screen_putstr(time, XOffsetDuration, Line3);
+
 } 
 
 void actualise_title(const char *title){
+    char printTitle[64];
+    uint8_t titleLenght = ft_strlen(title);
+
+    ft_memcpy(printTitle, title, titleLenght + 1);
+    if(titleLenght > MaxCharTitle)
+    {
+        printTitle[MaxCharTitle] = 0;
+        printTitle[MaxCharTitle - 1] = '.';    
+        printTitle[MaxCharTitle - 2] = '.';    
+        printTitle[MaxCharTitle - 3] = '.';    
+    }
+
     screen_putstr("                               ", 30, Line2);
-    screen_putstr(title, 30, Line2);
+    screen_putstr(printTitle, LineStart, Line2);
 }
 
 
@@ -140,7 +165,7 @@ void progress_bar(uint16_t position, uint16_t duration){
 }
 
 void actualise_screen(){
-    const media_state_t *state = media_get_state();
+    media_state_t *state = media_get_state();
     static char prev_title[64];
     static char prev_artist[64];
     static uint16_t prev_duration;
@@ -150,8 +175,13 @@ void actualise_screen(){
     if(ft_strcmp(prev_title, state->title))
     {
         actualise_title(state->title);
-        actualise_duration(state->duration);
         ft_memcpy(prev_title, state->title, ft_strlen(state->title) + 1);
+        // actualise_duration(state->duration);
+
+    }
+    if(prev_duration != state->duration)
+    {
+        actualise_duration(state->duration);
         prev_duration = state->duration;
     }
     if(ft_strcmp(prev_artist, state->artistName))
