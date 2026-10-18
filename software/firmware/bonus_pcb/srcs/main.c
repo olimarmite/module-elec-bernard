@@ -5,8 +5,10 @@
 #include "time.h"
 #include "utils.h"
 
-/* TAS test: out of power-down, then every 2 s the amp is looked for and a
- * few registers are logged to the PC. The amp only answers with PVDD on. */
+/* TAS init test: once the amp answers (PVDD on), the start-up sequence up to
+ * HiZ, then every 2 s its state, clock detection and faults logged to the
+ * PC. No I2S clocks yet: a clock fault is expected. Init again if the amp
+ * comes back after a PVDD loss. */
 
 // Test only: blocking, keeps the link going
 static void wait_ms(uint16_t ms)
@@ -28,50 +30,44 @@ static void log_wait(const char *text)
     link_log_ln(text);
 }
 
+static void log_value(const char *name, uint8_t value)
+{
+    char text[40];
+
+    ft_hex8(value, ft_strcpy_end(text, name));
+    log_wait(text);
+}
+
 static void log_reg(const char *name, uint8_t reg)
 {
-    char text[48];
-    char *end = ft_strcpy_end(text, name);
     uint8_t value;
-    i2c_error_t error = tas5805m_read_reg(reg, &value);
 
-    if (error == I2C_ERROR_OK)
+    if (tas5805m_read_reg(reg, &value) == I2C_ERROR_OK)
     {
-        ft_hex8(value, end);
+        log_value(name, value);
     }
     else
     {
-        ft_utoa(error, ft_strcpy_end(end, "error "));
+        log_wait("TAS read failed");
     }
-    log_wait(text);
 }
 
 static void tas_report(void)
 {
-    char text[24];
+    tas5805m_faults_t faults;
 
-    if (!tas5805m_probe())
+    log_reg("POWER_STATE (2 = HiZ) ", TAS5805M_REG_POWER_STATE);
+    log_reg("CLKDET_STATUS ", TAS5805M_REG_CLKDET_STATUS);
+    if (tas5805m_read_faults(&faults) != I2C_ERROR_OK)
     {
-        log_wait("TAS not found (PVDD on?)");
+        log_wait("TAS faults read failed");
         return;
     }
-    ft_hex8(tas5805m_address(), ft_strcpy_end(text, "TAS found "));
-    log_wait(text);
-    log_reg("TAS DIE_ID ", TAS5805M_REG_DIE_ID);
-    log_reg("TAS POWER_STATE ", TAS5805M_REG_POWER_STATE);
-    // Non-zero reset values: a read stuck at 0 would show here
-    log_reg("TAS DEVICE_CTRL_2 (reset 0x10) ", TAS5805M_REG_DEVICE_CTRL_2);
-    log_reg("TAS DIG_VOL (reset 0x30) ", TAS5805M_REG_DIG_VOL);
-
-    // Write test: DIG_VOL to 0x50, read back, then back to its reset value
-    if (tas5805m_write_reg(TAS5805M_REG_DIG_VOL, 0x50) != I2C_ERROR_OK)
-    {
-        log_wait("TAS write failed");
-        return;
-    }
-    log_reg("TAS DIG_VOL after write 0x50: ", TAS5805M_REG_DIG_VOL);
-    tas5805m_write_reg(TAS5805M_REG_DIG_VOL, 0x30);
-    log_reg("TAS DIG_VOL restored: ", TAS5805M_REG_DIG_VOL);
+    log_value("CHAN_FAULT ", faults.chanFault);
+    log_value("GLOBAL_FAULT1 ", faults.globalFault1);
+    log_value("GLOBAL_FAULT2 ", faults.globalFault2);
+    log_value("OT_WARNING ", faults.otWarning);
+    log_wait(tas5805m_fault_pin_active() ? "FAULTZ pin: fault" : "FAULTZ pin: ok");
 }
 
 int main(void)
@@ -84,9 +80,26 @@ int main(void)
     i2c_init(I2C_BDIV_400K);
     tas5805m_power_up();
 
+    uint8_t initialized = 0;
+
     while (1)
     {
-        tas_report();
+        if (!tas5805m_probe())
+        {
+            log_wait("TAS not found (PVDD on?)");
+            initialized = 0;
+        }
+        else if (!initialized)
+        {
+            i2c_error_t error = tas5805m_init();
+            log_value(error == I2C_ERROR_OK ? "TAS init ok, addr " : "TAS init failed, addr ",
+                      tas5805m_address());
+            initialized = (error == I2C_ERROR_OK);
+        }
+        if (initialized)
+        {
+            tas_report();
+        }
         wait_ms(2000);
     }
 }
