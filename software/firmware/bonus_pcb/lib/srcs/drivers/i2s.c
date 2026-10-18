@@ -82,7 +82,7 @@ void i2s_start(void)
     TCCR1B = 0;
     TCCR1A = (1 << COM1A0);
     OCR1A = I2S_HALF_FRAME_CYCLES - 1;
-    TCNT1 = 0;
+    TCNT1 = I2S_LRCLK_OFFSET; // LRCLK edges that many cycles earlier (see i2s.h)
     if (PIND & (1 << I2S_LRCLK_PIN))
     {
         TCCR1C = (1 << FOC1A); // start with LRCLK low
@@ -93,14 +93,27 @@ void i2s_start(void)
     UCSR1C = (1 << UMSEL11) | (1 << UMSEL10); // master SPI, MSB first, data changes on falling SCLK
     UCSR1B = (1 << TXEN1);
 
-    // Both clocks start together, interrupts off: always the same phase
     uint8_t sreg = SREG;
     cli();
     ringRead = 1;
     ringWrite = 8; // a few bytes ahead of the interrupt, on a frame boundary
-    UBRR1 = I2S_UBRR;               // also restarts the baud generator
-    UDR1 = ring[0];                 // empty pipeline: straight to the shift register
-    TCCR1B = (1 << WGM12) | (1 << CS10); // LRCLK starts, prescaler 1
+
+    /* Both clocks started by 3 stores in a row, interrupts off: always the
+     * same number of cycles between them, whatever the compiler does, so
+     * I2S_LRCLK_OFFSET stays right. Changing these 3 lines means measuring
+     * again (I2S_PROBE). */
+    __asm__ __volatile__(
+        "sts %[ubrrl], %[rate]  \n\t" // baud generator restarts at the rate
+        "sts %[udr], %[first]   \n\t" // empty pipeline: straight to the shift register
+        "sts %[tccr], %[timer]  \n\t" // Timer1 runs: LRCLK
+        :
+        : [ubrrl] "n"(_SFR_MEM_ADDR(UBRR1L)),
+          [udr] "n"(_SFR_MEM_ADDR(UDR1)),
+          [tccr] "n"(_SFR_MEM_ADDR(TCCR1B)),
+          [rate] "r"((uint8_t)I2S_UBRR),
+          [first] "r"(ring[0]),
+          [timer] "r"((uint8_t)((1 << WGM12) | (1 << CS10)))); // CTC, prescaler 1
+
     UCSR1B = (1 << TXEN1) | (1 << UDRIE1);
     SREG = sreg;
 }
@@ -134,3 +147,83 @@ uint8_t i2s_take_underrun(void)
     underrun = 0;
     return flag != 0;
 }
+
+
+#ifdef I2S_PROBE
+
+#define PROBE_SAMPLES 48 // 144 cycles: within the USART margin (UDR1 + shift register)
+#define PROBE_SAMPLE_CYCLES 3 // in + st
+
+static uint8_t probeSamples[PROBE_SAMPLES];
+
+static uint8_t probe_level(uint8_t i, uint8_t pin)
+{
+    return (probeSamples[i] >> pin) & 1;
+}
+
+int16_t i2s_probe_measure(void)
+{
+    // Left = 0x8000, right = 0: SDIN rises once per frame, on the left MSB
+    for (uint16_t i = 0; i < sizeof(ring); i++)
+    {
+        ring[i] = (i % 4 == 0) ? 0x80 : 0x00;
+    }
+
+    // The interrupt has just put L_hi (index % 4 == 0) in UDR1: the frame
+    // starts ~50 cycles after the capture does
+    while ((ringRead & 3) == 1)
+    {
+    }
+    while ((ringRead & 3) != 1)
+    {
+    }
+
+    uint8_t *sample = probeSamples;
+    uint8_t sreg = SREG;
+    cli();
+    __asm__ __volatile__(
+        ".rept %[n]                 \n\t"
+        "in   __tmp_reg__, %[pin]   \n\t" // 1 cycle
+        "st   X+, __tmp_reg__       \n\t" // 2 cycles
+        ".endr                      \n\t"
+        : "+x"(sample)
+        : [pin] "I"(_SFR_IO_ADDR(PIND)),
+          [n] "n"(PROBE_SAMPLES)
+        : "memory");
+    SREG = sreg;
+
+    int8_t rise = -1;
+    for (uint8_t i = 1; i < PROBE_SAMPLES && rise < 0; i++)
+    {
+        if (!probe_level(i - 1, I2S_SDIN_PIN) && probe_level(i, I2S_SDIN_PIN))
+        {
+            rise = i;
+        }
+    }
+    if (rise < 0)
+    {
+        return I2S_PROBE_NOT_FOUND;
+    }
+
+    // The LRCLK edge (either way) closest to the MSB
+    int8_t best = -1;
+    for (uint8_t i = 1; i < PROBE_SAMPLES; i++)
+    {
+        if (probe_level(i - 1, I2S_LRCLK_PIN) != probe_level(i, I2S_LRCLK_PIN))
+        {
+            int8_t distance = i - rise;
+            int8_t bestDistance = best - rise;
+            if (best < 0 || (distance < 0 ? -distance : distance) < (bestDistance < 0 ? -bestDistance : bestDistance))
+            {
+                best = i;
+            }
+        }
+    }
+    if (best < 0)
+    {
+        return I2S_PROBE_NOT_FOUND;
+    }
+    return (int16_t)(best - rise) * PROBE_SAMPLE_CYCLES;
+}
+
+#endif
