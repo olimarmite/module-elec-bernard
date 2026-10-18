@@ -17,5 +17,6 @@ uint8_t link_busy(void); // a frame is being sent or waits for its ACK
 // Return 0 (frame dropped) while busy
 uint8_t link_send(bonus_frame_type_t type, const void *payload, uint8_t len);
 uint8_t link_log(const char *str); // FORWARD: text relayed to the PC by the main
+uint8_t link_log_ln(const char *str); // same, followed by "\r\n"
 
 #endif

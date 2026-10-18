@@ -10,7 +10,7 @@ int main(void)
     link_init();
     sei();
 
-    link_log("bonus boot");
+    link_log_ln("bonus boot");
 
     uint16_t lastAlive = millis();
     uint16_t alive = 0;
@@ -24,7 +24,7 @@ int main(void)
         {
             lastAlive = millis();
             ft_utoa(++alive, text + 6);
-            link_log(text);
+            link_log_ln(text);
         }
     }
 }
