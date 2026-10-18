@@ -12,6 +12,21 @@ static struct
     uint16_t sentTime; // millis() of the last byte written, for the ACK timeout
 } tx;
 
+enum {
+    STEP_SOF,
+    STEP_TYPE,
+    STEP_LEN,
+    STEP_PAYLOAD,
+};
+
+static struct
+{
+    uint8_t step;
+    uint8_t cursor;
+    link_command_t command; // filled by the parser, exposed once complete
+    uint8_t ready;          // command complete, parser paused until cleared
+} rx;
+
 void link_init(void)
 {
     uart_init(BONUS_LINK_BAUD);
@@ -74,15 +89,77 @@ uint8_t link_log_ln(const char *str)
     return 1;
 }
 
-void link_service_update(void)
+// Outside a frame the main only sends ACKs for our frames
+static void parse_byte(uint8_t data)
 {
-    while (uart_has_rx())
+    switch (rx.step)
     {
-        uint8_t data = uart_rx();
-        if (data == BONUS_LINK_ACK && link_busy() && tx.sent == tx.len)
+    case STEP_SOF:
+        if (data == BONUS_LINK_SOF)
+        {
+            rx.step = STEP_TYPE;
+        }
+        else if (data == BONUS_LINK_ACK && link_busy() && tx.sent == tx.len)
         {
             tx.len = 0; // the main took our frame
         }
+        break;
+
+    case STEP_TYPE:
+        rx.command.type = data;
+        rx.step = STEP_LEN;
+        break;
+
+    case STEP_LEN:
+        rx.command.len = data;
+        rx.cursor = 0;
+        if (data > LINK_COMMAND_MAX_PAYLOAD)
+        {
+            rx.step = STEP_SOF; // not for us: dropped
+        }
+        else if (data == 0)
+        {
+            rx.step = STEP_SOF;
+            rx.ready = 1;
+        }
+        else
+        {
+            rx.step = STEP_PAYLOAD;
+        }
+        break;
+
+    case STEP_PAYLOAD:
+        rx.command.payload[rx.cursor++] = data;
+        if (rx.cursor == rx.command.len)
+        {
+            rx.step = STEP_SOF;
+            rx.ready = 1;
+        }
+        break;
+    }
+}
+
+uint8_t link_has_command(void)
+{
+    return rx.ready;
+}
+
+const link_command_t *link_get_command(void)
+{
+    return &rx.command;
+}
+
+void link_clear_command(void)
+{
+    rx.ready = 0;
+}
+
+void link_service_update(void)
+{
+    // Bytes wait in the UART ring while a command is not cleared
+    while (!rx.ready && uart_has_rx())
+    {
+        parse_byte(uart_rx());
     }
 
     if (!link_busy())
