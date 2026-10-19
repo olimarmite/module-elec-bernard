@@ -5,9 +5,18 @@ description = "PC companion of the Bernard robot: flash the boards, prepare the 
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "jeepney>=0.9.0", # media_api.py (MPRIS), until it moves into the package
+    "jeepney>=0.9.0", # bernard main mpris (MPRIS over D-Bus)
     "pyserial>=3.5",
+    "unidecode", # bernard sd: ASCII tags
+    "shazamio", # bernard sd: audio recognition
+    "audioop-lts; python_version >= '3.13'", # needed by shazamio's pydub
 ]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
 [project.scripts]
 bernard = "bernard.cli:main"

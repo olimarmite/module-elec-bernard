@@ -20,6 +20,10 @@ MAIN_HEX = FIRMWARE / "main_pcb/build/artifacts/main.hex"
 BONUS_HEX = FIRMWARE / "bonus_pcb/build/artifacts/main.hex"
 FLASHER_HEX = FIRMWARE / "tool/flasher/build/flasher.hex"
 
+# Where make / avrdude write their output: the terminal, or stderr in JSON
+# mode (stdout then carries only events)
+TOOL_OUTPUT = None
+
 BRIDGE_BAUDRATE = 250000  # main <-> PC and main <-> bonus; Urboot follows (autobaud)
 
 
@@ -77,7 +81,7 @@ def update_bonus(port, hex_path=None, keep_flasher=False, log=print):
 
 
 def _run(command):
-    if subprocess.run(command).returncode != 0:
+    if subprocess.run(command, stdout=TOOL_OUTPUT).returncode != 0:
         raise FlashError(f"failed: {' '.join(command)}")
 
 
@@ -102,7 +106,7 @@ def _avrdude_through_bridge(serial_port, command, trace):
     start = time.monotonic()
     master, slave = os.openpty()
     command = [os.ttyname(slave) if arg == "PTY" else arg for arg in command]
-    process = subprocess.Popen(command)
+    process = subprocess.Popen(command, stdout=TOOL_OUTPUT)
     reply, bridged, asked = b"", False, None
 
     def show(way, data):
