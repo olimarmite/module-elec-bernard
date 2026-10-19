@@ -25,6 +25,7 @@ INC=-I includes/
 SRCS_DIR=./srcs/
 SRCS=./srcs/main.c
 SRCS+=./srcs/services/link/link.c
+SRCS+=./srcs/services/player/playlist.c
 SRCS+=./srcs/utils/utils.c
 
 

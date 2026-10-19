@@ -40,3 +40,39 @@ char *ft_strcpy_end(char *dst, const char *src)
     *dst = '\0';
     return dst;
 }
+
+void ft_memcpy(void *dst, const void *src, uint16_t n)
+{
+    uint8_t *d = dst;
+    const uint8_t *s = src;
+
+    while (n--)
+    {
+        *d++ = *s++;
+    }
+}
+
+uint8_t ft_memeq(const void *a, const void *b, uint16_t n)
+{
+    const uint8_t *x = a;
+    const uint8_t *y = b;
+
+    while (n--)
+    {
+        if (*x++ != *y++)
+        {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+char *ft_strncpy_end(char *dst, const char *src, uint16_t n)
+{
+    while (n-- && *src)
+    {
+        *dst++ = *src++;
+    }
+    *dst = '\0';
+    return dst;
+}
