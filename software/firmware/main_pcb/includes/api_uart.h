@@ -27,7 +27,14 @@ typedef struct {
 typedef enum {
     NO_COMMAND_RECEIVED,
     COMMAND_MEDIA_UPDATE_RECEIVED,
+    COMMAND_CONTROL_RECEIVED,
 } command_status_t;
+
+typedef enum {
+    SERVER_COMMAND_MEDIA_PAUSE = 'P',
+    SERVER_COMMAND_MEDIA_NEXT = 'N',
+    SERVER_COMMAND_MEDIA_PREVIOUS = 'B',
+} server_command_type_t;
 
 typedef struct
 {
@@ -35,6 +42,7 @@ typedef struct
     union {
         uint8_t *buffer;
         api_media_update_t *mediaUpdate;
+        server_command_type_t control;
     };
 } command_state_t;
 
