@@ -51,8 +51,20 @@ void media_state_print(void)
     uart_printstr("\r\n");
 }
 
-// The source that last said it plays gets the buttons and the volume
+/* The source that last said it plays gets the buttons, the volume and the
+ * screen; the other one's state is ignored meanwhile. Until the PC has said
+ * anything, a bonus with a card is the source (it starts paused). */
 static media_source_t activeSource = MEDIA_SOURCE_PC;
+static uint8_t pcSeen;
+
+// 1 if the state from `source` is taken (it may become the active source)
+static uint8_t media_take_state_from(media_source_t source, uint8_t status)
+{
+    if (status == MEDIA_PLAYING
+        || (source == MEDIA_SOURCE_BONUS && !pcSeen && status != MEDIA_NO_MEDIA))
+        activeSource = source;
+    return activeSource == source;
+}
 
 static void media_update_from_pc(void)
 {
@@ -61,6 +73,13 @@ static void media_update_from_pc(void)
     if (command->status == COMMAND_MEDIA_UPDATE_RECEIVED)
     {
         api_media_update_t *data = command->mediaUpdate;
+
+        pcSeen = 1;
+        if (!media_take_state_from(MEDIA_SOURCE_PC, data->status))
+        {
+            api_uart_clear_received_command();
+            return;
+        }
 
         _Static_assert(sizeof(mediaState.title) == sizeof(data->title),
                        "mediaState.title and api_media_update_t.title size mismatch");
@@ -74,8 +93,6 @@ static void media_update_from_pc(void)
         ft_memcpy(mediaState.artistName, data->artist, sizeof(mediaState.artistName));
         mediaState.title[sizeof(mediaState.title) - 1] = 0;
         mediaState.artistName[sizeof(mediaState.artistName) - 1] = 0;
-        if (mediaState.status == MEDIA_PLAYING)
-            activeSource = MEDIA_SOURCE_PC;
 
         media_state_print();
 
@@ -101,7 +118,8 @@ static void media_update_from_bonus(void)
         _Static_assert(sizeof(mediaState.artistName) == sizeof(data->artist),
                        "mediaState.artistName and bonus_music_state_t.artist size mismatch");
 
-        if (frame->len != sizeof(bonus_music_state_t) || data->status > MEDIA_STOPPED)
+        if (frame->len != sizeof(bonus_music_state_t) || data->status > MEDIA_STOPPED
+            || !media_take_state_from(MEDIA_SOURCE_BONUS, data->status))
             break;
         mediaState.status = data->status;
         mediaState.duration = data->duration;
@@ -110,11 +128,15 @@ static void media_update_from_bonus(void)
         ft_memcpy(mediaState.artistName, data->artist, sizeof(mediaState.artistName));
         mediaState.title[sizeof(mediaState.title) - 1] = 0;
         mediaState.artistName[sizeof(mediaState.artistName) - 1] = 0;
-        if (mediaState.status == MEDIA_PLAYING)
-            activeSource = MEDIA_SOURCE_BONUS;
         break;
     }
-    default: // SD_CARD_INSERTED: not handled yet
+    case BONUS_FRAME_SD_CARD_INSERTED:
+        uart_printstr("bonus: SD card inserted\r\n");
+        break;
+    case BONUS_FRAME_SD_CARD_REMOVED:
+        uart_printstr("bonus: SD card removed\r\n");
+        break;
+    default:
         break;
     }
     bonus_api_clear_received();

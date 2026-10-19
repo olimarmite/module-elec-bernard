@@ -39,7 +39,7 @@ void bonus_api_tick(void)
     case BONUS_FRAME_FORWARD:
         forward_to_pc(&bonusApi.parser.frame);
         break;
-    default: // MUSIC_STATE, SD_CARD_INSERTED
+    default: // MUSIC_STATE, SD_CARD_INSERTED / REMOVED
         bonusApi.received = bonusApi.parser.frame;
         bonusApi.hasReceived = 1;
         break;
