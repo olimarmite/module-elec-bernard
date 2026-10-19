@@ -2,6 +2,9 @@
 and UI_DESIGN.md."""
 import flet as ft
 
+from bernard.ui.pages.logs import LogsPage
+from bernard.ui.pages.music import MusicPage
+from bernard.ui.pages.robot import RobotPage
 from bernard.ui.pages.update import UpdatePage
 
 SEED_COLOR = ft.Colors.DEEP_PURPLE  # the robot's top light
@@ -14,10 +17,10 @@ class App:
         self.busy = None  # title of the command using the port
         self.status = ft.Text(self.status_text(), size=12)
         self.pages = [
-            self.placeholder("Robot", "What the robot plays, and its controls. Coming soon."),
-            self.placeholder("Music", "Put music on the SD card. Coming soon."),
+            RobotPage(self),
+            MusicPage(self),
             UpdatePage(self),
-            self.placeholder("Logs", "What the robot says. Coming soon."),
+            LogsPage(self),
         ]
         self.body = ft.Container(self.pages[2], expand=True, padding=24)
         rail = ft.NavigationRail(
@@ -38,16 +41,24 @@ class App:
             ft.Container(self.status, padding=ft.Padding.symmetric(horizontal=16, vertical=4)),
         ], expand=True, spacing=0))
 
-    @staticmethod
-    def placeholder(title, text):
-        return ft.Column([ft.Text(title, theme_style=ft.TextThemeStyle.HEADLINE_SMALL), ft.Text(text)])
-
     def go(self, e):
-        self.body.content = self.pages[e.control.selected_index]
+        page = self.pages[e.control.selected_index]
+        self.body.content = page
         self.page.update()
+        on_show = getattr(page, "on_show", None)
+        if on_show:
+            self.page.run_task(on_show)  # e.g. Music looks for the card at once
 
     def status_text(self):
         return f"Port {self.port}" + (f"  ·  {self.busy}…" if self.busy else "")
+
+    def gone(self):
+        """True once the window has closed: updates would raise, nothing left to show."""
+        try:
+            self.page.session
+            return False
+        except RuntimeError:
+            return True
 
     # one command at a time on the port (UI contract)
     def acquire(self, title):
