@@ -1,0 +1,57 @@
+{
+ "Vb_net_m3": 0.0006325319384826168,
+ "driver_inside_cm3": 41.4168093393085,
+ "wall_t_mm": 3.2,
+ "driver_front_y": 152.107549605669,
+ "P": {
+  "x0": 10.5,
+  "x1": 149.5,
+  "z0": 13.0,
+  "z1": 114.0,
+  "y_back": 45.0,
+  "y_baf_front": 146.0,
+  "baf_t": 8.0,
+  "t": 3.2,
+  "dcx": 80.0,
+  "dcz": 65.0,
+  "cut_d": 78.5,
+  "bolt_r": 46.65,
+  "pilot_d": 2.8,
+  "pilot_depth": 6.0,
+  "wire_d": 1.8,
+  "wire_x": [
+   75.0,
+   85.0
+  ],
+  "wire_y": 128.0,
+  "frame_t": 10.0,
+  "frame_open_r": 47.0,
+  "tab_clear_r": 7.5,
+  "cut_chamfer": 5.0,
+  "flange_pocket_depth": 1.6,
+  "flange_play": 2.5,
+  "frame_screw_xz": [
+   [
+    20.0,
+    22.0
+   ],
+   [
+    140.0,
+    22.0
+   ],
+   [
+    20.0,
+    106.0
+   ],
+   [
+    140.0,
+    106.0
+   ]
+  ],
+  "frame_screw_pilot_d": 2.5,
+  "frame_screw_depth": 6.0,
+  "frame_screw_clear_d": 3.4,
+  "y_baf_back": 138.0,
+  "y_c": 95.5
+ }
+}

@@ -1,0 +1,3 @@
+grille (120, 109, 121) @ 2 mm ; air cavité 1.186 L ; coton 619 cm3 ; voxelisation 2 s
+bords absorbants (sponge)    : pic d'impédance 129 Hz / 26.4 ohm
+bords p = 0 (comme V3)       : pic d'impédance 129 Hz / 38.2 ohm

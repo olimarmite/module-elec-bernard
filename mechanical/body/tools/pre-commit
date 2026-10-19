@@ -1,0 +1,26 @@
+#!/bin/sh
+# Refuse commits that change a frozen (already printed) part - see frozen.json / frozen.py.
+# Install, from the repository root:
+#   cp mechanical/body/tools/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+cd "$(git rev-parse --show-toplevel)" || exit 1
+BODY=mechanical/body
+[ -f "$BODY/frozen.json" ] || exit 0
+export BODY
+python3 - <<'PY'
+import hashlib, json, os, subprocess, sys
+body = os.environ["BODY"]
+reg = json.load(open(f"{body}/frozen.json"))
+staged = set(subprocess.run(["git", "diff", "--cached", "--name-only"], capture_output=True, text=True).stdout.split())
+bad = []
+for part, entry in reg.items():
+    for path, digest in entry["files"].items():
+        path = f"{body}/{path}"
+        if path in staged:
+            blob = subprocess.run(["git", "show", f":{path}"], capture_output=True).stdout
+            if hashlib.sha256(blob).hexdigest() != digest:
+                bad.append((part, path))
+for part, path in bad:
+    print(f"pre-commit: {path} belongs to '{part}', already PRINTED (frozen.json). "
+          f"Make a new version instead of changing it.")
+sys.exit(1 if bad else 0)
+PY
