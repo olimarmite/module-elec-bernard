@@ -112,9 +112,9 @@ t_color compute_head_pixel_color(uint8_t ledId){
     
     inputColor = generator_solid_color();
 
-    inputColor = generator_gradient_wave(ledId, inputColor, (t_color){255, 0, 10, 255}, 22, 2);
-    inputColor = generator_gradient_wave(ledId, inputColor, (t_color){255, 0, 0, 10}, 160, 1);
-    inputColor = generator_gradient_wave(ledId, inputColor, (t_color){255, 0, 5, 100}, 38, 2);
+    inputColor = generator_gradient_wave(ledId, inputColor, headState.secondaryColor, 22, 2);
+    inputColor = generator_gradient_wave(ledId, inputColor, headState.secondaryColor, 160, 1);
+    inputColor = generator_gradient_wave(ledId, inputColor, headState.secondaryColor, 38, 2);
     
 
     return  inputColor;

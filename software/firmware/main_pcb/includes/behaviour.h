@@ -51,12 +51,9 @@ typedef enum
 static struct behaviour_state
 {
     int16_t happyness;
-    uint8_t stimulation;
-    // uint8_t readyForNewStimulation;
     uint8_t emotionDuration;
     uint8_t mood;
     uint8_t lastMood;
-    // uint16_t lastStimulationTime;
     uint16_t lastFun;
     uint16_t lastEmotionDurationSwitch;
     uint16_t lastVitalCheck;

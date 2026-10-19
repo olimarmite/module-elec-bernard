@@ -197,6 +197,7 @@ void actualise_screen(){
     }
     if(prev_media_status != state->status)
     {
+        prev_media_status = state->status;
         if (state->status == MEDIA_PLAYING)
             screen_print_char(Play, XOffsetPlayPause, Line1);
         if (state->status == MEDIA_STOPPED)

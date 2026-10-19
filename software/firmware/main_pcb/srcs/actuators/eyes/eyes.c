@@ -162,6 +162,23 @@ static void animation_player_start(animation_player_t *animationPlayer, uint8_t 
 //     // display_frame_eyes(frame);
 // }
 
+uint8_t is_animation_finished(uint8_t layer)
+{
+    animation_player_t *layer1 = &eyes_module_state.layer1Animation;
+    animation_player_t *layer2 = &eyes_module_state.layer2Animation;
+
+    switch (layer)
+    {
+    case 0:
+        return (layer1->animationStatus == ANIMATION_FINISHED);
+    case 1:
+        return (layer2->animationStatus == ANIMATION_FINISHED);
+    default:
+        break;
+    }
+    return 0;
+}
+
 void eyes_update()
 {
     animation_player_t *layer1 = &eyes_module_state.layer1Animation;
