@@ -35,6 +35,7 @@ i2c_error_t tas5805m_init(void);
 // EQ biquad `index` (0 = BQ1) from 20 bytes (b0 b1 b2 -a1 -a2, Q5.27 MSB first),
 // back to book 0 / page 0 after
 i2c_error_t tas5805m_write_biquad(uint8_t index, const uint8_t *bytes);
+i2c_error_t tas5805m_read_biquad(uint8_t index, uint8_t *bytes); // same layout, back to book 0 / page 0
 i2c_error_t tas5805m_set_state(uint8_t state); // TAS5805M_STATE_*, keeps the DSP on
 i2c_error_t tas5805m_read_faults(tas5805m_faults_t *faults);
 i2c_error_t tas5805m_clear_faults(void); // the latched ones (clock fault seen before the I2S...)

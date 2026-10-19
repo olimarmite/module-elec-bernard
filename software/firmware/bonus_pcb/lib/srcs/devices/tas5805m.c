@@ -197,6 +197,19 @@ i2c_error_t tas5805m_write_biquad(uint8_t index, const uint8_t *bytes)
     return error != I2C_ERROR_OK ? error : back;
 }
 
+i2c_error_t tas5805m_read_biquad(uint8_t index, uint8_t *bytes)
+{
+    i2c_error_t error = select_book_page(TAS5805M_BOOK_EQ, TAS5805M_PAGE_EQ);
+    uint8_t reg = TAS5805M_EQ_BQ1_ADDR + index * TAS5805M_BQ_BYTES;
+
+    for (uint8_t i = 0; i < TAS5805M_BQ_BYTES && error == I2C_ERROR_OK; i++)
+    {
+        error = tas5805m_read_reg(reg + i, &bytes[i]);
+    }
+    i2c_error_t back = select_book_page(0x00, 0x00);
+    return error != I2C_ERROR_OK ? error : back;
+}
+
 i2c_error_t tas5805m_set_state(uint8_t state)
 {
     return tas5805m_write_reg(TAS5805M_REG_DEVICE_CTRL_2, state);
