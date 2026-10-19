@@ -75,6 +75,9 @@ typedef enum {
     ECHO_COMMAND_LISTEN_MODE,
     MEDIA_UPDATE_COMMAND_MODE,
     MEDIA_UPDATE_COMMAND_LISTEN_MODE,
+    MEDIA_CONTROL_PAUSE_COMMAND_MODE,
+    MEDIA_CONTROL_NEXT_COMMAND_MODE,
+    MEDIA_CONTROL_PREVIOUS_COMMAND_MODE,
     RECEIVED_COMMAND_MODE,
 } mode_id_t;
 
@@ -152,6 +155,9 @@ void echo_listen_mode_handler(uint8_t data);
 void received_mode_handler(uint8_t data);
 void media_update_mode_handler(uint8_t data);
 void media_update_listen_mode_handler(uint8_t data);
+void media_control_pause_mode_handler(uint8_t data);
+void media_control_next_mode_handler(uint8_t data);
+void media_control_previous_mode_handler(uint8_t data);
 
 
 
@@ -162,6 +168,9 @@ const mode_t modeList[] = {
     [ECHO_COMMAND_LISTEN_MODE]={ECHO_COMMAND_LISTEN_MODE, echo_listen_mode_handler ,"ECHO_COMMAND_LISTEN_MODE", 0},
     [MEDIA_UPDATE_COMMAND_LISTEN_MODE]={MEDIA_UPDATE_COMMAND_LISTEN_MODE, media_update_listen_mode_handler ,"ECHO_COMMAND_LISTEN_MODE", 'm'},
     [MEDIA_UPDATE_COMMAND_MODE]={MEDIA_UPDATE_COMMAND_MODE, media_update_mode_handler ,"ECHO_COMMAND_LISTEN_MODE", 'm'},
+    [MEDIA_CONTROL_PAUSE_COMMAND_MODE]={MEDIA_CONTROL_PAUSE_COMMAND_MODE, media_control_pause_mode_handler ,"MEDIA_CONTROL_COMMAND_MODE", SERVER_COMMAND_MEDIA_PAUSE},
+    [MEDIA_CONTROL_NEXT_COMMAND_MODE]={MEDIA_CONTROL_NEXT_COMMAND_MODE, media_control_next_mode_handler ,"MEDIA_CONTROL_COMMAND_MODE", SERVER_COMMAND_MEDIA_NEXT},
+    [MEDIA_CONTROL_PREVIOUS_COMMAND_MODE]={MEDIA_CONTROL_PREVIOUS_COMMAND_MODE, media_control_previous_mode_handler ,"MEDIA_CONTROL_COMMAND_MODE", SERVER_COMMAND_MEDIA_PREVIOUS},
     [RECEIVED_COMMAND_MODE]={RECEIVED_COMMAND_MODE, received_mode_handler ,"WAITING_COMMAND_MODE", 0},
 
 };
@@ -275,6 +284,30 @@ void media_update_mode_handler(uint8_t data)
 {
     uart_printstr("media Mode activated\n\r");
     apiStatus.currentMode = MEDIA_UPDATE_COMMAND_LISTEN_MODE;
+}
+
+// MEDIA CONTROL --------------
+// The API only stores a control: media polls it and acts
+
+void media_control_pause_mode_handler(uint8_t data)
+{
+    apiStatus.commandsState.status = COMMAND_CONTROL_RECEIVED;
+    apiStatus.commandsState.control = SERVER_COMMAND_MEDIA_PAUSE;
+    apiStatus.currentMode = RECEIVED_COMMAND_MODE;
+}
+
+void media_control_next_mode_handler(uint8_t data)
+{
+    apiStatus.commandsState.status = COMMAND_CONTROL_RECEIVED;
+    apiStatus.commandsState.control = SERVER_COMMAND_MEDIA_NEXT;
+    apiStatus.currentMode = RECEIVED_COMMAND_MODE;
+}
+
+void media_control_previous_mode_handler(uint8_t data)
+{
+    apiStatus.commandsState.status = COMMAND_CONTROL_RECEIVED;
+    apiStatus.commandsState.control = SERVER_COMMAND_MEDIA_PREVIOUS;
+    apiStatus.currentMode = RECEIVED_COMMAND_MODE;
 }
 
 

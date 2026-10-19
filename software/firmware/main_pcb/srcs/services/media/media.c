@@ -108,6 +108,31 @@ static void media_send_local_update(const media_state_t *state)
     api_uart_media_send_local_update(&update);
 }
 
+static void bonus_play_pause(void)
+{
+    if (bonusState.status == MEDIA_PLAYING)
+        bonus_api_send_pause();
+    else
+        bonus_api_send_play();
+}
+
+// Control bonus only
+static void media_update_control_from_pc(void)
+{
+    command_state_t *command = api_uart_get_received_command();
+
+    if (command->status != COMMAND_CONTROL_RECEIVED)
+        return;
+
+    if (command->control == SERVER_COMMAND_MEDIA_PAUSE)
+        bonus_play_pause();
+    if (command->control == SERVER_COMMAND_MEDIA_NEXT)
+        bonus_api_send_next();
+    if (command->control == SERVER_COMMAND_MEDIA_PREVIOUS)
+        bonus_api_send_previous();
+    api_uart_clear_received_command();
+}
+
 static void media_update_from_pc(void)
 {
     command_state_t *command = api_uart_get_received_command();
@@ -178,6 +203,7 @@ static void media_update_from_bonus(void)
 
 void media_update()
 {
+    media_update_control_from_pc();
     media_update_from_pc();
     media_update_from_bonus();
 
@@ -198,14 +224,7 @@ void media_pause() {
         api_uart_media_send_pause();
         return;
     }
-    if (bonusState.status == MEDIA_PLAYING)
-    {
-        bonus_api_send_pause();
-    }
-    else
-    {
-        bonus_api_send_play();
-    }
+    bonus_play_pause();
 }
 
 void media_next() {
