@@ -1,4 +1,5 @@
 """The `bernard` command line: global options before the commands that have their own parser."""
+import json
 import subprocess
 import sys
 
@@ -19,3 +20,19 @@ def test_port_before_main_reaches_its_parser():
     assert "unrecognized arguments" not in result.stderr
     assert result.returncode == 1
     assert result.stdout.strip().splitlines()[-1] == '{"event": "done", "ok": false}'
+
+
+def test_ports_is_json():
+    result = subprocess.run([sys.executable, "-m", "bernard", "--json", "ports"],
+                            capture_output=True, text=True, timeout=30)
+    lines = [json.loads(line) for line in result.stdout.splitlines()]
+    assert lines[-1] == {"event": "done", "ok": True}
+    assert all(e["event"] in ("state", "log", "done") for e in lines)
+
+
+def test_mpris_extra_fields():
+    from bernard.boards.main import extra_from_props
+    props = {"Metadata": {"xesam:album": "Debut", "mpris:artUrl": "file:///tmp/cover%20art.jpg"}}
+    assert extra_from_props(props) == {"album": "Debut", "art": "/tmp/cover art.jpg"}
+    assert extra_from_props({"Metadata": {"mpris:artUrl": "data:x"}})["art"] == ""
+    assert extra_from_props(None) == {"album": "", "art": ""}
