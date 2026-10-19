@@ -1,12 +1,10 @@
 # Main board firmware that relays the bonus board's bootloader (see main.c)
 #
 #   make flash                       put the flasher on the main board
-#   make bonus HEX=../../bonus_pcb/build/artifacts/main.hex
-#                                    flash the bonus board through it
-#   make console                     bonus console through the main: type 'c'
-#                                    once picocom is open (Ctrl-A Ctrl-X quits)
 #
-# Then flash the main's own firmware back (main_pcb: make flash).
+# Used by the PC companion (software/pc_companion): `bernard flash bonus`
+# builds and flashes it, flashes the bonus through it, puts main_pcb back;
+# `bernard console bonus` talks to the bonus through it.
 
 CPU_FREQUENCY=16000000
 MMCU=atmega2560
@@ -14,8 +12,6 @@ PROGRAMMER=wiring
 
 UPLOAD_BAUDS=115200
 UPLOAD_DEVICE=/dev/ttyUSB0
-
-HEX=../../bonus_pcb/build/artifacts/main.hex
 
 #--------
 
@@ -38,15 +34,9 @@ $(NAME_HEX): $(NAME_BIN)
 flash: $(NAME_HEX)
 	avrdude -c $(PROGRAMMER) -p $(MMCU) -b $(UPLOAD_BAUDS) -P $(UPLOAD_DEVICE) -U flash:w:$(NAME_HEX):i -D
 
-bonus:
-	uv run -q --script flash_bonus.py $(HEX) --port $(UPLOAD_DEVICE)
-
-console:
-	picocom -b 250000 $(UPLOAD_DEVICE)
-
 clean:
 	rm -rf $(BUILD_DIR)
 
 re: clean all
 
-.PHONY: all flash bonus console clean re
+.PHONY: all flash clean re

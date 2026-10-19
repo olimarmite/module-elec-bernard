@@ -1,0 +1,41 @@
+# Bernard PC companion
+
+Everything the PC does with the Bernard robot, as one command: `bernard`.
+Architecture and migration plan: [ARCHITECTURE.md](ARCHITECTURE.md).
+The protocols it speaks: [../docs/API.md](../docs/API.md).
+
+## Install
+
+Needs [uv](https://docs.astral.sh/uv/). From this folder:
+
+```sh
+uv run bernard --help
+```
+
+## Commands
+
+`--port` (before the command) is the main board's USB, `/dev/ttyUSB0` by default.
+
+### `bernard flash main | bonus`
+
+Builds the firmware and flashes it (`--hex file` to flash a file instead).
+The bonus is flashed through the main board: the flasher firmware goes on
+the main for the time of it, then the main gets its own firmware back
+(`--keep-flasher` to leave the flasher, for `console bonus`).
+
+### `bernard console bonus`
+
+The bonus board's console, through the main board running the flasher
+firmware: the bonus is reset, its boot logs and events are printed, and
+commands can be typed (`play`, `pause`, `next`, `prev`, `vol N`, `quit`).
+
+```sh
+uv run bernard flash bonus --keep-flasher   # once: the flasher stays on the main
+uv run bernard console bonus [--positions]
+uv run bernard flash main                    # after: the main firmware back
+```
+
+## Not moved yet
+
+`media_api.py` (main board API, MPRIS mirror, radar) still runs on its own:
+`uv run media_api.py --help`.

@@ -1,10 +1,17 @@
 [project]
-name = "pc-companion"
+name = "bernard"
 version = "0.1.0"
-description = "Add your description here"
+description = "PC companion of the Bernard robot: flash the boards, prepare the SD card, control the music, read the logs"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "jeepney>=0.9.0",
+    "jeepney>=0.9.0", # media_api.py (MPRIS), until it moves into the package
     "pyserial>=3.5",
 ]
+
+[project.scripts]
+bernard = "bernard.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
