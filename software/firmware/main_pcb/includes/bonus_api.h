@@ -7,7 +7,7 @@
 void bonus_api_init(void);
 void bonus_api_tick(void);
 
-// Last media frame from the bonus board (MUSIC_STATE, SD_CARD_INSERTED), kept
+// Last media frame from the bonus board (MUSIC_STATE, SD_CARD_INSERTED / REMOVED), kept
 // until cleared (a newer one replaces it). FORWARD is handled by bonus_api_tick()
 uint8_t bonus_api_has_received(void);
 const bonus_link_frame_t *bonus_api_get_received(void);
