@@ -12,6 +12,9 @@ dependencies = [
     "audioop-lts; python_version >= '3.13'", # needed by shazamio's pydub
 ]
 
+[project.optional-dependencies]
+ui = ["flet"] # the desktop app: uv run --extra ui bernard ui
+
 [dependency-groups]
 dev = ["pytest"]
 

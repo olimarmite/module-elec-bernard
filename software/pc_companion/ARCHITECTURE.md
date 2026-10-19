@@ -100,7 +100,10 @@ src/bernard/
     logs.py             record / replay                             (todo)
   events.py             Emitter: human lines or JSON events (the UI contract)
   cli.py                `bernard [--json] <command>`
-  ui/                   todo: the desktop app (Flet), only a front-end
+  ui/                   the desktop app (Flet), only a front-end
+    runner.py           runs `bernard --json ...`, yields its events (tested)
+    app.py              window, navigation rail, status bar, errors, port lock
+    pages/update.py     Update page (done); Robot, Music, Logs: placeholders
 tests/                  pytest, no hardware
 ```
 
