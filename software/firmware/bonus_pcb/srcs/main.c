@@ -4,7 +4,7 @@
 #include "i2c.h"
 #include "i2s.h"
 #include "link.h"
-#include "sd.h"
+#include "playlist.h"
 #include "speaker.h"
 #include "speaker_eq.h"
 #include "tas5805m.h"
@@ -114,28 +114,25 @@ static void tas_report(void)
  *     0x03, sees its input as zero) although data comes in. The previous
  *     firmware did it without knowing, by moving LRCLK during its calibration
  *     (without it, it was muted too). 3 cold boots out of 3 with sound. */
-// SD card test: type, size, block 0 (0x55 0xAA at its end: MBR or boot sector)
-static void sd_report(void)
+// Card test: track count and the first tracks, "artist - title"
+static void playlist_report(void)
 {
-    static uint8_t block[SD_BLOCK_SIZE];
-    uint8_t csd[16];
-    sd_error_t error = sd_init();
+    playlist_entry_t entry;
+    char text[PLAYLIST_ARTIST_LEN + PLAYLIST_TITLE_LEN + 4];
+    playlist_error_t error = playlist_open();
 
-    log_value("SD init (0 = ok) ", error);
-    if (error != SD_OK)
+    log_value("playlist (0 = ok) ", error);
+    log_value("tracks ", playlist_count());
+    for (uint8_t i = 0; i < playlist_count() && i < 3; i++)
     {
-        return;
+        if (playlist_get(i, &entry) == PLAYLIST_OK)
+        {
+            char *end = ft_strncpy_end(text, entry.artist, PLAYLIST_ARTIST_LEN);
+            end = ft_strcpy_end(end, " - ");
+            ft_strncpy_end(end, entry.title, PLAYLIST_TITLE_LEN);
+            log_wait(text);
+        }
     }
-    log_value("SD type (3 = SDHC) ", sd_type());
-    if (sd_read_csd(csd) == SD_OK)
-    {
-        uint32_t mb = sd_capacity_mb(csd);
-        log_value("SD size (x256 MB) ", mb >> 8 > 255 ? 255 : mb >> 8);
-    }
-    error = sd_read_block(0, block);
-    log_value("SD read block 0 (0 = ok) ", error);
-    block[8] = 0;
-    log_wait((char *)block); // raw card from tools/sdcard.py: "BRNRDSD1"
 }
 
 // Speaker EQ (high-pass, Linkwitz, low-pass) into BQ1..BQ3, from flash
@@ -211,7 +208,7 @@ int main(void)
             toneOn = 1; // 1 s of tone, report in its middle, 1 s of silence
             wait_ms(500);
             tas_report();
-            sd_report();
+            playlist_report();
             wait_ms(500);
             toneOn = 0;
             if (!tas5805m_probe())
