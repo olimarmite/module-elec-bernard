@@ -5,6 +5,7 @@ Firefox...) is mirrored on the robot and here; the robot's buttons, and this
 page's controls, act on it (playpause | next | prev | vol N on stdin). What
 the page shows always comes from the command's state events, never guessed.
 """
+import asyncio
 import os
 
 import flet as ft
@@ -24,6 +25,7 @@ class PlayerPage(ft.Column):
         self.quit_sent = False
         self.playing = False
         self.heard = False
+        self.taken_over = False
         self.dragging = False  # the volume slider is held: the robot's value waits
 
         self.mirror = theme.primary_button("Show on Bernard", ft.Icons.CAST, self._mirror_clicked)
@@ -122,8 +124,10 @@ class PlayerPage(ft.Column):
         self.controls_row.tooltip = reason
         busy = self.app.port_reason() if not connected else None
         self.mirror.disabled = bool(busy)
-        self.mirror.tooltip = busy or ("Stop showing this computer's music on the robot" if connected
-                                       else "Show this computer's music on the robot's screen")
+        self.mirror.tooltip = ("Stop showing this computer's music on the robot" if connected
+                               else "Show this computer's music on the robot's screen")
+        if not connected:  # said next to the button: a disabled button shows no tooltip
+            self.where.value = busy or ""
         if connected:
             theme.set_label(self.mirror, "Stop showing", ft.Icons.CANCEL_PRESENTATION)
             self.mirror.style.bgcolor = {ft.ControlState.DEFAULT: ft.Colors.SURFACE_CONTAINER_HIGH}
@@ -154,15 +158,21 @@ class PlayerPage(ft.Column):
         self.app.page.run_task(self.disconnect if self.run else self.connect)
 
     async def connect(self):
-        if self.run or not self.app.acquire("Showing the music on Bernard"):
+        if self.run:
+            return
+        taken, _ = await self.app.take_port("Showing the music on Bernard", stop=self.stop_and_wait, holder=self)
+        if not taken:
             return
         self.run = Run(["main", "--port", self.app.port, "mpris"])
+        self._ended = asyncio.Event()
+        self.taken_over = False  # stopped by another page (an update, the logs)
         self.quit_sent = False
         self._enable()
         self.source.content.value = "Connecting"
         self._show_nothing("Saying hello to Bernard", "Opening the USB port. The robot restarts once.")
         self.where.value = f"On {self.app.port}"
         self.app.activity("Connecting...", "busy")
+        self.app.logs_through("the Player")  # the board's lines reach the Logs page meanwhile
         self.refresh()
         error = None
         run = self.run
@@ -172,13 +182,18 @@ class PlayerPage(ft.Column):
                 if event["event"] == "state":
                     self.heard = True
                     self._state(event)
+                elif event["event"] == "log":
+                    self.app.hear(event)
+                    continue  # nothing changed here
                 elif event["event"] == "error":
                     error = event
                 if not self.app.gone():
                     self.refresh()
         finally:
             self.run = None
+            self._ended.set()
             if not self.app.gone():  # the window may have closed under us
+                self.app.logs_through(None)
                 self.app.release()
         if self.app.gone():
             return
@@ -187,7 +202,10 @@ class PlayerPage(ft.Column):
         self.source.content.value = "Not showing"
         self.where.value = ""
         self._enable()
-        if run.ok:
+        if run.ok and self.taken_over:
+            # only an update takes the port from the mirror (the logs go live through it)
+            self._show_nothing("Paused during the update", "The music comes back here when Bernard is up to date.")
+        elif run.ok:
             self._show_nothing("Nothing playing yet", "Bernard is not showing this computer's music. "
                                                       "Press Show on Bernard to start again.")
             self.app.rest()
@@ -200,6 +218,20 @@ class PlayerPage(ft.Column):
                                                          "USB port is right, then press Show on Bernard.")
             self.app.show_error("Bernard did not answer", error, run.stderr)
         self.refresh()
+
+    async def stop_and_wait(self):
+        """Another page takes the port (an update, the logs): stop, and return once stopped."""
+        if not self.run:
+            return
+        ended = self._ended
+        self.taken_over = True
+        await self.disconnect()
+        try:
+            await asyncio.wait_for(ended.wait(), 5)
+        except asyncio.TimeoutError:
+            if self.run:
+                self.run.cancel()
+            await ended.wait()
 
     async def disconnect(self):
         if not self.run:

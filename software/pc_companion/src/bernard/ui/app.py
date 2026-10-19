@@ -5,6 +5,7 @@ The window: a sidebar (the robot's face and what it is doing, the pages, the
 USB port) and the page shown. The eyes and the line under the name always say
 what the app is doing; one command at a time uses the port, and the pages grey
 out what would need it, saying why."""
+import asyncio
 from pathlib import Path
 
 import flet as ft
@@ -31,6 +32,10 @@ class App:
         self.page = page
         self.port = port
         self.busy = None  # what uses the port now, in the user's words
+        self._stop = None  # how to stop it, when it may be stopped
+        self.holder = None  # the page using it
+        self._free = asyncio.Event()
+        self._free.set()
         theme.setup(page)
         page.title = "Bernard"
         page.padding = 0
@@ -130,23 +135,58 @@ class App:
 
     # ---- the port: one command at a time (UI contract)
 
-    def acquire(self, title):
+    def acquire(self, title, stop=None, holder=None):
+        """The port for `title`. `stop`: a coroutine function that ends this use
+        (the mirror, the logs: another page may take the port over), None for
+        what must not be cut (an update)."""
         if self.busy:
             self.notify(f"Wait a moment: {self.busy.lower()}.")
             return False
-        self.busy = title
+        self.busy, self._stop, self.holder = title, stop, holder
+        self._free.clear()
         self.ports.disabled = self.find_ports.disabled = True
         self._port_changed()
         return True
 
     def release(self):
-        self.busy = None
+        self.busy, self._stop, self.holder = None, None, None
+        self._free.set()
         self.ports.disabled = self.find_ports.disabled = False
         self._port_changed()
 
+    def interruptible(self):
+        """The port is used by something another page may stop (the mirror, the logs)."""
+        return bool(self.busy and self._stop)
+
+    async def take_port(self, title, stop=None, holder=None):
+        """The port for `title`, stopping what uses it if that may be stopped.
+        Returns (taken, the page that had it)."""
+        previous = self.holder
+        if self.busy:
+            if not self._stop:
+                self.notify(f"Wait a moment: {self.busy.lower()}.")
+                return False, None
+            await self._stop()
+            try:
+                await asyncio.wait_for(self._free.wait(), 10)
+            except asyncio.TimeoutError:
+                self.notify(f"{self.busy} did not stop: try again.")
+                return False, None
+        return self.acquire(title, stop, holder), previous
+
     def port_reason(self):
-        """Why the port actions are greyed out now, or None."""
-        return f"Busy: {self.busy.lower()}" if self.busy else None
+        """Why the port actions are greyed out now (said next to them), or None:
+        only an update blocks; the mirror and the logs are taken over."""
+        return f"Wait: {self.busy[:1].lower() + self.busy[1:]}." if self.busy and not self._stop else None
+
+    # ---- what the boards say goes to the Logs page, whoever holds the port
+
+    def hear(self, event):
+        self.pages[3].hear(event)
+
+    def logs_through(self, who):
+        """The Logs page is live through another page's command (or not, None)."""
+        self.pages[3].live_through(who)
 
     def _port_changed(self):
         for page in self.pages:

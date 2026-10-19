@@ -39,6 +39,7 @@ class UpdatePage(ft.Column):
         self.start_button = theme.primary_button("Update Bernard", ft.Icons.SYSTEM_UPDATE_ALT_ROUNDED,
                                                  lambda e: self.app.page.run_task(self.start))
         self.cancel = theme.quiet_button("Cancel", ft.Icons.CLOSE_ROUNDED, self.cancel_run, visible=False)
+        self.reason = theme.muted("", size=13)  # why the button is greyed out: a disabled button shows no tooltip
         self.options = ft.RadioGroup(
             value=self.choice, on_change=self._chosen,
             content=ft.Column([
@@ -52,7 +53,8 @@ class UpdatePage(ft.Column):
         self.controls = [
             ft.Row([theme.page_header("Update", "Put the latest firmware on Bernard. "
                                                 "Keep the USB cable plugged in until the end."),
-                    ft.Row([self.cancel, self.start_button], spacing=theme.S2)],
+                    ft.Column([ft.Row([self.cancel, self.start_button], spacing=theme.S2), self.reason],
+                              spacing=theme.S1, horizontal_alignment=ft.CrossAxisAlignment.END)],
                    alignment=ft.MainAxisAlignment.SPACE_BETWEEN, vertical_alignment=ft.CrossAxisAlignment.START),
             ft.Row([
                 ft.Container(ft.Column([theme.heading("What to update"), self.options], spacing=theme.S3),
@@ -125,7 +127,10 @@ class UpdatePage(ft.Column):
     def port_changed(self):
         reason = self.app.port_reason() if not self.run else None
         self.start_button.disabled = bool(reason) or self.run is not None
-        self.start_button.tooltip = reason or "Build the firmware and put it on the robot"
+        self.start_button.tooltip = "Build the firmware and put it on the robot"
+        # said next to the button; the mirror or the logs are stopped on demand (start)
+        self.reason.value = reason or (f"{self.app.busy} stops during the update." if self.app.interruptible()
+                                       and not self.run else "")
         self.options.disabled = self.run is not None
         self.refresh()
 
@@ -137,9 +142,36 @@ class UpdatePage(ft.Column):
             self.run.cancel()
 
     async def start(self):
-        plan = PLANS[self.choice]
-        if not self.app.acquire(plan["title"]):
+        if self.run:
             return
+        if self.app.interruptible():  # the mirror or the logs use the port: ask first
+            self._confirm_stop()
+            return
+        await self._run_update()
+
+    def _confirm_stop(self):
+        busy = self.app.busy
+        what = ("Bernard stops showing your music while it updates, and starts again after."
+                if busy.startswith("Showing") else "Listening to the boards stops while Bernard updates.")
+
+        def go(e):
+            self.app.page.pop_dialog()
+            self.app.page.run_task(self._run_update)
+
+        self.app.page.show_dialog(ft.AlertDialog(
+            title=ft.Text("Stop and update?", font_family=theme.DISPLAY, size=24),
+            content=ft.Column([theme.body(what), theme.muted("The robot restarts during the update.", size=14)],
+                              tight=True, spacing=theme.S2, width=440),
+            actions=[theme.quiet_button("Not now", on_click=lambda e: self.app.page.pop_dialog()),
+                     theme.primary_button("Stop and update", ft.Icons.SYSTEM_UPDATE_ALT_ROUNDED, on_click=go)],
+            bgcolor=ft.Colors.SURFACE_CONTAINER, shape=ft.RoundedRectangleBorder(radius=theme.R_CARD)))
+
+    async def _run_update(self):
+        plan = PLANS[self.choice]
+        taken, previous = await self.app.take_port(plan["title"], holder=self)  # not stoppable by others
+        if not taken:
+            return
+        resume = previous if previous is self.app.pages[0] else None  # the mirror comes back after
         self.run = Run(["--port", self.app.port, *plan["args"]])
         self.cancelled = False
         self.current = 0
@@ -173,6 +205,8 @@ class UpdatePage(ft.Column):
             self.app.rest()
             self.app.react("heart")
             self.app.notify("Bernard is up to date")
+            if resume is not None:
+                self.app.page.run_task(resume.connect)
         elif self.cancelled:
             self._paint_steps(failed=True)
             # say what was left: flashing the bonus puts the relay on the main board first

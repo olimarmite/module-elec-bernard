@@ -93,10 +93,17 @@ ReorderableListView, dialogs) take the theme; style them with roles only.
   the step in plain words, `eta` when given).
 - **Never freeze.** Everything runs in background tasks (see the UI
   contract); the window keeps responding while updating or writing.
-- **Disable, don't hide, and say why**: an action that cannot run now is
-  greyed out with a tooltip naming the reason ("Busy: showing the music on
-  Bernard", "Nothing changed yet", "Press Show on Bernard first"). The port
-  lock tells every page (`page.port_changed()`).
+- **One port, shared without friction**: the mirror (Player) and the logs
+  can be taken over: what holds the port says how to stop it
+  (`app.acquire(title, stop=...)`), and a page that needs the port calls
+  `app.take_port()`. The Player's command also brings the boards' lines,
+  so the Logs page stays live while the music shows ("Live through the
+  Player"). An update asks before stopping the mirror, and starts it again
+  after. Only an update cannot be taken over.
+- **Disable, don't hide, and say why, in words next to the control**: a
+  disabled button shows no tooltip, so the reason is written under it
+  ("Wait: updating the robot.", "Nothing changed yet"). The port lock tells
+  every page (`page.port_changed()`).
 - **Errors**: from `error` events, in a dialog for a failed task: what went
   wrong, the `hint` as the next step, the raw stderr behind "Show details",
   never in front. The eyes go sad until it is closed.
