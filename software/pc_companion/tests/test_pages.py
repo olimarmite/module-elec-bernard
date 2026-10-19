@@ -30,6 +30,8 @@ class FakeApp:
         self.states = []
         self.sent = []
         self.connection = SimpleNamespace(paused=False, state=OFF, send=self._send)
+        self.pause_for_robot = False
+        self.status_line = ""
 
     async def _send(self, command):
         self.sent.append(command)
@@ -62,6 +64,11 @@ class FakeApp:
 
     def activity(self, text, mood="idle"):
         self.moods.append(mood)
+        self.status_line = text
+
+    def set_pause_for_robot(self, on):
+        self.pause_for_robot = on
+        self.sent.append(f"pause-for-robot {'on' if on else 'off'}")
 
     def react(self, reaction):
         self.moods.append(reaction)
@@ -203,3 +210,31 @@ def test_one_connection_does_everything(monkeypatch):
     assert [e["name"] for e in app.states if isinstance(e, dict)] == ["card", "music"]
     assert [e["text"] for e in app.heard] == ["Bernard main board ready", "amp started", "got next"]
     assert app.busy is None and link.paused is True  # paused: an update connects it again after
+
+
+def test_player_shows_the_robots_own_music():
+    """The robot plays its SD card: shown above the PC's music, and said under its name."""
+    app = FakeApp()
+    page = PlayerPage(app)
+    page.connection_changed(ON)
+    assert not page.robot.visible
+    page.robot_state({"name": "robot", "source": "sd", "status": "playing", "title": "Clair de lune",
+                      "artist": "Debussy", "position": 151, "duration": 302})
+    assert page.robot.visible and page.robot_title.value == "Clair de lune"
+    assert page.robot_time.value == "2:31 / 5:02" and abs(page.robot_bar.value - 0.5) < 0.01
+    assert app.status_line == "Playing its SD card." and app.moods[-1] == "happy"
+    # the PC's player has nothing: the line still says what Bernard plays
+    page.robot_state({"name": "music", "status": "none", "title": "", "artist": "", "position": 0, "duration": 0})
+    assert app.status_line == "Playing its SD card."
+    page.robot_state({"name": "robot", "source": "sd", "status": "none", "title": "Clair de lune",
+                      "artist": "Debussy", "position": 151, "duration": 302})
+    assert not page.robot.visible  # the robot shows another source again
+
+
+def test_the_pause_for_robot_switch_goes_to_the_connection():
+    app = FakeApp()
+    page = PlayerPage(app)
+    assert page.pause_switch.value is False  # off by default: a video and the SD card may play together
+    page.pause_switch.value = True
+    page.pause_switch.on_change(None)
+    assert app.pause_for_robot is True and app.sent[-1] == "pause-for-robot on"

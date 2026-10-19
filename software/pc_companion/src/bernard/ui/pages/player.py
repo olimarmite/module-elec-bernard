@@ -75,6 +75,29 @@ class PlayerPage(ft.Column):
         self.card_state = ft.Row([ft.Icon(ft.Icons.SD_CARD_OUTLINED, size=18, color=ft.Colors.ON_SURFACE_VARIANT),
                                   theme.muted("", size=13)], spacing=theme.S2, visible=False)
 
+        # the robot's own music: its SD card, while the main board shows it (frame 'l')
+        self.robot_playing = False
+        self.robot_tag = theme.tag("")
+        self.robot_title = ft.Text("", font_family=theme.DISPLAY, size=24, color=ft.Colors.ON_SURFACE,
+                                   max_lines=1, overflow=ft.TextOverflow.ELLIPSIS)
+        self.robot_artist = theme.muted("", size=15, max_lines=1, overflow=ft.TextOverflow.ELLIPSIS)
+        self.robot_bar = ft.ProgressBar(value=0, bar_height=4, border_radius=2, year_2023=True)
+        self.robot_time = theme.mono("", size=12)
+        self.robot = theme.card(ft.Row([
+            ft.Container(ft.Icon(ft.Icons.SD_CARD_ROUNDED, color=ft.Colors.ON_PRIMARY_CONTAINER, size=26),
+                         bgcolor=ft.Colors.PRIMARY_CONTAINER, border_radius=28, width=56, height=56,
+                         alignment=ft.Alignment.CENTER),
+            ft.Column([ft.Row([self.robot_tag]), self.robot_title, self.robot_artist,
+                       ft.Row([ft.Container(self.robot_bar, expand=True), self.robot_time], spacing=theme.S3)],
+                      spacing=theme.S1, expand=True),
+        ], spacing=theme.S6, vertical_alignment=ft.CrossAxisAlignment.CENTER), padding=theme.S6, visible=False)
+
+        # the PC side of the arbitration: off by default, a video and the robot's music may play together
+        self.pause_switch = ft.Switch(
+            label="Pause this computer's music when Bernard starts its SD card",
+            value=app.pause_for_robot, on_change=lambda e: self.app.set_pause_for_robot(self.pause_switch.value),
+            label_text_style=ft.TextStyle(font_family=theme.BODY, size=14, color=ft.Colors.ON_SURFACE_VARIANT))
+
         details = ft.Column([
             self.source,
             ft.Column([self.title, self.artist, self.album, self.hint], spacing=theme.S1),
@@ -91,8 +114,10 @@ class PlayerPage(ft.Column):
         self.controls = [
             ft.Row([theme.page_header("Player", "What plays on this computer, on Bernard's screen."), self.where],
                    alignment=ft.MainAxisAlignment.SPACE_BETWEEN, vertical_alignment=ft.CrossAxisAlignment.START),
+            self.robot,  # above: it is what Bernard shows meanwhile
             self.now,
-            self.card_state,
+            ft.Row([self.card_state, self.pause_switch], alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
+                   vertical_alignment=ft.CrossAxisAlignment.CENTER, wrap=True),
         ]
         self.connection_changed("off")
 
@@ -123,7 +148,8 @@ class PlayerPage(ft.Column):
             self._show_nothing("Nothing playing yet", "Start some music on this computer: Spotify, a browser, "
                                                       "any player. Bernard follows the last one started.")
         else:
-            self.playing = False
+            self.playing = self.robot_playing = False
+            self.robot.visible = False
             self.play.icon = ft.Icons.PLAY_ARROW_ROUNDED
             self.source.content.value = "Not connected"
             if self.app.connection.paused:  # an update has the port: it connects again after
@@ -169,6 +195,8 @@ class PlayerPage(ft.Column):
     def robot_state(self, event):
         if event["name"] == "music":
             self._music(event)
+        elif event["name"] == "robot":
+            self._robot(event)
         elif event["name"] == "card":
             self.card_state.visible = True
             self.card_state.controls[1].value = ("The bonus board has its SD card" if event["inserted"]
@@ -184,7 +212,10 @@ class PlayerPage(ft.Column):
             self.source.content.value = "Waiting for music"
             self._show_nothing("Nothing playing yet", "Start some music on this computer: Spotify, a browser, "
                                                       "any player. Bernard follows the last one started.")
-            self.app.activity(f"Connected on {self.app.port}.", "idle")
+            if self.robot_playing:
+                self._say_what_plays()
+            else:
+                self.app.activity(f"Connected on {self.app.port}.", "idle")
             return
         self.source.content.value = f"{player or 'Player'} · {'playing' if self.playing else 'paused'}"
         self.title.value = event.get("title") or "Untitled"
@@ -205,5 +236,28 @@ class PlayerPage(ft.Column):
         self.total.value = theme.clock(duration)
         if event.get("volume") is not None and not self.dragging:
             self.volume.value = event["volume"]
-        self.app.activity(f"Showing {player or 'the music'}." if self.playing else "Paused.",
-                          "happy" if self.playing else "idle")
+        self._say_what_plays(player)
+
+    def _robot(self, event):
+        """Bernard plays its SD card (status "none": it shows another source again)."""
+        status = event.get("status", "none")
+        self.robot_playing = status == "playing"
+        self.robot.visible = status != "none"
+        if self.robot.visible:
+            self.robot_tag.content.value = f"Bernard's SD card · {'playing' if self.robot_playing else 'paused'}"
+            self.robot_title.value = event.get("title") or "Untitled"
+            self.robot_artist.value = event.get("artist") or ""
+            duration = event.get("duration") or 0
+            position = min(event.get("position") or 0, duration) if duration else 0
+            self.robot_bar.value = position / duration if duration else 0
+            self.robot_time.value = f"{theme.clock(position)} / {theme.clock(duration)}" if duration else ""
+        self._say_what_plays()
+
+    def _say_what_plays(self, player=""):
+        """The line under the name, and the eyes: the robot's own music first, it is what Bernard shows."""
+        if self.robot_playing:
+            self.app.activity("Playing its SD card.", "happy")
+        elif self.playing:
+            self.app.activity(f"Showing {player or 'the music'}.", "happy")
+        else:
+            self.app.activity("Paused.", "idle")

@@ -2,8 +2,9 @@
 
 One `bernard --json main mpris` command (the runner) for the whole app: the
 PC's music mirrored on the robot (the Player page), the robot's buttons on the
-PC's player, and every line both boards say (the Logs page). An update pauses
-it and connects again after.
+PC's player, the robot's own music when it plays its SD card ("robot" states,
+the Player page), and every line both boards say (the Logs page). An update
+pauses it and connects again after.
 """
 import asyncio
 
@@ -31,7 +32,8 @@ class Connection:
         taken, _ = await self.app.take_port("Connected to Bernard", stop=self.pause, holder=self)
         if not taken:
             return
-        self.run = Run(["main", "--port", self.app.port, "mpris"])
+        self.run = Run(["main", "--port", self.app.port, "mpris",
+                        *(["--pause-for-robot"] if self.app.pause_for_robot else [])])
         self._ended.clear()
         self._quit_sent = self.heard = self.paused = False
         self._set(CONNECTING)
@@ -85,7 +87,8 @@ class Connection:
             await self._ended.wait()
 
     async def send(self, command):
-        """playpause | next | prev | vol N: the same as the robot's buttons."""
+        """playpause | next | prev | vol N: the same as the robot's buttons;
+        pause-for-robot on|off: the setting, while connected."""
         if self.run and self.state == ON:
             await self.run.send(command)
 

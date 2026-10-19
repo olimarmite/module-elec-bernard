@@ -90,6 +90,12 @@ than **500 ms** (`PAYLOAD_TIMEOUT`), or the board drops it
 | `'n'` | next | none |
 | `'b'` | previous | none |
 | `'v'` | volume | 1 byte, 0..255 |
+| `'l'` | the robot's own music | `api_media_update_t`, 133 bytes (the layout above): what the bonus board plays, sent with each of its `MUSIC_STATE` while it is the active source (about every second) |
+
+The `'l'` payload is binary: an ACK (0x06), STX or ETX byte may appear inside
+it. The PC reads the 133 bytes after the type as they are, never as text or
+ACKs (`boards/main.py`, `_read_frame`). When no `'l'` frame has come for
+3 s, the robot shows another source again (the PC).
 
 ---
 
@@ -183,6 +189,17 @@ The pause button sends `PAUSE` to a playing bonus, `PLAY` otherwise.
 PC:    'm' + api_media_update_t ──> main ──> screen
 bonus: MUSIC_STATE ──ACK──> main ──> screen
 ```
+
+### The robot's own music, on the PC
+
+```
+bonus: MUSIC_STATE ──ACK──> main (bonus active) ──STX 'l' api_media_update_t ETX──> PC
+```
+
+The PC shows it (`bernard main mpris --json`: a `robot` state; the desktop
+app's Player page). Whether the PC's player pauses when the robot starts
+its SD card is the PC's choice (`--pause-for-robot`, off by default: a video
+on the PC and the robot's music may well play together).
 
 ### Bonus console text
 
