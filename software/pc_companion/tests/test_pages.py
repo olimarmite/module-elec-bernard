@@ -22,8 +22,21 @@ class FakeApp:
         self.page = SimpleNamespace(run_task=lambda handler, *args: None)
         self.moods = []
 
+        self.stoppable = False
+        self.heard = []
+        self.through = []
+
     def port_reason(self):
-        return f"Busy: {self.busy.lower()}" if self.busy else None
+        return f"Wait: {self.busy.lower()}." if self.busy and not self.stoppable else None
+
+    def interruptible(self):
+        return bool(self.busy and self.stoppable)
+
+    def hear(self, event):
+        self.heard.append(event)
+
+    def logs_through(self, who):
+        self.through.append(who)
 
     def activity(self, text, mood="idle"):
         self.moods.append(mood)
@@ -60,14 +73,28 @@ def test_update_steps_follow_the_cli(board, monkeypatch):
     assert page.current == len(PLANS[board]["steps"]) - 1, "the last step must be reached from the CLI's words"
 
 
-def test_update_disabled_while_the_port_is_busy():
+def test_update_says_why_next_to_the_button():
+    """A disabled button shows no tooltip: the reason is written under it."""
     app = FakeApp()
     page = UpdatePage(app)
-    assert page.start_button.disabled is False
-    app.busy = "Showing the music on Bernard"
+    assert page.start_button.disabled is False and page.reason.value == ""
+    app.busy, app.stoppable = "Showing the music on Bernard", True  # the mirror: stopped on demand
     page.port_changed()
-    assert page.start_button.disabled is True
-    assert page.start_button.tooltip == "Busy: showing the music on bernard"
+    assert page.start_button.disabled is False
+    assert page.reason.value == "Showing the music on Bernard stops during the update."
+    app.busy, app.stoppable = "Writing something that must not be cut", False
+    page.port_changed()
+    assert page.start_button.disabled is True and page.reason.value.startswith("Wait:")
+
+
+def test_logs_live_through_the_player():
+    page = LogsPage(FakeApp())
+    page.live_through("the Player")
+    assert page.listen.visible is False and page.live.visible
+    page.hear({"event": "log", "source": "bonus", "level": "info", "text": "amp started"})
+    assert len(page.view.controls) == 1
+    page.live_through(None)
+    assert page.listen.visible and not page.live.visible
 
 
 def test_logs_filters_and_search():
