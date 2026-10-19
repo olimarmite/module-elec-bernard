@@ -1107,7 +1107,10 @@ def run_tui(folder):
     if not plan:
         print("nothing done")
         return
-    burn(plan["disk"], plan["items"], plan["header"], plan["workdir"], plan["compact"])
+    try:
+        burn(plan["disk"], plan["items"], plan["header"], plan["workdir"], plan["compact"])
+    finally:
+        shutil.rmtree(plan["workdir"], ignore_errors=True)
 
 
 def burn_files(args, emit):
@@ -1183,6 +1186,7 @@ def burn_files(args, emit):
                         eta=round((time.monotonic() - started) / (n + frac) * (total - n - frac))
                         if n >= 1 and frac > 0 else None),
                     duration=duration)
+            add_info_chunk(dst, item["meta"])  # the tags in the WAV too, like the TUI and build
             item["wav"] = dst
         emit.progress(82, "writing the card")
         ok = burn(disk, items, header, workdir, compact=False, emit=emit, confirm=False)
@@ -1192,6 +1196,8 @@ def burn_files(args, emit):
         return ok
     except (RuntimeError, subprocess.CalledProcessError, OSError) as error:
         emit.error(f"the burn failed: {error}")
+    finally:
+        shutil.rmtree(workdir, ignore_errors=True)  # the converted WAVs: GBs for a full card
     emit.done(False)
     return False
 
@@ -1333,16 +1339,19 @@ def main(argv=None):
                     print(f"  {'AcoustID':>16}: {meta_line(found) + '  (' + found['source'] + ')' if found else msg}")
         else:
             workdir = tempfile.mkdtemp(prefix="bonus_sd_")
-            tracks = []
-            for n, src in enumerate(args.files):
-                dst = os.path.join(workdir, f"{n:03d}.wav")
-                duration, tags = probe(src)
-                meta = initial_meta(src, tags)
-                print(f"converting {src} -> {meta_line(meta)}", flush=True)
-                convert(src, dst, not args.no_normalize, duration=duration)
-                add_info_chunk(dst, meta)
-                tracks.append((meta, dst))
-            size = build_image(tracks, args.out)
+            try:
+                tracks = []
+                for n, src in enumerate(args.files):
+                    dst = os.path.join(workdir, f"{n:03d}.wav")
+                    duration, tags = probe(src)
+                    meta = initial_meta(src, tags)
+                    print(f"converting {src} -> {meta_line(meta)}", flush=True)
+                    convert(src, dst, not args.no_normalize, duration=duration)
+                    add_info_chunk(dst, meta)
+                    tracks.append((meta, dst))
+                size = build_image(tracks, args.out)
+            finally:
+                shutil.rmtree(workdir, ignore_errors=True)
             print(f"{args.out}: {size / 1e6:.1f} MB")
             print_directory(args.out)
         return

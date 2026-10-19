@@ -5,6 +5,8 @@ contract"): no blocking call, the command's stderr kept for "Show details".
 """
 import asyncio
 import json
+import os
+import signal
 import sys
 
 
@@ -19,9 +21,12 @@ class Run:
         self.ok = None
 
     async def events(self):
+        # its own process group: cancel() stops its tools too (make, avrdude, dd), which
+        # would otherwise keep the port and the stderr pipe open after it
         self.process = await asyncio.create_subprocess_exec(
             *self.command, stdin=asyncio.subprocess.PIPE,
-            stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE)
+            stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
+            start_new_session=hasattr(os, "killpg"))
         if self.pending:  # send() was called before the first event: flush them now
             self.process.stdin.write("".join(line + "\n" for line in self.pending).encode())
             self.pending.clear()
@@ -45,11 +50,20 @@ class Run:
         """A command line on stdin (consoles: play, vol 120, quit; the burn plan).
         Buffered if the process has not started yet."""
         if self.process and self.process.stdin:
-            self.process.stdin.write((line + "\n").encode())
-            await self.process.stdin.drain()
+            try:
+                self.process.stdin.write((line + "\n").encode())
+                await self.process.stdin.drain()
+            except (BrokenPipeError, ConnectionResetError):
+                pass  # the command has ended: events() reports how
         else:
             self.pending.append(line)
 
     def cancel(self):
         if self.process and self.process.returncode is None:
-            self.process.terminate()
+            if hasattr(os, "killpg"):
+                try:
+                    os.killpg(self.process.pid, signal.SIGTERM)  # the command and its tools
+                except ProcessLookupError:
+                    pass  # already gone
+            else:
+                self.process.terminate()

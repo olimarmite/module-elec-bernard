@@ -29,6 +29,29 @@ def test_non_json_line_is_a_log():
     assert events[0] == {"event": "log", "level": "debug", "text": "hello"}
 
 
+def test_cancel_stops_the_tools_too():
+    """A cancelled command's children (avrdude, dd) die with it: the run ends at once."""
+    script = 'import subprocess, sys; print("{}", flush=True); subprocess.run([sys.executable, "-c", "import time; time.sleep(60)"])'
+    run = Run([], program=[sys.executable, "-c", script])
+
+    async def go():
+        async for event in run.events():
+            if event.get("event") != "error":
+                run.cancel()
+        return run.ok
+    assert asyncio.run(asyncio.wait_for(go(), 10)) is False
+
+
+def test_send_after_exit_does_not_raise():
+    run = Run([], program=[sys.executable, "-c", "pass"])
+
+    async def go():
+        async for _ in run.events():
+            pass
+        await run.send("quit")
+    asyncio.run(go())
+
+
 def test_send_before_start_is_buffered():
     """A line sent before the first event (e.g. the burn plan) reaches the command."""
     script = ('import sys; print("got " + sys.stdin.readline().strip()); '
