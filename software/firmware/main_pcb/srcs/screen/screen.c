@@ -96,7 +96,7 @@ void actualise_artist(const char *artist){
         printArtist[MaxCharArtist - 2] = '.';    
         printArtist[MaxCharArtist - 3] = '.';    
     }
-    screen_putstr("                               ", 30, Line1);
+    screen_putstr("                              ", LineStart, Line1);
     screen_putstr(printArtist, LineStart, Line1);
     // screen_putstr(artist, LineStart, Line1);
 }
@@ -131,7 +131,7 @@ void actualise_title(const char *title){
         printTitle[MaxCharTitle - 3] = '.';    
     }
 
-    screen_putstr("                               ", 30, Line2);
+    screen_putstr("                                ", LineStart, Line2);
     screen_putstr(printTitle, LineStart, Line2);
 }
 
