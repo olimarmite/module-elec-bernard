@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "media.h"
 #include "bonus_api.h"
+#include "volume.h"
 
 media_state_t mediaState;
 
@@ -57,12 +58,17 @@ void media_state_print(void)
 static media_source_t activeSource = MEDIA_SOURCE_PC;
 static uint8_t pcSeen;
 
-// 1 if the state from `source` is taken (it may become the active source)
+// 1 if the state from `source` is taken (it may become the active source,
+// it then gets the current volume: it only goes out when the knob moves)
 static uint8_t media_take_state_from(media_source_t source, uint8_t status)
 {
-    if (status == MEDIA_PLAYING
-        || (source == MEDIA_SOURCE_BONUS && !pcSeen && status != MEDIA_NO_MEDIA))
+    if (activeSource != source
+        && (status == MEDIA_PLAYING
+            || (source == MEDIA_SOURCE_BONUS && !pcSeen && status != MEDIA_NO_MEDIA)))
+    {
         activeSource = source;
+        media_change_volume(volume_get());
+    }
     return activeSource == source;
 }
 
