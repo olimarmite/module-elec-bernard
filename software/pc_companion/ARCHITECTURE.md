@@ -30,8 +30,11 @@ is a **front-end only**. It drives the same commands a user types.
    the terminal, then call it from the UI.
 2. **The UI runs commands as subprocesses**: `bernard --json <command> ...`
    (`sys.executable -m bernard --json ...`). A crash or a hang of a command
-   never takes the UI down, and a command that needs root (burning the SD
-   card) runs through `pkexec` without the UI being root.
+   never takes the UI down. Root is never the UI's business either: the
+   commands that need it (reading and burning the card) ask for the
+   administrator password themselves — on the terminal, or a graphical
+   dialog (sudo askpass, zenity) when there is none (`features/sdcard.py`,
+   `ensure_admin`) — and the UI never sees the password.
 3. **`--json`: one JSON object per line on stdout**, nothing else on stdout
    (tool output such as make / avrdude goes to stderr). Defined in
    `src/bernard/events.py`:
@@ -40,7 +43,7 @@ is a **front-end only**. It drives the same commands a user types.
    |---|---|---|
    | `state` | `name`, then free fields | `{"event": "state", "name": "music", "status": "playing", "title": "...", "position": 42, "duration": 200}` |
    | `progress` | `progress` (0..100), `step`, optional `eta` (s) | `{"event": "progress", "progress": 42, "step": "converting 03_cascade.flac", "eta": 12}` |
-   | `log` | `level` (`info`, `warn`, `debug`), `text` | `{"event": "log", "level": "info", "text": "bonus boot", "source": "bonus"}` |
+   | `log` | `level` (`info`, `warn`, `debug`, `error`), `text` | `{"event": "log", "level": "info", "text": "bonus boot", "source": "bonus"}` |
    | `error` | `text`, optional `hint` | `{"event": "error", "text": "/dev/ttyUSB0 not found", "hint": "is the main board plugged in?"}` |
    | `done` | `ok` | `{"event": "done", "ok": true}`: always the last line; the exit code agrees (0 / 1) |
 
@@ -57,9 +60,10 @@ is a **front-end only**. It drives the same commands a user types.
    open a port already in use (flashing and the console both need the
    main board's port).
 
-`--json` state today: `console bonus` and `flash` done; `main` and `sd`
-(moved as is) still print text: give them an Emitter before using them
-from the UI.
+`--json` state today: `console bonus`, `flash`, `main monitor` and
+`sd devices` / `inspect` / `burn` done; the other `main` commands accept
+`--json` (done event, clean errors) but report nothing as events yet;
+`sd`'s other subcommands (`build`, `tags`) still print text.
 
 ## Testing
 
@@ -103,7 +107,11 @@ src/bernard/
   ui/                   the desktop app (Flet), only a front-end
     runner.py           runs `bernard --json ...`, yields its events (tested)
     app.py              window, navigation rail, status bar, errors, port lock
-    pages/update.py     Update page (done); Robot, Music, Logs: placeholders
+    pages/update.py     Update: flash the boards
+    pages/robot.py      Robot: watch the card; the controls wait for the
+                        firmware commands P / N / B / V (API.md)
+    pages/music.py      Music: files on the SD card (`bernard sd devices` / `burn`)
+    pages/logs.py       Logs: the live console, filters, save to file
 tests/                  pytest, no hardware
 ```
 

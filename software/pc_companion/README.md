@@ -37,8 +37,10 @@ uv run bernard flash main                    # after: the main firmware back
 
 ### `bernard ui`
 
-The desktop app (Flet): `uv run --extra ui bernard ui`. Today: the Update
-page (flash the boards); Robot, Music and Logs pages to come.
+The desktop app (Flet): `uv run --extra ui bernard ui`. The pages: Update
+(flash the boards), Robot (watch the robot; its controls wait for the
+firmware commands, see API.md), Music (put files on the SD card), Logs
+(the live console of both boards).
 
 ### `bernard main ...`
 
@@ -50,4 +52,9 @@ The main board through its UART API: interactive shell (default), `ping`,
 
 Prepare and burn the bonus board's SD card (raw format): interactive with a
 music folder (`bernard sd ~/Music`), or `build`, `inspect`, `devices`,
-`tags`. Needs `ffmpeg`. Burning erases the card. `bernard sd --help`.
+`tags`, and the non interactive `burn` (what the UI uses, `--json` events):
+`burn FILES --device DISK` replaces everything, `burn --device DISK --plan -`
+keeps the card's tracks (a JSON list on stdin, same flow as the TUI).
+Needs `ffmpeg`. Reading and burning the card asks for the administrator
+password when sudo has none cached (a dialog when started from the UI).
+Burning erases the card. `bernard sd --help`.
