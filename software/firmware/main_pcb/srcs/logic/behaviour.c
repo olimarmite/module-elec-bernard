@@ -49,13 +49,13 @@ void reactive_emotion(reactive_event_t event){
     switch (event)
     {
         case EVENT_BUTTON_PREV:
-            ;//play 'PREV' animaton
+            react_prev();//play 'PREV' animaton
             break;
         case EVENT_BUTTON_HEAD:
             react_pat_pat();//play PAT PAT
             break;
         case EVENT_BUTTON_NEXT:
-            ;//play next
+                react_next();//play next
             break;
         case EVENT_BUTTON_PAUSE:
             ;//play pause
@@ -72,7 +72,7 @@ void refresh_emotion_tab(){
     emotionTab[HOT] = get_hot();
     emotionTab[BRIGTH] = get_bright();
     emotionTab[SHADOW] = get_shadow();
-    emotionTab[LOOK] = get_look_at_human();
+    // emotionTab[LOOK] = get_human_too_close();
     emotionTab[LONELY] = get_lonely();
 }
 
@@ -90,8 +90,8 @@ void check_vital(){
         change_happyness(1);
     if(emotionTab[SHADOW])
         change_happyness(0);
-    if(emotionTab[LOOK])
-        change_happyness(0);
+    // if(emotionTab[LOOK])
+        // change_happyness(0);
     if(emotionTab[LONELY])
         change_happyness(-5);
 }

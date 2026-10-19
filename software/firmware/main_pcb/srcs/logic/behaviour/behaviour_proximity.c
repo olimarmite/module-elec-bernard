@@ -39,17 +39,19 @@ void look_at(const ld2450_target_t *target){
 }
 
 // React to the nearest target: too close, or look left / right
-emotion_func_t get_look_at_human(){
+emotion_func_t get_human_too_close(){
     const ld2450_target_t *closestTarget = mmwave_get_closest_target();
 
     if (closestTarget == NULL || closestTarget->yDistance > MAX_Y_THRESHOLD)
         return 0;
     if (closestTarget->yDistance < TOO_CLOSE_Y_THRESHOLD)
         return react_too_close;
-    look_direction_t lookDirection = get_look_direction(closestTarget);
-    if (lookDirection == LOOK_STRAIGHT)
-        return 0;
-    return lookReactions[lookDirection];
+    return 0;
+    
+    // look_direction_t lookDirection = get_look_direction(closestTarget);
+    // // if (lookDirection == LOOK_STRAIGHT)
+        // return 0;
+    // return lookReactions[lookDirection];
 }
 
 // Nobody in range: lonely

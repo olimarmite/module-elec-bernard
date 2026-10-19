@@ -125,7 +125,6 @@ int main() {
             
         }
 
-
         if (mmwave_human_entered())
             reactive_emotion(EVENT_HUMAN_ENTERED);
 

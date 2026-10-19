@@ -64,7 +64,7 @@ void behaviour_update();
 void reactive_emotion(reactive_event_t event);
 void change_happyness(int16_t changeValue);
 
-emotion_func_t get_look_at_human();
+emotion_func_t get_human_too_close();
 emotion_func_t get_lonely();
 void look_at(const ld2450_target_t *target);
 

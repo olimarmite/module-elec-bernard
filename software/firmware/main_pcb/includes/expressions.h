@@ -29,6 +29,8 @@ void react_smile();
 void react_heart();//done
 void react_annoyed();
 void react_pat_pat();//done
+void react_next();
+void react_prev();
 
 
 void update_head_cheeks();
