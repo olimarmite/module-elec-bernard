@@ -5,29 +5,10 @@
 #include "media.h"
 #include "bonus_api.h"
 #include "volume.h"
+#include "utils.h"
 
 media_state_t mediaState;
 
-#define NULL ((void *)0)
-
-void	*ft_memcpy(void *dest, const void *src, unsigned int n)
-{
-	uint8_t		i;
-	const char	*s;
-	char		*d;
-
-	s = src;
-	d = dest;
-	i = 0;
-	if ((dest == NULL && src == NULL))
-		return (NULL);
-	while (i < n)
-	{
-		d[i] = s[i];
-		i++;
-	}
-	return (dest);
-}
 
 void media_state_print(void)
 {
