@@ -24,6 +24,7 @@
 #define TAS5805M_REG_ADR_PIN_CONFIG 0x61
 #define TAS5805M_REG_DIE_ID 0x67      // reset 0x00
 #define TAS5805M_REG_POWER_STATE 0x68 // TAS5805M_STATE_*
+#define TAS5805M_REG_AUTOMUTE_STATE 0x69 // bits 0, 1: channel muted (input seen as zero)
 #define TAS5805M_REG_CHAN_FAULT 0x70
 #define TAS5805M_REG_GLOBAL_FAULT1 0x71
 #define TAS5805M_REG_GLOBAL_FAULT2 0x72
@@ -72,5 +73,13 @@
 
 // FAULT_CLEAR bit 7: clear the analog faults
 #define TAS5805M_ANALOG_FAULT_CLEAR 0x80
+
+/* DSP EQ biquads (not in the datasheet, from TI PurePath Console exports in
+ * sonocotta/esp32-tas5805m-dac, proven by the previous firmware): book 0xAA,
+ * page 0x24, BQ1 at 0x18, 20 bytes each: b0 b1 b2 -a1 -a2, Q5.27, MSB first */
+#define TAS5805M_BOOK_EQ 0xAA
+#define TAS5805M_PAGE_EQ 0x24
+#define TAS5805M_EQ_BQ1_ADDR 0x18
+#define TAS5805M_BQ_BYTES 20
 
 #endif

@@ -60,15 +60,26 @@ static void wait_ms(uint16_t ms)
     }
 }
 
-void tas5805m_power_up(void)
+void tas5805m_shutdown(void)
 {
+    // PDN (PC2) and FAULTZ (PC3) are also JTAG pins (TCK, TMS): JTAG off, or
+    // PC2 cannot drive PDN. JTD must be written twice within 4 cycles
+    uint8_t mcucr = MCUCR | (1 << JTD);
+    MCUCR = mcucr;
+    MCUCR = mcucr;
+
     // ADR / FAULTZ: plain input, no pull-up (the TXS0108E has its own, one
     // more could change the strapped address)
     DDRC &= ~(1 << TAS_FAULT_PIN);
     PORTC &= ~(1 << TAS_FAULT_PIN);
 
-    DDRC |= (1 << TAS_PDN_PIN);
     PORTC &= ~(1 << TAS_PDN_PIN);
+    DDRC |= (1 << TAS_PDN_PIN);
+}
+
+void tas5805m_power_up(void)
+{
+    tas5805m_shutdown();
     wait_ms(20);
     PORTC |= (1 << TAS_PDN_PIN);
     wait_ms(10); // datasheet: >= 5 ms before I2C and the I2S clocks
@@ -144,6 +155,46 @@ i2c_error_t tas5805m_init(void)
         }
     }
     return I2C_ERROR_OK;
+}
+
+static i2c_error_t select_book_page(uint8_t book, uint8_t page)
+{
+    i2c_error_t error = tas5805m_write_reg(TAS5805M_REG_PAGE, 0x00);
+
+    if (error == I2C_ERROR_OK)
+        error = tas5805m_write_reg(TAS5805M_REG_BOOK, book);
+    if (error == I2C_ERROR_OK)
+        error = tas5805m_write_reg(TAS5805M_REG_PAGE, page);
+    return error;
+}
+
+// Several bytes in one transaction: the chip increments the address
+static i2c_error_t write_block(uint8_t reg, const uint8_t *bytes, uint8_t len)
+{
+    i2c_error_t error = i2c_start();
+
+    if (error == I2C_ERROR_OK)
+        error = i2c_write_address(tasAddress);
+    if (error == I2C_ERROR_OK)
+        error = i2c_write_data(reg);
+    for (uint8_t i = 0; i < len && error == I2C_ERROR_OK; i++)
+    {
+        error = i2c_write_data(bytes[i]);
+    }
+    i2c_stop();
+    return error;
+}
+
+i2c_error_t tas5805m_write_biquad(uint8_t index, const uint8_t *bytes)
+{
+    i2c_error_t error = select_book_page(TAS5805M_BOOK_EQ, TAS5805M_PAGE_EQ);
+
+    if (error == I2C_ERROR_OK)
+    {
+        error = write_block(TAS5805M_EQ_BQ1_ADDR + index * TAS5805M_BQ_BYTES, bytes, TAS5805M_BQ_BYTES);
+    }
+    i2c_error_t back = select_book_page(0x00, 0x00);
+    return error != I2C_ERROR_OK ? error : back;
 }
 
 i2c_error_t tas5805m_set_state(uint8_t state)
