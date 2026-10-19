@@ -1,12 +1,7 @@
-#!/usr/bin/env -S uv run --script
-# /// script
-# requires-python = ">=3.10"
-# dependencies = ["unidecode", "shazamio", "audioop-lts; python_version >= '3.13'"]
-# ///
 """Prepare a raw SD card for the bonus_pcb board (no filesystem).
 
 Interactive (curses TUI):
-  uv run tools/sdcard.py ~/Music          # choose the card, keep / add / order tracks, tag, convert, burn
+  bernard sd ~/Music          # choose the card, keep / add / order tracks, tag, convert, burn
 
 The tracks already on the card are kept: the directory points to each track's sectors, so
 reordering, removing or re-tagging only rewrites the directory, and new tracks are written
@@ -23,11 +18,11 @@ Metadata (artist / title / album), always plain ASCII (transliterated: "Bjork", 
      MusicBrainz fills the album when missing. e = edit by hand.
 
 Non interactive:
-  uv run tools/sdcard.py build --out card.img a.mp3 b.flac   # image file only, touches no disk
-  uv run tools/sdcard.py inspect card.img                     # print the directory of an image
-  uv run tools/sdcard.py inspect /dev/sda                     # same, from the card (sudo)
-  uv run tools/sdcard.py devices                              # removable disks the burn would accept
-  uv run tools/sdcard.py tags a.mp3 [--musicbrainz] [--shazam] [--acoustid]   # show the metadata found
+  bernard sd build --out card.img a.mp3 b.flac   # image file only, touches no disk
+  bernard sd inspect card.img                     # print the directory of an image
+  bernard sd inspect /dev/sda                     # same, from the card (sudo)
+  bernard sd devices                              # removable disks the burn would accept
+  bernard sd tags a.mp3 [--musicbrainz] [--shazam] [--acoustid]   # show the metadata found
 
 Card layout (all little endian, 512-byte sectors):
   LBA 0            header: magic "BRNRDSD1", version u16 (2), track count u16, sample rate u32,
@@ -326,7 +321,7 @@ def shazam_lookup(path, duration=None, current=None):
     try:
         from shazamio import Shazam
     except ImportError as e:
-        return None, f"shazamio missing ({e}): run the script with uv run"
+        return None, f"shazamio missing ({e}): install the app with uv (uv run bernard sd)"
     duration = duration or probe(path)[0] or 0
     shazam = Shazam()
     found = []
@@ -1046,9 +1041,11 @@ def run_tui(folder):
     burn(plan["disk"], plan["items"], plan["header"], plan["workdir"], plan["compact"])
 
 
-def main():
-    if len(sys.argv) > 1 and sys.argv[1] in ("build", "inspect", "devices", "tags"):
-        ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+def main(argv=None):
+    """`bernard sd [...]`: argv without the program and command names."""
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] in ("build", "inspect", "devices", "tags"):
+        ap = argparse.ArgumentParser(prog="bernard sd", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
         sub = ap.add_subparsers(dest="cmd", required=True)
         b = sub.add_parser("build", help="convert files and build an image file (no disk access)")
         b.add_argument("--out", required=True)
@@ -1062,7 +1059,7 @@ def main():
         t.add_argument("--shazam", action="store_true", help="also recognize with Shazam (no key)")
         t.add_argument("--acoustid", action="store_true", help="also fingerprint (fpcalc + ACOUSTID_KEY)")
         t.add_argument("files", nargs="+")
-        args = ap.parse_args()
+        args = ap.parse_args(argv)
         if args.cmd == "devices":
             disks = removable_disks()
             print("\n".join(describe(d) for d in disks) if disks else "no removable disk")
@@ -1097,9 +1094,9 @@ def main():
             print(f"{args.out}: {size / 1e6:.1f} MB")
             print_directory(args.out)
         return
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(prog="bernard sd", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("folder", nargs="?", default=".", help="folder with the audio files (default: current)")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
     run_tui(os.path.abspath(args.folder))
 
 

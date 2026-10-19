@@ -3,7 +3,7 @@
 
 #include <stdint.h>
 
-/* Directory of the raw card written by tools/sdcard.py (format version 2,
+/* Directory of the raw card written by bernard sd (software/pc_companion) (format version 2,
  * little endian, see its docstring):
  *   LBA 0: header, LBA 1..63: 128-byte entries (4 per sector),
  *   then the WAV files, PCM 16-bit mono 41 667 Hz. */
@@ -27,7 +27,7 @@ typedef struct __attribute__((packed))
 typedef enum : uint8_t {
     PLAYLIST_OK = 0,
     PLAYLIST_ERROR_SD = 1,      // card missing or read failed
-    PLAYLIST_ERROR_FORMAT = 2,  // not a card from tools/sdcard.py, version 2
+    PLAYLIST_ERROR_FORMAT = 2,  // not a card from bernard sd (software/pc_companion), version 2
 } playlist_error_t;
 
 playlist_error_t playlist_open(void); // SD init + header (blocking)

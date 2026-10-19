@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Talk to the main_pcb UART API (see firmware/main_pcb/srcs/services/api/api_uart.c).
 
 Host -> device:
@@ -16,17 +15,17 @@ Device -> host:
                               'v' <u8 volume> = volume
 
 examples:
-    media_api.py                                  interactive shell
-    media_api.py ping
-    media_api.py media "Bohemian Rhapsody" Queen --position 0:42 --duration 5:54
-    media_api.py monitor
-    media_api.py mpris                            mirror Spotify/Firefox/mpv... on the board
-    media_api.py players                          list MPRIS players
-    media_api.py -v mpris                         verbose: why updates are sent, response times
-    media_api.py -d mpris                         debug: everything, including raw bytes
-    media_api.py radar                            live view of the LD2450 mmWave targets
-    media_api.py radar --record mmwave.log        same, and save the board's lines
-    media_api.py radar --replay mmwave.log        replay a saved log (no board needed)
+    bernard main                                  interactive shell
+    bernard main ping
+    bernard main media "Bohemian Rhapsody" Queen --position 0:42 --duration 5:54
+    bernard main monitor
+    bernard main mpris                            mirror Spotify/Firefox/mpv... on the board
+    bernard main players                          list MPRIS players
+    bernard main -v mpris                         verbose: why updates are sent, response times
+    bernard main -d mpris                         debug: everything, including raw bytes
+    bernard main radar                            live view of the LD2450 mmWave targets
+    bernard main radar --record mmwave.log        same, and save the board's lines
+    bernard main radar --replay mmwave.log        replay a saved log (no board needed)
 
 Requires pyserial: pip install pyserial
 """
@@ -1396,14 +1395,15 @@ def shell(device, boot_timeout):
 # ---- Entry point
 
 
-def main():
-    # -v / -d work before or after the command: media_api.py -v mpris / media_api.py mpris -v
+def main(argv=None):
+    """`bernard main [...]`: argv without the program and command names."""
+    # -v / -d work before or after the command: bernard main -v mpris / bernard main mpris -v
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("-v", "--verbose", action="count", default=argparse.SUPPRESS,
                         help="one line per event: why updates are sent, response times, lag spikes (-vv = -d)")
     common.add_argument("-d", "--debug", action="store_true", default=argparse.SUPPRESS,
                         help="everything, including raw bytes sent/received and each wait / poll")
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
+    parser = argparse.ArgumentParser(prog="bernard main", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
                                      parents=[common])
     parser.add_argument("-p", "--port", help="serial port (default: auto-detect)")
     parser.add_argument("-b", "--baudrate", type=int, default=250000,
@@ -1470,7 +1470,7 @@ def main():
                        help="seconds of trail behind the targets (default: 2, 0 = off)")
     radar.add_argument("--mirror", action="store_true", help="swap left and right")
 
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     console.verbosity = 2 if getattr(args, "debug", False) else min(getattr(args, "verbose", 0), 2)
     if args.command == "players":
         try:
@@ -1538,7 +1538,3 @@ def main():
         if device is not None:
             device.close()
     return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
