@@ -9,7 +9,7 @@ Tools for working on the robot, outside the user app (the PC companion,
 
 Tools tied to one firmware live next to it:
 
-- [`firmware/bonus_pcb/tools/`](../firmware/bonus_pcb/tools/README.md): speaker EQ generator, SD card preparation
+- [`firmware/bonus_pcb/tools/`](../firmware/bonus_pcb/tools/README.md): speaker EQ generator
 - [`firmware/tool/flasher/`](../firmware/tool/flasher/README.md): the main board as a relay to flash the bonus board
 
 Mechanical tools (FreeCAD scripts, checks) live with the parts in

@@ -8,7 +8,7 @@ main board, which shows the track and sends the buttons and the volume.
 - How it runs (boot, loop, interrupts, timing rules, speaker protection):
   [MAIN_LOOP.md](MAIN_LOOP.md)
 - How it talks to the main board and the PC: [software/docs/API.md](../../docs/API.md)
-- Scripts (speaker EQ, SD card): [tools/README.md](tools/README.md)
+- Scripts (speaker EQ): [tools/README.md](tools/README.md)
 
 ## Build and flash
 
@@ -32,8 +32,8 @@ Boot logs and commands without the main firmware:
 
 ## Preparing the SD card
 
-The card is raw (no filesystem), written by `tools/sdcard.py`: see
-[tools/README.md](tools/README.md).
+The card is raw (no filesystem), written by the PC companion:
+`bernard sd ~/Music` (see `software/pc_companion/README.md`).
 
 ## Layout
 
@@ -49,7 +49,7 @@ srcs/
   services/player/         playlist (card directory) and player (card -> I2S)
   services/media/          the main board's commands, music state, card events, volume
   utils/                   small helpers (below)
-tools/                     scripts: EQ generator, SD card tool
+tools/                     scripts: EQ generator
 ```
 
 ## Helpers (`includes/utils.h`)

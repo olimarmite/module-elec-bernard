@@ -15,7 +15,7 @@ by the main board.
 
 | Part | Firmware source | PC twin |
 |---|---|---|
-| UART API (PC ↔ main) | `firmware/main_pcb/srcs/services/api/api_uart.c`, `includes/api_uart.h` | `pc_companion/media_api.py` (to move to `bernard/protocol/main_api.py`) |
+| UART API (PC ↔ main) | `firmware/main_pcb/srcs/services/api/api_uart.c`, `includes/api_uart.h` | `pc_companion/src/bernard/boards/main.py` (`bernard main`) |
 | Bonus link (main ↔ bonus) | `firmware/main_pcb/lib/includes/bonus_link.h` and `firmware/bonus_pcb/includes/bonus_link_protocol.h` (duplicated, kept identical) | `pc_companion/src/bernard/protocol/bonus_link.py` |
 
 **Changing a protocol:** change the C header(s) and the Python twin in the
