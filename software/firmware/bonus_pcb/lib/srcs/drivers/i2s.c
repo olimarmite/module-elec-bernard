@@ -151,7 +151,7 @@ uint8_t i2s_take_underrun(void)
 
 #ifdef I2S_PROBE
 
-#define PROBE_SAMPLES 48 // 144 cycles: within the USART margin (UDR1 + shift register)
+#define PROBE_SAMPLES 48 // 144 cycles: more than the USART margin (see i2s.h)
 #define PROBE_SAMPLE_CYCLES 3 // in + st
 
 static uint8_t probeSamples[PROBE_SAMPLES];
