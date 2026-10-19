@@ -60,7 +60,7 @@ is a **front-end only**. It drives the same commands a user types.
    open a port already in use (flashing and the console both need the
    main board's port).
 
-`--json` state today: `console bonus`, `flash`, `main monitor` and
+`--json` state today: `console bonus`, `flash`, `ports`, `main monitor` / `mpris` and
 `sd devices` / `inspect` / `burn` done; the other `main` commands accept
 `--json` (done event, clean errors) but report nothing as events yet;
 `sd`'s other subcommands (`build`, `tags`) still print text.
@@ -105,14 +105,17 @@ src/bernard/
     logs.py             record / replay                             (todo)
   events.py             Emitter: human lines or JSON events (the UI contract)
   cli.py                `bernard [--json] <command>`
-  ui/                   the desktop app (Flet), only a front-end
+  ui/                   the desktop app (Flet), only a front-end (UI_DESIGN.md)
     runner.py           runs `bernard --json ...`, yields its events (tested)
-    app.py              window, navigation rail, status bar, errors, port lock
-    pages/update.py     Update: flash the boards
-    pages/robot.py      Robot: the PC's player mirrored on the robot
-                        (`bernard main mpris`), its controls, the SD card
-    pages/music.py      Music: files on the SD card (`bernard sd devices` / `burn`)
-    pages/logs.py       Logs: the live console, filters, save to file
+    app.py              window, sidebar (face, status, pages, USB port), port lock, errors
+    theme.py            tokens (colors light / dark, type, spacing) and components
+    eyes.py             the robot's LED eyes: the face and status light; dot_art
+    eyes.json           their frames, from software/tools/matrix-eyes-mcp
+    assets/fonts/       Fraunces, Figtree, JetBrains Mono (OFL)
+    pages/player.py     Player: the PC's music mirrored on the robot (`bernard main mpris`)
+    pages/music.py      Music card: the SD card's songs (`bernard sd session`)
+    pages/update.py     Update: flash the boards, as guided steps (`bernard flash`)
+    pages/logs.py       Logs: the live console (`bernard main monitor`), filters, search, save
 tests/                  pytest, no hardware
 ```
 

@@ -37,10 +37,14 @@ uv run bernard flash main                    # after: the main firmware back
 
 ### `bernard ui`
 
-The desktop app (Flet): `uv run --extra ui bernard ui`. The pages: Update
-(flash the boards), Robot (the PC's player mirrored on the robot, and
-its controls), Music (put files on the SD card), Logs
-(the live console of both boards).
+The desktop app (Flet): `uv run --extra ui bernard ui`. The pages: Player
+(the PC's music mirrored on the robot, and its controls), Music card (the
+songs on the bonus board's SD card), Update (flash the boards), Logs (the
+live console of both boards). Design rules: [UI_DESIGN.md](UI_DESIGN.md).
+
+### `bernard ports`
+
+The USB serial ports, the robot's (its CH340) first: what `--port` takes.
 
 ### `bernard main ...`
 

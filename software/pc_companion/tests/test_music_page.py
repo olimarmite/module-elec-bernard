@@ -15,8 +15,19 @@ class FakeApp:
 
     def __init__(self):
         self.tasks = []
+        self.busy = None
         self.body = SimpleNamespace(content=None)
         self.page = SimpleNamespace(run_task=self._run_task, services=[], overlay=[])
+        self.moods = []
+
+    def activity(self, text, mood="idle"):
+        self.moods.append(mood)
+
+    def rest(self):
+        self.moods.append("idle")
+
+    def react(self, reaction):
+        self.moods.append(reaction)
 
     def _run_task(self, handler):
         self.tasks.append(asyncio.get_running_loop().create_task(handler()))
@@ -83,13 +94,20 @@ def test_music_page_reads_a_card_and_reorders():
 
         page._request = fake_request
         page.disk.value = "/dev/fake"
+        page.disks = [{"path": "/dev/fake", "model": "Reader", "size": 16 * 10**9}]
         await page.open_card()
         assert [t["title"] for t in page.tracks] == ["A", "B"]
-        for body in page._card_bodies.values():
-            body.update = lambda: None  # no window: the drop highlight must not raise
-        # drop B onto A: B first
-        page._drop(0, SimpleNamespace(src_id=1, src=SimpleNamespace(data=1)))
+        assert page.count.value == "2 songs · 3:03 on the card"
+        assert page.burn.disabled is True  # read, nothing changed: nothing to write
+        assert "Nothing changed" in page.burn.tooltip
+        assert "busy" in page.app.moods  # the eyes think while the card is read
+        # drag B above A (the list's reorder event): B first
+        page._reorder(SimpleNamespace(old_index=1, new_index=0))
         assert [t["title"] for t in page.tracks] == ["B", "A"]
+        page._move(0, 1)  # the keyboard's Move down: back as on the card, nothing to write
+        assert page.burn.disabled is True
+        page._move(1, 0)
+        assert page.burn.disabled is False and page.disk_name() == "/dev/fake  Reader  16.0 GB"
         # the burn plan follows the shown order
         page.tracks.append(dict(kind="file", path="/music/new.mp3"))
         plan = [{"kind": "card", "lba": t["lba"]} if t["kind"] == "card" else {"kind": "file", "path": t["path"]}
@@ -97,6 +115,6 @@ def test_music_page_reads_a_card_and_reorders():
         assert plan == [{"kind": "card", "lba": 200}, {"kind": "card", "lba": 100},
                         {"kind": "file", "path": "/music/new.mp3"}]
         assert page.on_card.get("directory") is True
-        assert page.status.value.startswith("2 tracks on the card.")
+        assert page.card_info.value == "/dev/fake · 2 songs on it"
 
     asyncio.run(go())

@@ -8,6 +8,7 @@ from bernard.boards import flasher
 from bernard.boards.bonus import BonusConsole, CardEvent, Log, Unknown
 from bernard.events import Emitter
 from bernard.protocol.bonus_link import MusicState
+from bernard.serial_port import usb_ports
 
 CONSOLE_HELP = "play | pause | next | prev | vol N (0..255) | quit"
 
@@ -75,6 +76,16 @@ def flash(args, emit):
     emit.progress(100, "done")
 
 
+def ports(args, emit):
+    """The USB serial ports, the robot's first (its CH340): what --port takes."""
+    found = usb_ports()
+    for port in found:
+        emit.state("port", f"{port['path']}  {port['description']}" + ("  (the robot?)" if port["robot"] else ""),
+                   **port)
+    if not found:
+        emit.log("no USB serial port: is the robot plugged in?")
+
+
 def ui(args, emit):
     try:
         from bernard.ui.app import run
@@ -140,6 +151,7 @@ def main():
                              help="leave the flasher on the main (for `console bonus`)")
     flash_bonus.set_defaults(run=flash)
 
+    commands.add_parser("ports", help="list the USB serial ports (the robot's first)").set_defaults(run=ports)
     commands.add_parser("sd", help="prepare and burn the SD card (bernard sd --help)")
     commands.add_parser("ui", help="the desktop app (uv run --extra ui bernard ui)").set_defaults(run=ui)
     commands.add_parser("main", help="the main board: shell, ping, media, monitor, mpris, radar (bernard main --help)")

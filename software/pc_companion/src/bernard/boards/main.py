@@ -47,6 +47,7 @@ import sys
 import threading
 import time
 import unicodedata
+import urllib.parse
 from pathlib import Path
 
 import serial
@@ -790,6 +791,18 @@ def media_from_props(props):
     }
 
 
+def extra_from_props(props):
+    """What the UI shows and the board has no room for: the album and the cover
+    (mpris:artUrl, a local path or an http(s) URL; "" when the player has none)."""
+    metadata = props["Metadata"] if props else {}
+    art = str(metadata.get("mpris:artUrl", ""))
+    if art.startswith("file://"):
+        art = urllib.parse.unquote(urllib.parse.urlparse(art).path)
+    elif not art.startswith(("http://", "https://", "/")):
+        art = ""
+    return {"album": str(metadata.get("xesam:album", "")), "art": art}
+
+
 def clamp_seconds(microseconds):
     try:
         return max(0, min(int(microseconds) // 1_000_000, 0xFFFF))
@@ -1036,6 +1049,7 @@ def mpris_sync(device, player_filter, interval, drift, resync, volume_interval=0
                         status=status, title=media["title"], artist=media["artist"],
                         position=media["position"], duration=media["duration"],
                         player=player_name(player) if player else "",
+                        **extra_from_props(props),
                         volume=round(props["Volume"] * BOARD_VOLUME_MAX)
                         if props and "Volume" in props else None)
             except CliError as error:
