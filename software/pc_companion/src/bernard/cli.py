@@ -93,8 +93,28 @@ def sd(argv):
     sdcard.main(argv)
 
 
+def _split_globals(argv):
+    """(command, --json, --port, the command's own arguments): the global options
+    may come in any order before the command (`bernard --port X --json main monitor`)."""
+    json_mode, port, i = False, None, 0
+    while i < len(argv):
+        if argv[i] == "--json":
+            json_mode = True
+        elif argv[i] == "--port" and i + 1 < len(argv):
+            port = argv[i + 1]
+            i += 1
+        elif argv[i].startswith("--port="):
+            port = argv[i].split("=", 1)[1]
+        else:
+            break
+        i += 1
+    if i == len(argv):
+        return None, json_mode, port, []
+    return argv[i], json_mode, port, argv[i + 1:]
+
+
 def main():
-    parser = argparse.ArgumentParser(prog="bernard", description="Bernard robot companion")
+    parser =argparse.ArgumentParser(prog="bernard", description="Bernard robot companion")
     parser.add_argument("--port", default="/dev/ttyUSB0", help="the main board's USB port")
     parser.add_argument("--json", action="store_true",
                         help="one JSON event per line on stdout (for the UI, see bernard/events.py)")
@@ -124,15 +144,12 @@ def main():
     commands.add_parser("ui", help="the desktop app (uv run --extra ui bernard ui)").set_defaults(run=ui)
     commands.add_parser("main", help="the main board: shell, ping, media, monitor, mpris, radar (bernard main --help)")
 
-    # these have their own options, passed as they are
-    if sys.argv[1:2] == ["sd"]:
-        return sd(sys.argv[2:])
-    if sys.argv[1:3] == ["--json", "sd"]:  # --json goes to sd's own parser
-        return sd(["--json", *sys.argv[3:]])
-    if sys.argv[1:2] == ["main"]:
-        return sys.exit(main_board(sys.argv[2:]))
-    if sys.argv[1:3] == ["--json", "main"]:  # --json goes to main's own parser
-        return sys.exit(main_board(["--json", *sys.argv[3:]]))
+    # these have their own options, passed as they are, after the global ones
+    command, json_mode, port, rest = _split_globals(sys.argv[1:])
+    if command == "sd":  # no port: the card is on the PC
+        return sd(["--json"] * json_mode + rest)
+    if command == "main":
+        return sys.exit(main_board(["--json"] * json_mode + ["--port", port] * (port is not None) + rest))
     args = parser.parse_args()
     emit = Emitter(args.json)
     ok = True

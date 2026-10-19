@@ -38,8 +38,8 @@ uv run bernard flash main                    # after: the main firmware back
 ### `bernard ui`
 
 The desktop app (Flet): `uv run --extra ui bernard ui`. The pages: Update
-(flash the boards), Robot (watch the robot; its controls wait for the
-firmware commands, see API.md), Music (put files on the SD card), Logs
+(flash the boards), Robot (the PC's player mirrored on the robot, and
+its controls), Music (put files on the SD card), Logs
 (the live console of both boards).
 
 ### `bernard main ...`

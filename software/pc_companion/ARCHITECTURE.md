@@ -68,7 +68,8 @@ is a **front-end only**. It drives the same commands a user types.
 ## Testing
 
 ```sh
-uv run pytest -q        # all automatic tests, < 1 s, no board needed
+uv run --extra ui pytest -q   # all automatic tests, < 2 s, no board needed
+                              # (without --extra ui, the UI page tests are skipped)
 ```
 
 - Run it after **every** change, before anything else: it is the fast loop.
@@ -108,8 +109,8 @@ src/bernard/
     runner.py           runs `bernard --json ...`, yields its events (tested)
     app.py              window, navigation rail, status bar, errors, port lock
     pages/update.py     Update: flash the boards
-    pages/robot.py      Robot: watch the card; the controls wait for the
-                        firmware commands P / N / B / V (API.md)
+    pages/robot.py      Robot: the PC's player mirrored on the robot
+                        (`bernard main mpris`), its controls, the SD card
     pages/music.py      Music: files on the SD card (`bernard sd devices` / `burn`)
     pages/logs.py       Logs: the live console, filters, save to file
 tests/                  pytest, no hardware

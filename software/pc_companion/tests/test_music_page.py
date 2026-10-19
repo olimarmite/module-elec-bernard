@@ -3,7 +3,11 @@ subprocess — the exact flow the UI runs, no board and no window needed."""
 import asyncio
 from types import SimpleNamespace
 
-from bernard.ui.pages.music import MusicPage
+import pytest
+
+pytest.importorskip("flet")  # the UI extra: uv run --extra ui pytest
+
+from bernard.ui.pages.music import MusicPage  # noqa: E402
 
 
 class FakeApp:

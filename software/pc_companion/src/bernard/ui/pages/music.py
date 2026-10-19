@@ -140,8 +140,9 @@ class MusicPage(ft.Column):
     async def _session_loop(self):
         """Pumps the session's events: states are collected for the pending request,
         progress moves the burn bar, done releases the request."""
+        session = self.session
         try:
-            async for event in self.session.events():
+            async for event in session.events():
                 if event["event"] == "done":
                     self.ok = event["ok"]
                     self._done.set()
@@ -157,6 +158,8 @@ class MusicPage(ft.Column):
                 elif event["event"] == "error":
                     self._error = event
         finally:
+            if self.session is session:
+                self.session = None  # dead: the next request starts a new one
             if not self._done.is_set():  # the session died under a pending request
                 self.ok = False
                 self._done.set()
@@ -218,6 +221,13 @@ class MusicPage(ft.Column):
                              else "The card is empty (or not a bonus card): the first burn prepares it.")
         self.rebuild()
 
+    def disk_name(self):
+        """The chosen disk as the burn confirmation names it: path, model and size."""
+        disk = next((d for d in self.disks if d["path"] == self.disk.value), None)
+        if disk is None:
+            return self.disk.value or ""
+        return f"{disk['path']}  {disk['model'] or 'card'}  {disk['size'] / 1e9:.1f} GB"
+
     def _enable(self):
         self.burn.disabled = self.busy or not (self.tracks and self.disk.value)
 
@@ -236,7 +246,7 @@ class MusicPage(ft.Column):
             text = f"The card is prepared with these {added} tracks: everything on it is replaced."
         self.app.page.show_dialog(ft.AlertDialog(
             title="Put the music on the card?",
-            content=ft.Text(text),
+            content=ft.Column([ft.Text(self.disk_name(), weight=ft.FontWeight.BOLD), ft.Text(text)], tight=True),
             actions=[
                 ft.FilledButton("Put on the card",
                                 on_click=lambda e: (self.app.page.pop_dialog(),
