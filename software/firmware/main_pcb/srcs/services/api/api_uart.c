@@ -84,6 +84,7 @@ typedef enum {
     CLIENT_COMMAND_MEDIA_VOLUME =  'v',
     CLIENT_COMMAND_MEDIA_NEXT =  'n',
     CLIENT_COMMAND_MEDIA_PREVIOUS =  'b',
+    CLIENT_COMMAND_LOCAL_MEDIA_UPDATE = 'l'
 } client_command_type_t;
 
 
@@ -92,6 +93,9 @@ typedef union {
     struct {
         uint8_t volume;
     } media_change_volume;
+    struct {
+        api_media_update_t state;
+    } local_media_update;
 } client_command_payload_t;
 
 
@@ -218,6 +222,18 @@ void echo_listen_mode_handler(uint8_t data)
 
 
 // MEDIA --------------
+
+
+
+
+void api_uart_media_send_local_update(api_media_update_t media_state)
+{
+    client_command_t command;
+    command.type = CLIENT_COMMAND_LOCAL_MEDIA_UPDATE;
+    command.playloadSize = sizeof(command.playload.local_media_update);
+    // ft_memcpy();
+    send_command(command);
+}
 
 
 void api_uart_media_send_pause()

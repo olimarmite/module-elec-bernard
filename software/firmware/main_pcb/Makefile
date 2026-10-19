@@ -58,6 +58,7 @@ LIB_SRCS+=devices/max7219.c
 LIB_SRCS+=devices/ld2450.c
 LIB_SRCS+=devices/bonus_link.c
 LIB_SRCS+=devices/sk9822.c
+LIB_SRCS+=utils/utils.c
 
 
 ARTIFACTS_DIR=$(BUILD_DIR)artifacts/

@@ -1,6 +1,7 @@
 #include "screen.h"
 #include "ssd1322.h"
 #include "font.h"
+#include "utils.h"
 #include "media.h"
 
 void screen_init(){
