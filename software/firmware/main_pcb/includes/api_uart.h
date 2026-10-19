@@ -48,6 +48,6 @@ void api_uart_media_send_pause();
 void api_uart_media_send_volume(uint8_t volume);
 void api_uart_media_send_previous();
 void api_uart_media_send_next();
-void api_uart_media_send_local_update(api_media_update_t media_state);
+void api_uart_media_send_local_update(api_media_update_t *mediaState);
 
 #endif

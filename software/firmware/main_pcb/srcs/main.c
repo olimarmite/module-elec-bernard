@@ -107,6 +107,11 @@ int main() {
             media_pause();
         }
 
+        if (is_button_long_pressed(BUTTON_ID_PAUSE))
+        {
+            media_toggle_source();
+        }
+
         if (is_button_short_pressed(BUTTON_ID_NEXT))
         {
             // uart_printstr("Short press on Pause\r\n");
