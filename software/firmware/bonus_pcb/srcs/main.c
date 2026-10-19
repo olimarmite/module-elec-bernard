@@ -92,7 +92,10 @@ static uint8_t tas_start(void)
         return 0;
     }
     tas5805m_write_reg(TAS5805M_REG_AGAIN, SPEAKER_AGAIN); // init left the minimum
-    tas5805m_write_reg(TAS5805M_REG_DIG_VOL, media_volume());
+    if (media_apply_volume(1) != I2C_ERROR_OK) // volume and bass shelf
+    {
+        return 0;
+    }
     wait_ms(5);
     tas5805m_set_state(TAS5805M_STATE_PLAY);
     wait_ms(10);

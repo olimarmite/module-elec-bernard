@@ -4,7 +4,9 @@
 #include "player.h"
 #include "playlist.h"
 #include "sd.h"
+#include <avr/pgmspace.h>
 #include "speaker.h"
+#include "speaker_eq.h"
 #include "tas5805m.h"
 #include "time.h"
 #include "utils.h"
@@ -68,7 +70,7 @@ static void handle_command(void)
         if (command->len == 1)
         {
             volume = command->payload[0];
-            tas5805m_write_reg(TAS5805M_REG_DIG_VOL, media_volume()); // no amp: nothing happens
+            media_apply_volume(0); // no amp: nothing happens
         }
         break;
     default: // FORWARD: no console yet
@@ -157,5 +159,61 @@ void media_update(void)
 
 uint8_t media_volume(void)
 {
-    return speaker_safe_volume(speaker_volume(volume));
+    uint8_t digVol = speaker_safe_volume(speaker_volume(volume));
+
+    return digVol < SPEAKER_SHELF_VOLUME_LOUDEST ? SPEAKER_SHELF_VOLUME_LOUDEST : digVol;
+}
+
+// Bass shelf gain (0.5 dB steps) for a DIG_VOL: the table from tools/gen_eq.py
+static int8_t shelf_gain(uint8_t digVol)
+{
+    uint8_t index = digVol - SPEAKER_VOLUME_LOUDEST; // mute (0xFF): the quietest entry
+
+    if (index >= SPEAKER_SHELF_TABLE_LEN)
+    {
+        index = SPEAKER_SHELF_TABLE_LEN - 1;
+    }
+    return pgm_read_byte(&speakerShelfGainX2[index]);
+}
+
+static i2c_error_t write_shelf(int8_t gain)
+{
+    uint8_t bytes[TAS5805M_BQ_BYTES];
+
+    memcpy_P(bytes, speakerShelf[gain - SPEAKER_SHELF_MIN_X2], TAS5805M_BQ_BYTES);
+    return tas5805m_write_biquad(SPEAKER_SHELF_BQ, bytes);
+}
+
+/* Louder: the bass is cut first, then the volume goes up; quieter: the
+ * volume goes down first, then the bass comes back. The cone never goes
+ * over the limit in between. The shelf is written only when its gain
+ * changes: a biquad rewritten while playing clicks, and it blocks ~1 ms
+ * of I2C (DIG_VOL alone is one byte, the amp ramps it). */
+i2c_error_t media_apply_volume(uint8_t ampRestarted)
+{
+    static uint8_t applied = TAS5805M_VOLUME_MUTE;
+    static int8_t appliedGain;
+    uint8_t digVol = media_volume();
+    int8_t gain = shelf_gain(digVol);
+    uint8_t shelfChanged = ampRestarted || gain != appliedGain;
+    i2c_error_t error = I2C_ERROR_OK;
+
+    if (digVol < applied && shelfChanged) // lower = louder
+    {
+        error = write_shelf(gain);
+    }
+    if (error == I2C_ERROR_OK)
+    {
+        error = tas5805m_write_reg(TAS5805M_REG_DIG_VOL, digVol);
+    }
+    if (error == I2C_ERROR_OK && digVol >= applied && shelfChanged)
+    {
+        error = write_shelf(gain);
+    }
+    if (error == I2C_ERROR_OK)
+    {
+        applied = digVol;
+        appliedGain = gain;
+    }
+    return error;
 }
