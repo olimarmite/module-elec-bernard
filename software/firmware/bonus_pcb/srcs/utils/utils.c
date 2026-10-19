@@ -76,3 +76,14 @@ char *ft_strncpy_end(char *dst, const char *src, uint16_t n)
     *dst = '\0';
     return dst;
 }
+
+uint16_t ft_strlen(const char *s)
+{
+    uint16_t len = 0;
+
+    while (s[len])
+    {
+        len++;
+    }
+    return len;
+}

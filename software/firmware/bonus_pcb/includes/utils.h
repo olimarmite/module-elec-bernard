@@ -16,5 +16,7 @@ uint8_t ft_memeq(const void *a, const void *b, uint16_t n);
 // Copies src up to its NUL or n chars (not terminated: fixed fields), NUL
 // terminated at dst. Returns the end of dst (its NUL)
 char *ft_strncpy_end(char *dst, const char *src, uint16_t n);
+// Length of a NUL terminated string
+uint16_t ft_strlen(const char *s);
 
 #endif
