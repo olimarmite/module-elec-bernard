@@ -27,3 +27,17 @@ def test_crash_becomes_error():
 def test_non_json_line_is_a_log():
     events, _ = collect('print("hello"); print(\'{"event": "done", "ok": true}\')')
     assert events[0] == {"event": "log", "level": "debug", "text": "hello"}
+
+
+def test_send_before_start_is_buffered():
+    """A line sent before the first event (e.g. the burn plan) reaches the command."""
+    script = ('import sys; print("got " + sys.stdin.readline().strip()); '
+              'print(\'{"event": "done", "ok": true}\')')
+    run = Run([], program=[sys.executable, "-c", script])
+
+    async def go():
+        await run.send("the plan")  # the process does not exist yet: buffered
+        return [event async for event in run.events()]
+    events = asyncio.run(go())
+    assert run.ok is True
+    assert events[0] == {"event": "log", "level": "debug", "text": "got the plan"}

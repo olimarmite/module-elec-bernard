@@ -19,6 +19,7 @@ examples:
     bernard main ping
     bernard main media "Bohemian Rhapsody" Queen --position 0:42 --duration 5:54
     bernard main monitor
+    bernard main --json monitor                 one JSON log event per line, for the UI
     bernard main mpris                            mirror Spotify/Firefox/mpv... on the board
     bernard main players                          list MPRIS players
     bernard main -v mpris                         verbose: why updates are sent, response times
@@ -38,6 +39,7 @@ import math
 import os
 import queue
 import re
+import select
 import shlex
 import shutil
 import struct
@@ -49,6 +51,8 @@ from pathlib import Path
 
 import serial
 from serial.tools import list_ports
+
+from bernard.events import Emitter
 
 try:
     import readline
@@ -109,6 +113,7 @@ class Console:
         self.prompt = None  # set while the shell waits for input
         self.verbosity = 0  # 1 = -v: one line per event, 2 = -d: everything incl. raw bytes
         self.sink = None  # when set, receives every line instead of stdout (full screen views)
+        self.out = sys.stdout  # stderr in --json mode: stdout carries only JSON events
         self._start = time.monotonic()
         self._lock = threading.Lock()
 
@@ -121,10 +126,10 @@ class Console:
                 self.sink(text)
             elif self.prompt is not None and readline is not None:
                 buffer = readline.get_line_buffer()
-                sys.stdout.write(f"\r\033[K{text}\n{self.prompt}{buffer}")
+                self.out.write(f"\r\033[K{text}\n{self.prompt}{buffer}")
             else:
-                sys.stdout.write(text + "\n")
-            sys.stdout.flush()
+                self.out.write(text + "\n")
+            self.out.flush()
 
     def sent(self, text):
         self.print(self.color(f"→ {text}", "2"))
@@ -179,9 +184,33 @@ def hexdump(data, width=16):
 
 console = Console()
 
+json_events = None  # set by main() in --json mode: what the boards say becomes log events
+
 
 class CliError(Exception):
     pass
+
+
+def classify_line(text):
+    """One line from the main board, as a log event: (source, level, text).
+    BONUS: lines come from the bonus board through the main (bonus_api.c),
+    DEBUG: / ERROR: are the main's own prefixes (api_uart.c)."""
+    if text.startswith("BONUS:"):
+        return "bonus", "info", text[len("BONUS:"):]
+    if text.startswith("DEBUG:"):
+        return "main", "debug", text[len("DEBUG:"):]
+    if text.startswith("ERROR:"):
+        return "main", "error", text[len("ERROR:"):]
+    return "main", "info", text
+
+
+def card_event(text):
+    """The main's SD card lines (media.c), as a card state event: inserted or not."""
+    if text == "bonus: SD card inserted":
+        return True
+    if text == "bonus: SD card removed":
+        return False
+    return None
 
 
 # ---- Device
@@ -417,7 +446,11 @@ class Device:
                 # Show text the board printed without a newline once it goes quiet
                 byte = self._next_byte(timeout=PARTIAL_LINE_TIMEOUT if line else None)
                 if byte is None:
-                    console.received(line.decode(errors="replace") + console.color(" (no newline)", "2"))
+                    text = line.decode(errors="replace")
+                    if json_events is not None:
+                        json_events.log(text, source="main")
+                    else:
+                        console.received(text + console.color(" (no newline)", "2"))
                     line.clear()
                 elif byte == ACK:
                     with self._ack_condition:
@@ -435,12 +468,23 @@ class Device:
             # pyserial raises TypeError when the port vanishes mid-read
             if self._running:
                 self.connected = False
-                console.error("board disconnected")
+                if json_events is not None:
+                    json_events.error("the board disconnected", "is the cable still plugged in?")
+                else:
+                    console.error("board disconnected")
 
     def _on_line(self, text):
         if text.startswith("Started"):
             self._started.set()
         if self.on_line is not None and self.on_line(text):
+            return
+        if json_events is not None:
+            source, level, event_text = classify_line(text)
+            json_events.log(event_text, level=level, source=source)
+            inserted = card_event(text)
+            if inserted is not None:
+                json_events.state("card", "SD card inserted" if inserted else "SD card removed",
+                                 inserted=inserted)
             return
         if text == "PONG" and self._ping_time is not None:
             elapsed = (time.monotonic() - self._ping_time) * 1000
@@ -902,13 +946,31 @@ def mpris_sync(device, player_filter, interval, drift, resync, volume_interval=0
     next_poll = 0.0
     console.info("syncing MPRIS"
                  + (f" players matching {player_filter!r}" if player_filter else "")
-                 + ", Ctrl-C to quit")
+                 + ", Ctrl-C to quit, or type quit")
     try:
         while device.connected:
+            # Commands from the UI (or a terminal): the same actions as the
+            # robot's buttons, on the PC player being mirrored
+            if select.select([sys.stdin], [], [], 0)[0]:
+                words = sys.stdin.readline().split()
+                if not words or words[0] == "quit":
+                    break
+                commands = {"playpause": "PAUSE", "next": "NEXT", "prev": "PREVIOUS"}
+                if words[0] in commands:
+                    relay_frame(mpris, player, commands[words[0]], b"")
+                    next_poll = 0.0
+                elif len(words) == 2 and words[0] == "vol" and words[1].isdigit() and int(words[1]) <= 255:
+                    relay_frame(mpris, player, "VOLUME", bytes([int(words[1])]))
+                elif json_events is None:
+                    console.error("unknown command (playpause | next | prev | vol N | quit)")
+                else:
+                    json_events.error(f"unknown command: {' '.join(words)}",
+                                      "playpause | next | prev | vol N | quit")
+
             # Handle board buttons
             until_poll = max(0.0, next_poll - time.monotonic())
             try:
-                name, payload = frames.get(timeout=throttle.timeout(until_poll))
+                name, payload = frames.get(timeout=throttle.timeout(min(until_poll, 0.2)))
             except queue.Empty:
                 pass
             else:
@@ -965,6 +1027,17 @@ def mpris_sync(device, player_filter, interval, drift, resync, volume_interval=0
                 quiet, reason = False, None
             try:
                 device.media_update(**media, quiet=quiet, reason=reason)
+                if json_events is not None:
+                    # The UI's mirror of what the robot's screen now shows
+                    status = props.get("PlaybackStatus", "Stopped").lower() if props else "none"
+                    json_events.state(
+                        "music", f"{status} {media['artist']} - {media['title']} "
+                                 f"{media['position']}/{media['duration']} s",
+                        status=status, title=media["title"], artist=media["artist"],
+                        position=media["position"], duration=media["duration"],
+                        player=player_name(player) if player else "",
+                        volume=round(props["Volume"] * BOARD_VOLUME_MAX)
+                        if props and "Volume" in props else None)
             except CliError as error:
                 if not device.connected:
                     raise
@@ -1395,7 +1468,7 @@ def shell(device, boot_timeout):
 # ---- Entry point
 
 
-def main(argv=None):
+def _main(argv=None):
     """`bernard main [...]`: argv without the program and command names."""
     # -v / -d work before or after the command: bernard main -v mpris / bernard main mpris -v
     common = argparse.ArgumentParser(add_help=False)
@@ -1406,6 +1479,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(prog="bernard main", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
                                      parents=[common])
     parser.add_argument("-p", "--port", help="serial port (default: auto-detect)")
+    parser.add_argument("--json", action="store_true",
+                        help="one JSON event per line on stdout, for the UI (see bernard/events.py); "
+                             "today only monitor reports its lines as events")
     parser.add_argument("-b", "--baudrate", type=int, default=250000,
                         help="must match BAUD in firmware lib/includes/uart.h (default: 250000)")
     parser.add_argument("--window", type=int, default=2,
@@ -1472,6 +1548,10 @@ def main(argv=None):
 
     args = parser.parse_args(argv)
     console.verbosity = 2 if getattr(args, "debug", False) else min(getattr(args, "verbose", 0), 2)
+    global json_events
+    if args.json:
+        json_events = Emitter(json_mode=True)
+        console.out = sys.stderr
     if args.command == "players":
         try:
             list_players(args.player)
@@ -1505,14 +1585,18 @@ def main(argv=None):
         elif args.command == "media":
             device.media_update(args.title, args.artist, args.status, args.position, args.duration)
         elif args.command == "monitor":
-            console.info("listening, Ctrl-C to quit")
+            if json_events is None:
+                console.info("listening, Ctrl-C to quit, or type quit")
             keys = MediaKeys(device, args.player, args.volume_interval, args.volume_tolerance / 100)
             try:
                 while device.connected:
-                    time.sleep(0.2)
+                    if select.select([sys.stdin], [], [], 0.2)[0]:
+                        line = sys.stdin.readline()
+                        if not line or line.strip() == "quit":
+                            break
             finally:
                 keys.close()
-            return 1
+            return 0 if device.connected else 1
         elif args.command == "radar":
             radar_live(device, radar, args.record)
             return 0 if device.connected else 1
@@ -1529,12 +1613,23 @@ def main(argv=None):
                 keys.close()
             return 0
         device.wait_idle(args.wait)
-    except CliError as error:
-        console.error(error)
+    except (CliError, serial.SerialException) as error:
+        if json_events is not None:
+            json_events.error(str(error))
+        else:
+            console.error(error)
         return 1
     except KeyboardInterrupt:
-        print()
+        console.print("")
     finally:
         if device is not None:
             device.close()
     return 0
+
+
+def main(argv=None):
+    """Entry point: the done event of the JSON contract is always the last line."""
+    code = _main(argv)
+    if json_events is not None:
+        json_events.done(code == 0)
+    return code

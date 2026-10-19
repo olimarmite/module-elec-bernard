@@ -14,6 +14,7 @@ class Run:
     def __init__(self, args, program=None):
         self.command = program or [sys.executable, "-m", "bernard", "--json", *args]
         self.process = None
+        self.pending = []  # lines sent before the process started (e.g. the burn plan)
         self.stderr = ""
         self.ok = None
 
@@ -21,6 +22,10 @@ class Run:
         self.process = await asyncio.create_subprocess_exec(
             *self.command, stdin=asyncio.subprocess.PIPE,
             stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE)
+        if self.pending:  # send() was called before the first event: flush them now
+            self.process.stdin.write("".join(line + "\n" for line in self.pending).encode())
+            self.pending.clear()
+            await self.process.stdin.drain()
         stderr_task = asyncio.create_task(self.process.stderr.read())
         async for raw in self.process.stdout:
             try:
@@ -37,10 +42,13 @@ class Run:
             yield {"event": "error", "text": "the command stopped unexpectedly", "hint": "see the details"}
 
     async def send(self, line):
-        """A command line on stdin (consoles: play, vol 120, quit)."""
+        """A command line on stdin (consoles: play, vol 120, quit; the burn plan).
+        Buffered if the process has not started yet."""
         if self.process and self.process.stdin:
             self.process.stdin.write((line + "\n").encode())
             await self.process.stdin.drain()
+        else:
+            self.pending.append(line)
 
     def cancel(self):
         if self.process and self.process.returncode is None:

@@ -61,6 +61,8 @@ try:
 except ImportError:  # run with plain python3: accents dropped, other scripts lost
     unidecode = None
 
+from bernard.events import Emitter
+
 RATE = 41667
 SECTOR = 512
 DIR_SECTORS = 64
@@ -540,6 +542,45 @@ def read_directory(blob):
 
 # ---------------------------------------------------------------- raw device access (sudo)
 
+def _askpass_script():
+    """A one-line askpass for `sudo -A`: zenity's password dialog (kdialog / yad as fallbacks).
+    The UI never sees the password: sudo itself asks for it."""
+    handle, path = tempfile.mkstemp(prefix="bernard-askpass-", suffix=".sh")
+    with os.fdopen(handle, "w") as script:
+        script.write('#!/bin/sh\n'
+                      'exec zenity --password --title="Bernard: reading and writing the card '
+                      'needs the administrator password" 2>/dev/null\n'
+                      '|| exec kdialog --password "Bernard: administrator password" 2>/dev/null\n'
+                      '|| exec yad --entry --hide-text --title="Bernard" 2>/dev/null\n')
+    os.chmod(path, 0o700)
+    return path
+
+
+def ensure_admin(emit=None):
+    """Makes sudo work for the raw card access. Credentials already cached: nothing asked.
+    Else one prompt: on the terminal when there is one, a graphical dialog (sudo -A) when
+    `bernard sd` was started from the UI. All the later `sudo -n` calls ride the same ticket."""
+    if subprocess.run(["sudo", "-n", "true"], capture_output=True).returncode == 0:
+        return True
+    path = None
+    try:
+        if sys.stdin.isatty():
+            prompt = subprocess.run(["sudo", "-v"], capture_output=True).returncode == 0
+        else:
+            path = _askpass_script()
+            prompt = subprocess.run(["sudo", "-A", "-v"],
+                                    env=dict(os.environ, SUDO_ASKPASS=path), capture_output=True).returncode == 0
+    finally:
+        if path is not None:
+            os.unlink(path)
+    if prompt:
+        return True
+    if emit is not None:
+        emit.error("the administrator password is needed",
+                   "answer the dialog, or run `sudo -v` in a terminal first")
+    return False
+
+
 def dev_read(device, offset, length, interactive=False):
     sudo = ["sudo"] if interactive else ["sudo", "-n"]
     return subprocess.run(sudo + ["dd", f"if={device}", "bs=1M", f"skip={offset}", f"count={length}",
@@ -640,33 +681,43 @@ def verify(device, offset, path):
     return dev_read(device, offset, len(want), interactive=True) == want
 
 
-def burn(disk, items, header, workdir, compact):
+def burn(disk, items, header, workdir, compact, emit=None, confirm=True):
     """Outside curses. Full rewrite (blank card, or compact) or incremental (new tracks after the
-    existing data, then the directory)."""
+    existing data, then the directory). `emit`: the JSON events of `bernard sd burn`; `confirm=False`
+    when the caller already confirmed (the UI, with the disk name and size)."""
     device = disk["path"]
     new = [i for i in items if i["kind"] == "file"]
+
+    def say(progress, text):  # a burn step: a terminal line, or where the UI's bar is
+        if emit is None:
+            print(text, flush=True)
+        else:
+            emit.progress(progress, text)
+
     if header is None or compact:
-        if not confirm_device(disk, "FULL REWRITE: everything on the card is replaced"):
+        if confirm and not confirm_device(disk, "FULL REWRITE: everything on the card is replaced"):
             return False
         tracks = []
         for n, item in enumerate(items):
             if item["kind"] == "card":  # read kept tracks back from the card first
                 e = item["entry"]
                 path = os.path.join(workdir, f"kept_{n:03d}.wav")
-                print(f"reading back {meta_line(item['meta'])}...", flush=True)
+                say(80 + n * 5 // len(items), f"reading back {meta_line(item['meta'])}...")
                 with open(path, "wb") as f:
                     f.write(dev_read(device, e["lba"] * SECTOR, e["size"], interactive=True))
                 tracks.append((item["meta"], path))
             else:
                 tracks.append((item["meta"], item["wav"]))
         image = os.path.join(workdir, "card.img")
+        say(85, "building the card image")
         size = build_image(tracks, image)
-        print(f"writing {size / 1e6:.1f} MB...", flush=True)
+        say(88, f"writing {size / 1e6:.1f} MB...")
         dev_write(device, 0, image, progress=True)
+        say(95, "verifying what was written")
         ok = verify(device, 0, image)
     else:
-        if not confirm_device(disk, f"INCREMENTAL: {len(new)} new tracks written after the existing data, "
-                                    f"directory rewritten"):
+        if confirm and not confirm_device(disk, f"INCREMENTAL: {len(new)} new tracks written after the existing data, "
+                                                f"directory rewritten"):
             return False
         lba = header["total_sectors"]
         entries, regions = [], []
@@ -682,20 +733,38 @@ def burn(disk, items, header, workdir, compact):
                 entries.append(e)
                 lba += sectors(e["size"])
         if lba * SECTOR > disk["size"]:
-            print("Not enough space on the card (use compact, or remove tracks).")
+            if emit is None:
+                print("Not enough space on the card (use compact, or remove tracks).", flush=True)
+            else:
+                emit.error("not enough space on the card", "remove tracks, or use compact (`bernard sd` TUI)")
             return False
         directory = os.path.join(workdir, "directory.bin")
         with open(directory, "wb") as f:
             f.write(make_directory(entries, lba))
-        for offset, path in regions:
-            print(f"writing {os.path.getsize(path) / 1e6:.1f} MB at sector {offset // SECTOR}...", flush=True)
+        for index, (offset, path) in enumerate(regions):
+            say(80 + index * 12 // max(1, len(regions)),
+                f"writing {os.path.getsize(path) / 1e6:.1f} MB at sector {offset // SECTOR}...")
             dev_write(device, offset, path, progress=True)
-        print("writing the directory...", flush=True)
+        say(92, "writing the directory...")
         dev_write(device, 0, directory)  # last: until here the old directory stays valid
-        ok = all(verify(device, off, path) for off, path in regions + [(0, directory)])
+        ok = True
+        to_check = regions + [(0, directory)]
+        for index, (off, path) in enumerate(to_check):
+            say(94 + index * 5 // len(to_check), f"verifying {index + 1}/{len(to_check)}")
+            if not verify(device, off, path):
+                ok = False
+                break
     subprocess.run(["sync"])
-    print("OK: written and verified. You can remove the card." if ok else "VERIFY FAILED: data read back differs")
     if ok:
+        if emit is None:
+            print("OK: written and verified. You can remove the card.", flush=True)
+        else:
+            emit.log("written and verified, you can remove the card")
+    elif emit is None:
+        print("VERIFY FAILED: data read back differs", flush=True)
+    else:
+        emit.error("VERIFY FAILED: data read back differs", "try another card or another reader")
+    if ok and emit is None:
         print_directory(device)
     return ok
 
@@ -1041,10 +1110,169 @@ def run_tui(folder):
     burn(plan["disk"], plan["items"], plan["header"], plan["workdir"], plan["compact"])
 
 
+def burn_files(args, emit):
+    """`bernard sd burn`. With --plan: a JSON list, in the final order, of the tracks to keep
+    ({"kind": "card", "lba": ...}, read back from the card's directory) and the files to add
+    ({"kind": "file", "path": ...}) — the UI's flow, the same as the TUI. Without it: the
+    positional files, replacing everything on the card. The caller confirms (a terminal user
+    types the device name, the UI confirms with the disk name and size, then passes --yes)."""
+    disk = next((d for d in removable_disks() if d["path"] == args.device), None)
+    if disk is None:
+        emit.error(f"{args.device} is not a disk a burn would accept",
+                   "bernard sd devices lists them")
+        emit.done(False)
+        return False
+    if not args.yes:
+        name = os.path.basename(disk["path"])
+        if not sys.stdin.isatty():
+            emit.error("refusing to burn without a confirmation", "--yes, or run it in a terminal")
+            emit.done(False)
+            return False
+        print(f"FULL REWRITE on {describe(disk)}")
+        if input(f"Type the device name ({name}) to confirm, anything else cancels: ").strip() != name:
+            emit.log("cancelled, nothing written")
+            emit.done(False)
+            return False
+    if not ensure_admin(emit):
+        emit.done(False)
+        return False
+    for part in disk["parts"]:  # a mounted card would read back stale data
+        subprocess.run(["udisksctl", "unmount", "-b", part], capture_output=True)
+    items, header = [], None
+    if args.plan:
+        try:
+            plan = (args.plan if isinstance(args.plan, list)
+                    else json.loads(sys.stdin.readline() if args.plan == "-" else Path(args.plan).read_text()))
+        except (OSError, ValueError) as error:
+            emit.error(f"cannot read the plan: {error}")
+            emit.done(False)
+            return False
+        header, entries = card_directory(disk["path"])  # (None, []) on a card without a directory
+        for entry in plan:
+            if entry.get("kind") == "card":
+                kept = next((e for e in entries if e["lba"] == entry.get("lba")), None)
+                if kept is None:
+                    emit.error("the card no longer has a track the plan keeps (read the card again)")
+                    emit.done(False)
+                    return False
+                items.append(dict(kind="card", entry=kept, meta=dict(kept["meta"])))
+            elif entry.get("kind") == "file":
+                items.append(dict(kind="file", path=entry["path"]))
+            else:
+                emit.error(f"bad plan entry: {entry}")
+                emit.done(False)
+                return False
+    else:
+        items = [dict(kind="file", path=p) for p in args.files]
+    if not items:
+        emit.error("nothing to put on the card")
+        emit.done(False)
+        return False
+    workdir = tempfile.mkdtemp(prefix="bonus_sd_")
+    try:
+        started = time.monotonic()
+        new = [i for i in items if i["kind"] == "file"]
+        for n, item in enumerate(new):
+            dst = os.path.join(workdir, f"new_{n:03d}.wav")
+            duration, tags = probe(item["path"])
+            item["meta"] = initial_meta(item["path"], tags)
+            emit.log(f"{os.path.basename(item['path'])}: {meta_line(item['meta'])}")
+            convert(item["path"], dst, not args.no_normalize,
+                    lambda frac, n=n, total=len(new), src=item["path"], started=started: emit.progress(
+                        int((n + frac) / total * 80), f"converting {os.path.basename(src)} ({n + 1}/{total})",
+                        eta=round((time.monotonic() - started) / (n + frac) * (total - n - frac))
+                        if n >= 1 and frac > 0 else None),
+                    duration=duration)
+            item["wav"] = dst
+        emit.progress(82, "writing the card")
+        ok = burn(disk, items, header, workdir, compact=False, emit=emit, confirm=False)
+        if ok:
+            emit.progress(100, "done")
+        emit.done(ok)
+        return ok
+    except (RuntimeError, subprocess.CalledProcessError, OSError) as error:
+        emit.error(f"the burn failed: {error}")
+    emit.done(False)
+    return False
+
+
+def inspect_events(source, emit):
+    """`bernard sd inspect --json`: the card's directory as events, for the UI."""
+    if source.startswith("/dev/") and not ensure_admin(emit):
+        emit.done(False)
+        return False
+    try:
+        head, entries = read_directory(read_head(source, interactive=False))
+    except ValueError:  # not a bonus card: no directory
+        head, entries = None, []
+    except subprocess.CalledProcessError:
+        emit.error(f"reading {source} needs sudo", "run `sudo -v` in a terminal, then try again")
+        emit.done(False)
+        return False
+    if head is None:
+        emit.state("card", "no bonus card directory", directory=False)
+    else:
+        emit.state("card", f"{head['count']} tracks, {head['total_sectors'] * SECTOR / 1e6:.1f} MB used",
+                   directory=True, count=head["count"], used=head["total_sectors"] * SECTOR)
+    for index, e in enumerate(entries):
+        emit.state("track", meta_line(e["meta"]), index=index,
+                   title=e["meta"].get("title", ""), artist=e["meta"].get("artist", ""),
+                   album=e["meta"].get("album", ""),
+                   duration_ms=e["duration_ms"], lba=e["lba"], size=e["size"])
+    emit.done()
+    return True
+
+
+def sd_session(emit):
+    """`bernard --json sd session`: one process for the UI's whole card session, so
+    ONE sudo prompt (sudo tickets are per parent process), asked at the first command
+    that touches the card — never while merely looking for one. Requests arrive one
+    per line on stdin and each one's events end with their own done:
+
+        {"cmd": "devices"}
+        {"cmd": "inspect", "source": "/dev/sdX"}
+        {"cmd": "burn", "device": "/dev/sdX", "plan": [...], "no_normalize": false}
+        {"cmd": "quit"}
+    """
+    while True:
+        line = sys.stdin.readline()
+        if not line:
+            return  # the UI closed
+        try:
+            request = json.loads(line)
+        except ValueError:
+            emit.error(f"bad request: {line.strip()}", "one JSON object per line")
+            emit.done(False)
+            continue
+        cmd = request.get("cmd") if isinstance(request, dict) else request
+        if cmd == "quit":
+            emit.done()
+            return
+        if cmd == "devices":
+            for d in removable_disks():
+                emit.state("disk", describe(d), path=d["path"], size=d["size"],
+                           model=d["model"], tran=d["tran"], mounts=d["mounts"])
+            emit.done()
+        elif cmd == "inspect":
+            inspect_events(request["source"], emit)  # emits its own done
+        elif cmd == "burn":
+            burn_files(argparse.Namespace(device=request.get("device", ""),
+                                          plan=request.get("plan"),
+                                          yes=True,
+                                          no_normalize=bool(request.get("no_normalize")),
+                                          files=request.get("files") or []), emit)
+        else:
+            emit.error(f"unknown session command: {cmd!r}", "devices | inspect | burn | quit")
+            emit.done(False)
+
+
 def main(argv=None):
     """`bernard sd [...]`: argv without the program and command names."""
-    argv = sys.argv[1:] if argv is None else argv
-    if argv and argv[0] in ("build", "inspect", "devices", "tags"):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    emit = Emitter(argv[:1] == ["--json"])
+    if emit.json_mode:
+        argv = argv[1:]
+    if argv and argv[0] in ("build", "inspect", "devices", "tags", "burn", "session"):
         ap = argparse.ArgumentParser(prog="bernard sd", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
         sub = ap.add_subparsers(dest="cmd", required=True)
         b = sub.add_parser("build", help="convert files and build an image file (no disk access)")
@@ -1059,11 +1287,35 @@ def main(argv=None):
         t.add_argument("--shazam", action="store_true", help="also recognize with Shazam (no key)")
         t.add_argument("--acoustid", action="store_true", help="also fingerprint (fpcalc + ACOUSTID_KEY)")
         t.add_argument("files", nargs="+")
+        burn = sub.add_parser("burn", help="put files on the card (sudo); keeps the card's tracks with --plan")
+        burn.add_argument("--device", required=True, help="the disk to write, from `bernard sd devices`")
+        burn.add_argument("--no-normalize", action="store_true")
+        burn.add_argument("--yes", action="store_true",
+                          help="skip the confirmation that types the device name (the UI confirms itself)")
+        burn.add_argument("--plan", metavar="FILE",
+                          help="a JSON list, in the final order: {\"kind\": \"card\", \"lba\": ...} keeps a track "
+                               "of the card, {\"kind\": \"file\", \"path\": ...} adds one; '-' reads it on stdin "
+                               "(the UI)")
+        burn.add_argument("files", nargs="*", help="without --plan: these files, replacing everything on the card")
+        sub.add_parser("session", help="the UI's card session: requests on stdin, one sudo prompt")
         args = ap.parse_args(argv)
         if args.cmd == "devices":
             disks = removable_disks()
-            print("\n".join(describe(d) for d in disks) if disks else "no removable disk")
+            if emit.json_mode:
+                for d in disks:
+                    emit.state("disk", describe(d), path=d["path"], size=d["size"],
+                               model=d["model"], tran=d["tran"], mounts=d["mounts"])
+            else:
+                print("\n".join(describe(d) for d in disks) if disks else "no removable disk")
+            emit.done()
+        elif args.cmd == "burn":
+            ok = burn_files(args, emit)
+            sys.exit(0 if ok else 1)
+        elif args.cmd == "session":
+            sd_session(emit)
         elif args.cmd == "inspect":
+            if emit.json_mode:
+                sys.exit(0 if inspect_events(args.source, emit) else 1)
             print_directory(args.source)
         elif args.cmd == "tags":
             for f in args.files:
