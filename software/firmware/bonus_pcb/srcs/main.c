@@ -1,9 +1,11 @@
 #include <avr/interrupt.h>
 #include <avr/io.h>
+#include <avr/pgmspace.h>
 #include "i2c.h"
 #include "i2s.h"
 #include "link.h"
 #include "speaker.h"
+#include "speaker_eq.h"
 #include "tas5805m.h"
 #include "time.h"
 #include "utils.h"
@@ -111,6 +113,20 @@ static void tas_report(void)
  *     0x03, sees its input as zero) although data comes in. The previous
  *     firmware did it without knowing, by moving LRCLK during its calibration
  *     (without it, it was muted too). 3 cold boots out of 3 with sound. */
+// Speaker EQ (high-pass, Linkwitz, low-pass) into BQ1..BQ3, from flash
+static i2c_error_t tas_write_eq(void)
+{
+    uint8_t bytes[TAS5805M_BQ_BYTES];
+    i2c_error_t error = I2C_ERROR_OK;
+
+    for (uint8_t i = 0; i < SPEAKER_EQ_COUNT && error == I2C_ERROR_OK; i++)
+    {
+        memcpy_P(bytes, speakerEq[i], TAS5805M_BQ_BYTES);
+        error = tas5805m_write_biquad(i, bytes);
+    }
+    return error;
+}
+
 static uint8_t tas_start(void)
 {
     i2s_stop();
@@ -121,7 +137,8 @@ static uint8_t tas_start(void)
     wait_ms(5);
     i2s_start();
     wait_ms(100);
-    if (!tas5805m_probe() || tas5805m_init() != I2C_ERROR_OK)
+    if (!tas5805m_probe() || tas5805m_init() != I2C_ERROR_OK
+        || tas_write_eq() != I2C_ERROR_OK) // in HiZ, before any sound
     {
         return 0;
     }
