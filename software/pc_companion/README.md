@@ -37,7 +37,9 @@ uv run bernard flash main                    # after: the main firmware back
 
 ### `bernard ui`
 
-The desktop app (Flet): `uv run --extra ui bernard ui`. The pages: Player
+The desktop app (Flet): `uv run --extra ui bernard ui`. One button, Connect
+to Bernard, does everything: the music, the robot's buttons, the logs. The
+pages: Player
 (the PC's music mirrored on the robot, and its controls), Music card (the
 songs on the bonus board's SD card), Update (flash the boards), Logs (the
 live console of both boards). Design rules: [UI_DESIGN.md](UI_DESIGN.md).

@@ -107,15 +107,16 @@ src/bernard/
   cli.py                `bernard [--json] <command>`
   ui/                   the desktop app (Flet), only a front-end (UI_DESIGN.md)
     runner.py           runs `bernard --json ...`, yields its events (tested)
-    app.py              window, sidebar (face, status, pages, USB port), port lock, errors
+    app.py              window, sidebar (face, status, Connect, pages, USB port), port lock, errors
+    connection.py       the one connection (`bernard main mpris`): music, buttons, states, logs
     theme.py            tokens (colors light / dark, type, spacing) and components
     eyes.py             the robot's LED eyes: the face and status light; dot_art
     eyes.json           their frames, from software/tools/matrix-eyes-mcp
     assets/fonts/       Fraunces, Figtree, JetBrains Mono (OFL)
-    pages/player.py     Player: the PC's music mirrored on the robot (`bernard main mpris`)
+    pages/player.py     Player: the PC's music mirrored on the robot, a view of the connection
     pages/music.py      Music card: the SD card's songs (`bernard sd session`)
     pages/update.py     Update: flash the boards, as guided steps (`bernard flash`)
-    pages/logs.py       Logs: the live console (`bernard main monitor`), filters, search, save
+    pages/logs.py       Logs: the boards' lines from the connection, filters, search, save
 tests/                  pytest, no hardware
 ```
 

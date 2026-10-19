@@ -128,9 +128,9 @@ class UpdatePage(ft.Column):
         reason = self.app.port_reason() if not self.run else None
         self.start_button.disabled = bool(reason) or self.run is not None
         self.start_button.tooltip = "Build the firmware and put it on the robot"
-        # said next to the button; the mirror or the logs are stopped on demand (start)
-        self.reason.value = reason or (f"{self.app.busy} stops during the update." if self.app.interruptible()
-                                       and not self.run else "")
+        # said next to the button: a disabled one shows no tooltip
+        self.reason.value = reason or ("Bernard disconnects during the update, and connects again after."
+                                       if self.app.interruptible() and not self.run else "")
         self.options.disabled = self.run is not None
         self.refresh()
 
@@ -142,36 +142,15 @@ class UpdatePage(ft.Column):
             self.run.cancel()
 
     async def start(self):
-        if self.run:
-            return
-        if self.app.interruptible():  # the mirror or the logs use the port: ask first
-            self._confirm_stop()
-            return
-        await self._run_update()
-
-    def _confirm_stop(self):
-        busy = self.app.busy
-        what = ("Bernard stops showing your music while it updates, and starts again after."
-                if busy.startswith("Showing") else "Listening to the boards stops while Bernard updates.")
-
-        def go(e):
-            self.app.page.pop_dialog()
-            self.app.page.run_task(self._run_update)
-
-        self.app.page.show_dialog(ft.AlertDialog(
-            title=ft.Text("Stop and update?", font_family=theme.DISPLAY, size=24),
-            content=ft.Column([theme.body(what), theme.muted("The robot restarts during the update.", size=14)],
-                              tight=True, spacing=theme.S2, width=440),
-            actions=[theme.quiet_button("Not now", on_click=lambda e: self.app.page.pop_dialog()),
-                     theme.primary_button("Stop and update", ft.Icons.SYSTEM_UPDATE_ALT_ROUNDED, on_click=go)],
-            bgcolor=ft.Colors.SURFACE_CONTAINER, shape=ft.RoundedRectangleBorder(radius=theme.R_CARD)))
+        if not self.run:
+            await self._run_update()
 
     async def _run_update(self):
         plan = PLANS[self.choice]
-        taken, previous = await self.app.take_port(plan["title"], holder=self)  # not stoppable by others
+        taken, previous = await self.app.take_port(plan["title"], holder=self)  # pauses the connection
         if not taken:
             return
-        resume = previous if previous is self.app.pages[0] else None  # the mirror comes back after
+        resume = previous if previous is self.app.connection else None  # it connects again after
         self.run = Run(["--port", self.app.port, *plan["args"]])
         self.cancelled = False
         self.current = 0
@@ -199,6 +178,9 @@ class UpdatePage(ft.Column):
                 self.app.release()
         if self.app.gone():
             return
+        if not run.ok and resume is not None:  # not up to date: it does not connect again on its own
+            resume.paused = False
+            self.app.connection_changed("off")
         if run.ok:
             self._paint_steps(finished=True)
             self.result.value = "Bernard is up to date."

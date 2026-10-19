@@ -1,18 +1,17 @@
 """Player page: the music playing on this PC, shown on Bernard's screen.
 
-`bernard --json main mpris` (the runner): the player followed (Spotify,
-Firefox...) is mirrored on the robot and here; the robot's buttons, and this
-page's controls, act on it (playpause | next | prev | vol N on stdin). What
-the page shows always comes from the command's state events, never guessed.
+A view of the connection (connection.py, `bernard --json main mpris`): the
+player followed (Spotify, Firefox...) is mirrored on the robot and here; the
+robot's buttons, and this page's controls, act on it. What the page shows
+always comes from the robot's state events, never guessed.
 """
-import asyncio
 import os
 
 import flet as ft
 
 from bernard.ui import theme
+from bernard.ui.connection import CONNECTING, ON
 from bernard.ui.eyes import NOTE, dot_art
-from bernard.ui.runner import Run
 
 COVER = 272
 
@@ -21,15 +20,11 @@ class PlayerPage(ft.Column):
     def __init__(self, app):
         super().__init__(spacing=theme.S6, expand=True, scroll=ft.ScrollMode.AUTO)
         self.app = app
-        self.run = None
-        self.quit_sent = False
+        self.state = "off"
         self.playing = False
-        self.heard = False
-        self.taken_over = False
         self.dragging = False  # the volume slider is held: the robot's value waits
 
-        self.mirror = theme.primary_button("Show on Bernard", ft.Icons.CAST, self._mirror_clicked)
-        self.where = theme.muted("", size=13)
+        self.where = theme.mono("", size=12)
 
         # the cover: the player's art, or a quiet placeholder
         self.cover_image = ft.Image(src="", width=COVER, height=COVER, fit=ft.BoxFit.COVER,
@@ -42,13 +37,12 @@ class PlayerPage(ft.Column):
             width=COVER, height=COVER, border_radius=14, bgcolor=ft.Colors.SURFACE_CONTAINER_HIGH,
             clip_behavior=ft.ClipBehavior.ANTI_ALIAS)
 
-        self.source = theme.tag("Not showing")
-        self.title = theme.display("Nothing playing yet", max_lines=2, overflow=ft.TextOverflow.ELLIPSIS)
+        self.source = theme.tag("Not connected")
+        self.title = theme.display("", max_lines=2, overflow=ft.TextOverflow.ELLIPSIS)
         self.artist = ft.Text("", font_family=theme.MEDIUM, size=18, color=ft.Colors.ON_SURFACE,
                               max_lines=1, overflow=ft.TextOverflow.ELLIPSIS, visible=False)
         self.album = theme.muted("", size=15, max_lines=1, overflow=ft.TextOverflow.ELLIPSIS, visible=False)
-        self.hint = theme.muted("Press Show on Bernard: the music playing on this computer appears on "
-                                "the robot's screen, and its buttons start to control it.", size=15)
+        self.hint = theme.muted("", size=15)
 
         self.bar = ft.ProgressBar(value=0, bar_height=6, border_radius=3, year_2023=True)  # one continuous bar
         self.elapsed = theme.mono("0:00")
@@ -95,14 +89,12 @@ class PlayerPage(ft.Column):
         ], spacing=theme.S6), padding=theme.S8)
 
         self.controls = [
-            ft.Row([theme.page_header("Player", "What plays on this computer, on Bernard's screen."),
-                    ft.Column([self.mirror, self.where], spacing=theme.S1,
-                              horizontal_alignment=ft.CrossAxisAlignment.END)],
+            ft.Row([theme.page_header("Player", "What plays on this computer, on Bernard's screen."), self.where],
                    alignment=ft.MainAxisAlignment.SPACE_BETWEEN, vertical_alignment=ft.CrossAxisAlignment.START),
             self.now,
             self.card_state,
         ]
-        self._enable()
+        self.connection_changed("off")
 
     def _transport(self, icon, tooltip, command):
         return ft.IconButton(icon, icon_size=34, tooltip=tooltip, icon_color=ft.Colors.ON_SURFACE,
@@ -111,37 +103,40 @@ class PlayerPage(ft.Column):
     def refresh(self):
         """Update only when this page is the one shown: patches for detached controls
         are dropped by the client ("unknown control"), and there is nothing to see anyway."""
-        if self.app.body.content is self:
+        body = getattr(self.app, "body", None)  # not yet while the app builds its pages
+        if body is not None and body.content is self:
             self.update()
 
-    # ---- states
+    # ---- the connection
 
-    def _enable(self):
-        connected = self.run is not None
-        reason = None if connected else "Press Show on Bernard first"
+    def connection_changed(self, state):
+        self.state = state
+        on = state == ON
         for control in (self.previous, self.play, self.next, self.volume):
-            control.disabled = not connected
-        self.controls_row.tooltip = reason
-        busy = self.app.port_reason() if not connected else None
-        self.mirror.disabled = bool(busy)
-        self.mirror.tooltip = ("Stop showing this computer's music on the robot" if connected
-                               else "Show this computer's music on the robot's screen")
-        if not connected:  # said next to the button: a disabled button shows no tooltip
-            self.where.value = busy or ""
-        if connected:
-            theme.set_label(self.mirror, "Stop showing", ft.Icons.CANCEL_PRESENTATION)
-            self.mirror.style.bgcolor = {ft.ControlState.DEFAULT: ft.Colors.SURFACE_CONTAINER_HIGH}
-            self.mirror.style.color = {ft.ControlState.DEFAULT: ft.Colors.ON_SURFACE}
+            control.disabled = not on
+        self.where.value = f"On {self.app.port}" if state != "off" else ""
+        if state == CONNECTING:
+            self.source.content.value = "Connecting"
+            self._show_nothing("Saying hello to Bernard", "Opening the USB port. The robot restarts once.")
+        elif on:
+            self.source.content.value = "Waiting for music"
+            self._show_nothing("Nothing playing yet", "Start some music on this computer: Spotify, a browser, "
+                                                      "any player. Bernard follows the last one started.")
         else:
-            theme.set_label(self.mirror, "Show on Bernard", ft.Icons.CAST)
-            self.mirror.style.bgcolor = {ft.ControlState.DEFAULT: ft.Colors.PRIMARY,
-                                         ft.ControlState.DISABLED: ft.Colors.SURFACE_CONTAINER_HIGH}
-            self.mirror.style.color = {ft.ControlState.DEFAULT: ft.Colors.ON_PRIMARY,
-                                       ft.ControlState.DISABLED: ft.Colors.ON_SURFACE_VARIANT}
+            self.playing = False
+            self.play.icon = ft.Icons.PLAY_ARROW_ROUNDED
+            self.source.content.value = "Not connected"
+            if self.app.connection.paused:  # an update has the port: it connects again after
+                self._show_nothing("Paused during the update", "Bernard connects again when it is up to date.")
+            else:
+                # the one button is in the sidebar, under the name
+                self._show_nothing("Bernard is not connected", "Press Connect to Bernard, on the left: the music "
+                                                               "playing on this computer shows on its screen, its "
+                                                               "buttons control it, and the Logs hear both boards.")
+        self.refresh()
 
     def port_changed(self):
-        self._enable()
-        self.refresh()
+        self.connection_changed(self.state)
 
     def _show_nothing(self, title, hint):
         self.title.value = title
@@ -152,105 +147,12 @@ class PlayerPage(ft.Column):
         self.progress.visible = False
         self.cover_image.visible = False
 
-    # ---- the mirror
-
-    def _mirror_clicked(self, e=None):
-        self.app.page.run_task(self.disconnect if self.run else self.connect)
-
-    async def connect(self):
-        if self.run:
-            return
-        taken, _ = await self.app.take_port("Showing the music on Bernard", stop=self.stop_and_wait, holder=self)
-        if not taken:
-            return
-        self.run = Run(["main", "--port", self.app.port, "mpris"])
-        self._ended = asyncio.Event()
-        self.taken_over = False  # stopped by another page (an update, the logs)
-        self.quit_sent = False
-        self._enable()
-        self.source.content.value = "Connecting"
-        self._show_nothing("Saying hello to Bernard", "Opening the USB port. The robot restarts once.")
-        self.where.value = f"On {self.app.port}"
-        self.app.activity("Connecting...", "busy")
-        self.app.logs_through("the Player")  # the board's lines reach the Logs page meanwhile
-        self.refresh()
-        error = None
-        run = self.run
-        self.heard = False  # any state: the robot was reached
-        try:
-            async for event in run.events():
-                if event["event"] == "state":
-                    self.heard = True
-                    self._state(event)
-                elif event["event"] == "log":
-                    self.app.hear(event)
-                    continue  # nothing changed here
-                elif event["event"] == "error":
-                    error = event
-                if not self.app.gone():
-                    self.refresh()
-        finally:
-            self.run = None
-            self._ended.set()
-            if not self.app.gone():  # the window may have closed under us
-                self.app.logs_through(None)
-                self.app.release()
-        if self.app.gone():
-            return
-        self.playing = False
-        self.play.icon = ft.Icons.PLAY_ARROW_ROUNDED
-        self.source.content.value = "Not showing"
-        self.where.value = ""
-        self._enable()
-        if run.ok and self.taken_over:
-            # only an update takes the port from the mirror (the logs go live through it)
-            self._show_nothing("Paused during the update", "The music comes back here when Bernard is up to date.")
-        elif run.ok:
-            self._show_nothing("Nothing playing yet", "Bernard is not showing this computer's music. "
-                                                      "Press Show on Bernard to start again.")
-            self.app.rest()
-        elif self.heard:
-            self._show_nothing("Bernard stopped listening", "The connection ended. Check the cable, "
-                                                            "then press Show on Bernard.")
-            self.app.show_error("Bernard stopped listening", error, run.stderr)
-        else:
-            self._show_nothing("Bernard did not answer", "Check that the robot is plugged in and the "
-                                                         "USB port is right, then press Show on Bernard.")
-            self.app.show_error("Bernard did not answer", error, run.stderr)
-        self.refresh()
-
-    async def stop_and_wait(self):
-        """Another page takes the port (an update, the logs): stop, and return once stopped."""
-        if not self.run:
-            return
-        ended = self._ended
-        self.taken_over = True
-        await self.disconnect()
-        try:
-            await asyncio.wait_for(ended.wait(), 5)
-        except asyncio.TimeoutError:
-            if self.run:
-                self.run.cancel()
-            await ended.wait()
-
-    async def disconnect(self):
-        if not self.run:
-            return
-        if not self.quit_sent:  # ask the command to stop; click again to force it
-            self.quit_sent = True
-            theme.set_label(self.mirror, "Stopping...", ft.Icons.HOURGLASS_TOP)
-            self.refresh()
-            await self.run.send("quit")
-        else:
-            self.run.cancel()
-
     # ---- controls (the same as the robot's buttons)
 
     async def send(self, command):
-        if self.run:
-            await self.run.send(command)
-            if command in ("next", "prev"):
-                self.app.react(command)
+        await self.app.connection.send(command)
+        if command in ("next", "prev") and self.state == ON:
+            self.app.react(command)
 
     async def toggle(self):
         await self.send("playpause")
@@ -262,15 +164,16 @@ class PlayerPage(ft.Column):
         self.dragging = False
         await self.send(f"vol {int(self.volume.value)}")
 
-    # ---- what the command says
+    # ---- what the robot says
 
-    def _state(self, event):
+    def robot_state(self, event):
         if event["name"] == "music":
             self._music(event)
         elif event["name"] == "card":
             self.card_state.visible = True
             self.card_state.controls[1].value = ("The bonus board has its SD card" if event["inserted"]
                                                  else "The bonus board has no SD card")
+        self.refresh()
 
     def _music(self, event):
         status = event.get("status", "none")
@@ -279,9 +182,9 @@ class PlayerPage(ft.Column):
         self.play.icon = ft.Icons.PAUSE_ROUNDED if self.playing else ft.Icons.PLAY_ARROW_ROUNDED
         if not event.get("title") and status in ("none", "stopped"):
             self.source.content.value = "Waiting for music"
-            self._show_nothing("Nothing playing yet", "Start some music on this computer: Spotify, a "
-                                                      "browser, any player. Bernard follows the last one started.")
-            self.app.activity("Showing nothing yet.", "idle")
+            self._show_nothing("Nothing playing yet", "Start some music on this computer: Spotify, a browser, "
+                                                      "any player. Bernard follows the last one started.")
+            self.app.activity(f"Connected on {self.app.port}.", "idle")
             return
         self.source.content.value = f"{player or 'Player'} · {'playing' if self.playing else 'paused'}"
         self.title.value = event.get("title") or "Untitled"
