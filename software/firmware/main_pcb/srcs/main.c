@@ -118,7 +118,7 @@ int main() {
             media_previous();
         }
 
-        if (is_button_short_pressed(BUTTON_ID_HEAD))
+        if (is_button_is_down_once(BUTTON_ID_HEAD))
         {
             reactive_emotion(EVENT_BUTTON_HEAD);
             uart_printstr("TAP\r\n");
