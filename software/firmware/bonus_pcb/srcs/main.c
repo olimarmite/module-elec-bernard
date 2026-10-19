@@ -4,6 +4,7 @@
 #include "i2c.h"
 #include "i2s.h"
 #include "link.h"
+#include "sd.h"
 #include "speaker.h"
 #include "speaker_eq.h"
 #include "tas5805m.h"
@@ -113,6 +114,30 @@ static void tas_report(void)
  *     0x03, sees its input as zero) although data comes in. The previous
  *     firmware did it without knowing, by moving LRCLK during its calibration
  *     (without it, it was muted too). 3 cold boots out of 3 with sound. */
+// SD card test: type, size, block 0 (0x55 0xAA at its end: MBR or boot sector)
+static void sd_report(void)
+{
+    static uint8_t block[SD_BLOCK_SIZE];
+    uint8_t csd[16];
+    sd_error_t error = sd_init();
+
+    log_value("SD init (0 = ok) ", error);
+    if (error != SD_OK)
+    {
+        return;
+    }
+    log_value("SD type (3 = SDHC) ", sd_type());
+    if (sd_read_csd(csd) == SD_OK)
+    {
+        uint32_t mb = sd_capacity_mb(csd);
+        log_value("SD size (x256 MB) ", mb >> 8 > 255 ? 255 : mb >> 8);
+    }
+    error = sd_read_block(0, block);
+    log_value("SD read block 0 (0 = ok) ", error);
+    block[8] = 0;
+    log_wait((char *)block); // raw card from tools/sdcard.py: "BRNRDSD1"
+}
+
 // Speaker EQ (high-pass, Linkwitz, low-pass) into BQ1..BQ3, from flash
 static i2c_error_t tas_write_eq(void)
 {
@@ -186,6 +211,7 @@ int main(void)
             toneOn = 1; // 1 s of tone, report in its middle, 1 s of silence
             wait_ms(500);
             tas_report();
+            sd_report();
             wait_ms(500);
             toneOn = 0;
             if (!tas5805m_probe())

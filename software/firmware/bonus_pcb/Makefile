@@ -36,7 +36,9 @@ LIB_SRCS=drivers/uart.c
 LIB_SRCS+=drivers/time.c
 LIB_SRCS+=drivers/i2c.c
 LIB_SRCS+=drivers/i2s.c
+LIB_SRCS+=drivers/spi.c
 LIB_SRCS+=devices/tas5805m.c
+LIB_SRCS+=devices/sd.c
 
 
 ARTIFACTS_DIR=$(BUILD_DIR)artifacts/
