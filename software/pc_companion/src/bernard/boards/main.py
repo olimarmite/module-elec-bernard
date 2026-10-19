@@ -76,6 +76,8 @@ MEDIA_STATUS = {"none": 0, "playing": 1, "stopped": 2}
 # while it is the active source: the same api_media_update_t, frame 'l'
 LOCAL_STATUS = {0: "none", 1: "playing", 2: "paused"}
 ROBOT_STALE = 3.0  # s without an 'l' frame: the robot shows another source again
+# PC -> main: the robot's SD card player, whatever source the robot shows (server_command_type_t)
+ROBOT_CONTROLS = {"playpause": b"P", "next": b"N", "prev": b"B"}
 
 # Client command type -> payload size (see client_command_type_t)
 CLIENT_COMMANDS = {
@@ -554,6 +556,15 @@ class Device:
         elif previous is None or (previous["status"], previous["title"]) != (state["status"], state["title"]):
             console.info(f"Bernard's SD card: {state['status']} {state['artist']} - {state['title']}")
 
+    def robot_control(self, action):
+        """The robot's SD card player: playpause | next | prev (the main board decides play or
+        pause from the bonus board's state)."""
+        self.write(ROBOT_CONTROLS[action], quiet=True)
+
+    def robot_playing(self):
+        state = self.robot_state
+        return bool(state) and state["status"] == "playing" and time.monotonic() - self.robot_time <= ROBOT_STALE
+
     def robot_stale_check(self):
         """No 'l' frame for a while: the main board shows another source (the PC)."""
         state = self.robot_state
@@ -990,11 +1001,12 @@ class MediaKeys:
 
 
 def mpris_sync(device, player_filter, interval, drift, resync, volume_interval=0.1, volume_tolerance=0.01,
-               position_every=1.0, pause_for_robot=False):
+               position_every=1.0, one_at_a_time=False):
     """Mirror the active MPRIS player on the board and relay the board's
-    media buttons to it. pause_for_robot: when the robot starts playing its SD
-    card, pause the PC's player (off by default: a video and the robot's music
-    may well play together)."""
+    media buttons to it. one_at_a_time: the one that starts pauses the other
+    (the robot's SD card starts: the PC's player pauses; the PC's player
+    starts: the SD card pauses). Off by default: a video on the PC and the
+    robot's music may well play together."""
     mpris = Mpris(player_filter)
     throttle = VolumeThrottle(volume_interval, volume_tolerance)
     frames = queue.Queue()
@@ -1005,6 +1017,7 @@ def mpris_sync(device, player_filter, interval, drift, resync, volume_interval=0
     player = None
     props = None
     robot_seq, robot_playing = device.robot_seq, False
+    pc_playing = None  # unknown until the first poll: nothing paused for what played before
     next_poll = 0.0
     console.info("syncing MPRIS"
                  + (f" players matching {player_filter!r}" if player_filter else "")
@@ -1018,26 +1031,31 @@ def mpris_sync(device, player_filter, interval, drift, resync, volume_interval=0
                 if not words or words[0] == "quit":
                     break
                 commands = {"playpause": "PAUSE", "next": "NEXT", "prev": "PREVIOUS"}
-                if words[0] == "pause-for-robot" and len(words) == 2 and words[1] in ("on", "off"):
-                    pause_for_robot = words[1] == "on"
-                    console.info(f"pause the PC when the robot plays its SD card: {words[1]}")
+                if words[0] == "one-at-a-time" and len(words) == 2 and words[1] in ("on", "off"):
+                    one_at_a_time = words[1] == "on"
+                    console.info(f"one plays at a time (the robot's SD card or the PC): {words[1]}")
+                elif words[0] == "sd" and len(words) == 2 and words[1] in ROBOT_CONTROLS:
+                    try:
+                        device.robot_control(words[1])
+                    except CliError as error:
+                        console.error(f"SD card {words[1]} failed: {error}")
                 elif words[0] in commands:
                     relay_frame(mpris, player, commands[words[0]], b"")
                     next_poll = 0.0
                 elif len(words) == 2 and words[0] == "vol" and words[1].isdigit() and int(words[1]) <= 255:
                     relay_frame(mpris, player, "VOLUME", bytes([int(words[1])]))
                 elif json_events is None:
-                    console.error("unknown command (playpause | next | prev | vol N | pause-for-robot on|off | quit)")
+                    console.error("unknown command (playpause | next | prev | vol N | sd playpause|next|prev | one-at-a-time on|off | quit)")
                 else:
                     json_events.error(f"unknown command: {' '.join(words)}",
-                                      "playpause | next | prev | vol N | pause-for-robot on|off | quit")
+                                      "playpause | next | prev | vol N | sd playpause|next|prev | one-at-a-time on|off | quit")
 
-            # The robot's own music: optionally pause the PC when it starts
+            # The robot's own music: optionally, the SD card starting pauses the PC
             robot = device.robot_stale_check()
             if device.robot_seq != robot_seq:
                 robot_seq = device.robot_seq
                 now_playing = bool(robot) and robot["status"] == "playing"
-                if (now_playing and not robot_playing and pause_for_robot and player and props
+                if (now_playing and not robot_playing and one_at_a_time and player and props
                         and props.get("PlaybackStatus") == "Playing"):
                     console.info(f"the robot plays its SD card: pausing {player_name(player)}")
                     try:
@@ -1075,6 +1093,15 @@ def mpris_sync(device, player_filter, interval, drift, resync, volume_interval=0
             console.debug("polling MPRIS players")
             previous_player = player
             player, props = mpris.snapshot()
+            # Optionally, the PC's player starting pauses the robot's SD card
+            now_pc = bool(props) and props.get("PlaybackStatus") == "Playing"
+            if now_pc and pc_playing is False and one_at_a_time and device.robot_playing():
+                console.info(f"{player_name(player)} plays: pausing the robot's SD card")
+                try:
+                    device.robot_control("playpause")  # the board pauses: it knows the SD card plays
+                except CliError as error:
+                    console.error(f"SD card pause failed: {error}")
+            pc_playing = now_pc
             if player != previous_player:
                 console.info(f"now following {player_name(player)}" if player else "no MPRIS player")
             media = media_from_props(props) if props else {
@@ -1613,9 +1640,9 @@ def _main(argv=None):
     mpris.add_argument("--position-every", type=float, default=1.0,
                        help="while playing, resend every N seconds so the board's position advances "
                             "(0 = off, default: 1; checked at each --interval poll)")
-    mpris.add_argument("--pause-for-robot", action="store_true",
-                       help="pause the PC's player when the robot starts playing its SD card "
-                            "(stdin: pause-for-robot on|off)")
+    mpris.add_argument("--one-at-a-time", action="store_true",
+                       help="the one that starts pauses the other: the robot's SD card or the PC's player "
+                            "(stdin: one-at-a-time on|off)")
     mpris.add_argument("--resync", type=float, default=0,
                        help="also resend every N seconds while nothing changes (default: off)")
     players = sub.add_parser("players", parents=[common], help="list running MPRIS players (no board needed)")
@@ -1690,7 +1717,7 @@ def _main(argv=None):
         elif args.command == "mpris":
             mpris_sync(device, args.player, args.interval, args.drift, args.resync,
                        args.volume_interval, args.volume_tolerance / 100, args.position_every,
-                       args.pause_for_robot)
+                       args.one_at_a_time)
             return 0 if device.connected else 1
         else:
             keys = MediaKeys(device, getattr(args, "player", None), args.volume_interval,

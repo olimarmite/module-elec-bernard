@@ -30,7 +30,7 @@ class FakeApp:
         self.states = []
         self.sent = []
         self.connection = SimpleNamespace(paused=False, state=OFF, send=self._send)
-        self.pause_for_robot = False
+        self.one_at_a_time = False
         self.status_line = ""
 
     async def _send(self, command):
@@ -66,9 +66,9 @@ class FakeApp:
         self.moods.append(mood)
         self.status_line = text
 
-    def set_pause_for_robot(self, on):
-        self.pause_for_robot = on
-        self.sent.append(f"pause-for-robot {'on' if on else 'off'}")
+    def set_one_at_a_time(self, on):
+        self.one_at_a_time = on
+        self.sent.append(f"one-at-a-time {'on' if on else 'off'}")
 
     def react(self, reaction):
         self.moods.append(reaction)
@@ -231,10 +231,22 @@ def test_player_shows_the_robots_own_music():
     assert not page.robot.visible  # the robot shows another source again
 
 
-def test_the_pause_for_robot_switch_goes_to_the_connection():
+def test_the_one_at_a_time_switch_goes_to_the_connection():
     app = FakeApp()
     page = PlayerPage(app)
     assert page.pause_switch.value is False  # off by default: a video and the SD card may play together
     page.pause_switch.value = True
     page.pause_switch.on_change(None)
-    assert app.pause_for_robot is True and app.sent[-1] == "pause-for-robot on"
+    assert app.one_at_a_time is True and app.sent[-1] == "one-at-a-time on"
+
+
+def test_the_sd_card_buttons_drive_the_robot():
+    app = FakeApp()
+    page = PlayerPage(app)
+    page.connection_changed(ON)
+    page.robot_state({"name": "robot", "source": "sd", "status": "paused", "title": "Clair de lune",
+                      "artist": "Debussy", "position": 10, "duration": 302})
+    assert page.robot_play.tooltip == "Play the SD card"
+    asyncio.run(page.send_sd("playpause"))
+    asyncio.run(page.send_sd("next"))
+    assert app.sent[-2:] == ["sd playpause", "sd next"] and app.moods[-1] == "next"

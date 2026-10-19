@@ -83,6 +83,8 @@ class PlayerPage(ft.Column):
         self.robot_artist = theme.muted("", size=15, max_lines=1, overflow=ft.TextOverflow.ELLIPSIS)
         self.robot_bar = ft.ProgressBar(value=0, bar_height=4, border_radius=2, year_2023=True)
         self.robot_time = theme.mono("", size=12)
+        # its own buttons: the PC drives the SD card player, whatever the robot shows ('P' 'N' 'B')
+        self.robot_play = self._sd_button(ft.Icons.PAUSE_ROUNDED, "Pause the SD card", "playpause", 30)
         self.robot = theme.card(ft.Row([
             ft.Container(ft.Icon(ft.Icons.SD_CARD_ROUNDED, color=ft.Colors.ON_PRIMARY_CONTAINER, size=26),
                          bgcolor=ft.Colors.PRIMARY_CONTAINER, border_radius=28, width=56, height=56,
@@ -90,12 +92,16 @@ class PlayerPage(ft.Column):
             ft.Column([ft.Row([self.robot_tag]), self.robot_title, self.robot_artist,
                        ft.Row([ft.Container(self.robot_bar, expand=True), self.robot_time], spacing=theme.S3)],
                       spacing=theme.S1, expand=True),
+            ft.Row([self._sd_button(ft.Icons.SKIP_PREVIOUS_ROUNDED, "Previous song on the SD card", "prev"),
+                    self.robot_play,
+                    self._sd_button(ft.Icons.SKIP_NEXT_ROUNDED, "Next song on the SD card", "next")],
+                   spacing=0),
         ], spacing=theme.S6, vertical_alignment=ft.CrossAxisAlignment.CENTER), padding=theme.S6, visible=False)
 
         # the PC side of the arbitration: off by default, a video and the robot's music may play together
         self.pause_switch = ft.Switch(
-            label="Pause this computer's music when Bernard starts its SD card",
-            value=app.pause_for_robot, on_change=lambda e: self.app.set_pause_for_robot(self.pause_switch.value),
+            label="One at a time: starting this computer's music or the SD card pauses the other",
+            value=app.one_at_a_time, on_change=lambda e: self.app.set_one_at_a_time(self.pause_switch.value),
             label_text_style=ft.TextStyle(font_family=theme.BODY, size=14, color=ft.Colors.ON_SURFACE_VARIANT))
 
         details = ft.Column([
@@ -120,6 +126,15 @@ class PlayerPage(ft.Column):
                    vertical_alignment=ft.CrossAxisAlignment.CENTER, wrap=True),
         ]
         self.connection_changed("off")
+
+    def _sd_button(self, icon, tooltip, action, size=26):
+        return ft.IconButton(icon, icon_size=size, tooltip=tooltip, icon_color=ft.Colors.ON_SURFACE,
+                             on_click=lambda e: self.app.page.run_task(self.send_sd, action))
+
+    async def send_sd(self, action):
+        await self.app.connection.send(f"sd {action}")
+        if action in ("next", "prev"):
+            self.app.react(action)
 
     def _transport(self, icon, tooltip, command):
         return ft.IconButton(icon, icon_size=34, tooltip=tooltip, icon_color=ft.Colors.ON_SURFACE,
@@ -245,6 +260,8 @@ class PlayerPage(ft.Column):
         self.robot.visible = status != "none"
         if self.robot.visible:
             self.robot_tag.content.value = f"Bernard's SD card · {'playing' if self.robot_playing else 'paused'}"
+            self.robot_play.icon = ft.Icons.PAUSE_ROUNDED if self.robot_playing else ft.Icons.PLAY_ARROW_ROUNDED
+            self.robot_play.tooltip = "Pause the SD card" if self.robot_playing else "Play the SD card"
             self.robot_title.value = event.get("title") or "Untitled"
             self.robot_artist.value = event.get("artist") or ""
             duration = event.get("duration") or 0

@@ -74,3 +74,24 @@ def test_robot_local_state_frame_keeps_the_link_in_step():
         device.close()
         os.close(master)
         os.close(slave)
+
+
+def test_robot_controls_reach_the_board():
+    """sd playpause | next | prev: one byte each, 'P' 'N' 'B' (server_command_type_t)."""
+    import os
+    import time
+
+    from bernard.boards import main as board
+
+    master, slave = os.openpty()
+    device = board.Device(os.ttyname(slave), 250000, 0.0)
+    try:
+        device.ack_mode = False  # no board to ACK here
+        for action in ("playpause", "next", "prev"):
+            device.robot_control(action)
+        time.sleep(0.05)
+        assert os.read(master, 16) == b"PNB"
+    finally:
+        device.close()
+        os.close(master)
+        os.close(slave)
