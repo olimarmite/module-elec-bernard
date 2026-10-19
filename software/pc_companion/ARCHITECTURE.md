@@ -19,6 +19,69 @@ Command line first; a desktop UI (Material design) later, on the same core.
 - **Dev tools stay out of the app** (`firmware/bonus_pcb/tools/gen_eq.py`,
   probes, ...): they are for firmware work, not for users.
 
+## UI contract (rules for the desktop UI)
+
+The UI (Flet, `src/bernard/ui/`, design rules in [UI_DESIGN.md](UI_DESIGN.md))
+is a **front-end only**. It drives the same commands a user types.
+
+1. **No business logic in the UI.** Serial ports, protocols, D-Bus / MPRIS,
+   avrdude, disk writes, network: all in the package, behind a CLI command.
+   If the UI needs something new, add it to a command first, test it in
+   the terminal, then call it from the UI.
+2. **The UI runs commands as subprocesses**: `bernard --json <command> ...`
+   (`sys.executable -m bernard --json ...`). A crash or a hang of a command
+   never takes the UI down, and a command that needs root (burning the SD
+   card) runs through `pkexec` without the UI being root.
+3. **`--json`: one JSON object per line on stdout**, nothing else on stdout
+   (tool output such as make / avrdude goes to stderr). Defined in
+   `src/bernard/events.py`:
+
+   | Event | Fields | Example |
+   |---|---|---|
+   | `state` | `name`, then free fields | `{"event": "state", "name": "music", "status": "playing", "title": "...", "position": 42, "duration": 200}` |
+   | `progress` | `progress` (0..100), `step`, optional `eta` (s) | `{"event": "progress", "progress": 42, "step": "converting 03_cascade.flac", "eta": 12}` |
+   | `log` | `level` (`info`, `warn`, `debug`), `text` | `{"event": "log", "level": "info", "text": "bonus boot", "source": "bonus"}` |
+   | `error` | `text`, optional `hint` | `{"event": "error", "text": "/dev/ttyUSB0 not found", "hint": "is the main board plugged in?"}` |
+   | `done` | `ok` | `{"event": "done", "ok": true}`: always the last line; the exit code agrees (0 / 1) |
+
+   New fields may be added to an event; existing ones are never renamed.
+   Long-running commands (consoles, monitors) read their commands as text
+   lines on stdin (`play`, `vol 120`, `quit`), the same in both modes.
+4. **Without `--json`, commands stay readable in a terminal**: every
+   command works alone in the CLI. Commands report through
+   `events.Emitter`, never `print()`, so both modes come for free.
+5. **The UI never blocks**: no synchronous subprocess, serial or file call
+   in the UI thread. Use `asyncio.create_subprocess_exec` and read stdout
+   line by line in a task; update the page from the events.
+6. **One command at a time per serial port**: the UI greys out what would
+   open a port already in use (flashing and the console both need the
+   main board's port).
+
+`--json` state today: `console bonus` and `flash` done; `main` and `sd`
+(moved as is) still print text: give them an Emitter before using them
+from the UI.
+
+## Testing
+
+```sh
+uv run pytest -q        # all automatic tests, < 1 s, no board needed
+```
+
+- Run it after **every** change, before anything else: it is the fast loop.
+  Keep it under a few seconds: no sleep, no network, no board in `tests/`.
+- What to test without hardware: protocol encoding / parsing (bytes in,
+  frames out), the events (`--json` lines, exit codes), file formats (SD
+  image: `bernard sd build` then `inspect` on a temp file), CLI argument
+  errors. Run the CLI as a subprocess (`sys.executable -m bernard --json`)
+  and check the JSON lines: that is exactly what the UI will see.
+- A new command or protocol change comes with its test.
+- The UI: test its runner (feed it a fake command printing JSON lines) and
+  keep pages thin; check the pages by hand.
+- Hardware checks stay manual and short (the user plugs the boards):
+  `bernard flash main`, `bernard flash bonus --keep-flasher`,
+  `bernard console bonus` (expect `bonus boot`, `SD card inserted`, a music
+  state), then `bernard flash main` to put the main firmware back.
+
 ## Layout
 
 ```
@@ -26,17 +89,19 @@ src/bernard/
   serial_port.py        open a port, at any rate (250000 needs a workaround on Linux)
   protocol/
     bonus_link.py       main <-> bonus frames (firmware/bonus_pcb/includes/bonus_link_protocol.h)
-    main_api.py         PC <-> main UART API                      (todo, from media_api.py)
+    main_api.py         PC <-> main UART API                      (todo, split out of boards/main.py)
   boards/
     bonus.py            the bonus through the flasher: boot logs, commands
-    main.py             the main board: ping, media, events, logs  (todo, from media_api.py)
+    main.py             the main board: shell, ping, media, monitor, mpris, radar (moved as is, to split)
     flasher.py          flash the main and the bonus (avrdude)
   features/
-    sdcard.py           prepare and burn the raw SD card            (todo, from bonus_pcb/tools/sdcard.py)
-    media_sync.py       mirror the PC player (MPRIS) on the robot   (todo, from media_api.py)
+    sdcard.py           prepare and burn the raw SD card
+    media_sync.py       mirror the PC player (MPRIS) on the robot   (todo, split out of boards/main.py)
     logs.py             record / replay                             (todo)
-  cli.py                `bernard <command>`
-  ui/                   later: the desktop app
+  events.py             Emitter: human lines or JSON events (the UI contract)
+  cli.py                `bernard [--json] <command>`
+  ui/                   todo: the desktop app (Flet), only a front-end
+tests/                  pytest, no hardware
 ```
 
 ## Migration
@@ -46,9 +111,8 @@ The old scripts keep working until their part is moved, one at a time:
 | Old script | Goes to | State |
 |---|---|---|
 | `firmware/bonus_pcb` boot logs through the flasher (picocom) | `boards/bonus.py`, `bernard console bonus` | done |
-| `media_api.py` (protocol, device) | `protocol/main_api.py`, `boards/main.py` | todo |
-| `media_api.py` (mpris, radar) | `features/media_sync.py`, a dev tool for the radar | todo |
+| `media_api.py` | `boards/main.py`, `bernard main` | moved as is; still to split: `protocol/main_api.py`, `features/media_sync.py`, the radar as a dev tool |
 | `firmware/tool/flasher/flash_bonus.py`, `scripts/flash_bonus.sh` | `boards/flasher.py`, `bernard flash` | done |
-| `firmware/bonus_pcb/tools/sdcard.py` | `features/sdcard.py`, `bernard sd` | todo |
+| `firmware/bonus_pcb/tools/sdcard.py` | `features/sdcard.py`, `bernard sd` | done |
 
 Each move: the code in the package, a CLI command, the old script removed.

@@ -35,7 +35,14 @@ uv run bernard console bonus [--positions]
 uv run bernard flash main                    # after: the main firmware back
 ```
 
-## Not moved yet
+### `bernard main ...`
 
-`media_api.py` (main board API, MPRIS mirror, radar) still runs on its own:
-`uv run media_api.py --help`.
+The main board through its UART API: interactive shell (default), `ping`,
+`media`, `monitor`, `mpris` (mirror the PC's player: Spotify, Firefox...),
+`players`, `radar` (live view of the mmWave radar). `bernard main --help`.
+
+### `bernard sd ...`
+
+Prepare and burn the bonus board's SD card (raw format): interactive with a
+music folder (`bernard sd ~/Music`), or `build`, `inspect`, `devices`,
+`tags`. Needs `ffmpeg`. Burning erases the card. `bernard sd --help`.

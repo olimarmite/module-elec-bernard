@@ -28,7 +28,7 @@ Protocol details: [`software/docs/API.md`](../../docs/API.md).
 | TAS5805M | `lib/srcs/devices/tas5805m.c` | amp: power, init, registers, EQ biquads |
 | SD | `lib/srcs/devices/sd.c` | card in SPI mode: init, block read, continuous read |
 | Link | `srcs/services/link/link.c` | bonus link: frame parser, one frame sent at a time, ACK |
-| Playlist | `srcs/services/player/playlist.c` | directory of the raw card written by `tools/sdcard.py` |
+| Playlist | `srcs/services/player/playlist.c` | directory of the raw card written by `bernard sd` (software/pc_companion) |
 | Player | `srcs/services/player/player.c` | tracks streamed from the card into the I2S ring |
 | Media | `srcs/services/media/media.c` | the main board's commands, music state, card events, volume |
 | Main | `srcs/main.c` | boot, amp start-up, the loop |
