@@ -47,9 +47,9 @@ class App:
         page.on_keyboard_event = self.key
 
         self.connection = Connection(self)
-        # pause this PC's player when the robot starts its SD card: off by default (a video
-        # and the robot's music may well play together)
-        self.pause_for_robot = False
+        # the one that starts pauses the other (the robot's SD card or this PC's player): off
+        # by default, a video and the robot's music may well play together
+        self.one_at_a_time = False
         self.eyes = Eyes(dot=7, gap=3)
         self.connect_button = theme.primary_button("Connect to Bernard", ft.Icons.CABLE_ROUNDED,
                                                    self._connect_clicked, width=212)
@@ -235,9 +235,9 @@ class App:
         button.style.color = {ft.ControlState.DEFAULT: ft.Colors.ON_SURFACE if on else ft.Colors.ON_PRIMARY,
                               ft.ControlState.DISABLED: ft.Colors.ON_SURFACE_VARIANT}
 
-    def set_pause_for_robot(self, on):
-        self.pause_for_robot = on
-        self.page.run_task(self.connection.send, f"pause-for-robot {'on' if on else 'off'}")
+    def set_one_at_a_time(self, on):
+        self.one_at_a_time = on
+        self.page.run_task(self.connection.send, f"one-at-a-time {'on' if on else 'off'}")
 
     def on_robot_state(self, event):
         """A state from the robot (the PC's music, its own SD card music, the card): to the Player."""

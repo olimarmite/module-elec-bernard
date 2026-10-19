@@ -54,6 +54,9 @@ A command is one character, sometimes followed by a payload.
 | `'p'` | ping | none | `PONG\n\r` |
 | `'e'` | echo mode | bytes, then `EOT` (0x04) | the bytes, back. The board stays in echo mode until reset. |
 | `'m'` | media update | `api_media_update_t`, exactly 133 bytes | `media Mode activated\n\r`, then the state is shown |
+| `'P'` | the robot's SD card: play / pause | none | the main board sends `PAUSE` to a playing bonus, `PLAY` otherwise, whatever source it shows |
+| `'N'` | the robot's SD card: next | none | `NEXT` to the bonus |
+| `'B'` | the robot's SD card: previous | none | `PREV` to the bonus |
 
 Once a command has started, its payload must come without a gap of more
 than **500 ms** (`PAYLOAD_TIMEOUT`), or the board drops it
@@ -197,9 +200,14 @@ bonus: MUSIC_STATE ──ACK──> main (bonus active) ──STX 'l' api_media_
 ```
 
 The PC shows it (`bernard main mpris --json`: a `robot` state; the desktop
-app's Player page). Whether the PC's player pauses when the robot starts
-its SD card is the PC's choice (`--pause-for-robot`, off by default: a video
-on the PC and the robot's music may well play together).
+app's Player page) and drives it (`'P'` `'N'` `'B'`: `sd playpause|next|prev`
+on the command's stdin, the SD card's buttons in the app).
+
+Whether one pauses the other is the PC's choice (`--one-at-a-time`, stdin
+`one-at-a-time on|off`, off by default: a video on the PC and the robot's
+music may well play together). On: the SD card starting pauses the PC's
+player (MPRIS `Pause`), the PC's player starting pauses the SD card (`'P'`,
+sent only while the robot says it plays).
 
 ### Bonus console text
 

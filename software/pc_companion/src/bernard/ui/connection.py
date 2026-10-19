@@ -33,7 +33,7 @@ class Connection:
         if not taken:
             return
         self.run = Run(["main", "--port", self.app.port, "mpris",
-                        *(["--pause-for-robot"] if self.app.pause_for_robot else [])])
+                        *(["--one-at-a-time"] if self.app.one_at_a_time else [])])
         self._ended.clear()
         self._quit_sent = self.heard = self.paused = False
         self._set(CONNECTING)
@@ -88,7 +88,7 @@ class Connection:
 
     async def send(self, command):
         """playpause | next | prev | vol N: the same as the robot's buttons;
-        pause-for-robot on|off: the setting, while connected."""
+        sd playpause|next|prev: the robot's SD card; one-at-a-time on|off: the setting."""
         if self.run and self.state == ON:
             await self.run.send(command)
 
