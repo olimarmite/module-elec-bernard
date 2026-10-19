@@ -127,8 +127,12 @@ def main():
     # these have their own options, passed as they are
     if sys.argv[1:2] == ["sd"]:
         return sd(sys.argv[2:])
+    if sys.argv[1:3] == ["--json", "sd"]:  # --json goes to sd's own parser
+        return sd(["--json", *sys.argv[3:]])
     if sys.argv[1:2] == ["main"]:
         return sys.exit(main_board(sys.argv[2:]))
+    if sys.argv[1:3] == ["--json", "main"]:  # --json goes to main's own parser
+        return sys.exit(main_board(["--json", *sys.argv[3:]]))
     args = parser.parse_args()
     emit = Emitter(args.json)
     ok = True

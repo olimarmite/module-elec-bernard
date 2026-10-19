@@ -8,7 +8,7 @@ Every command reports through an Emitter, never with print():
 The five event kinds, and their fields (any extra field is allowed):
   state     {"event": "state", "name": "...", ...}         a state changed (music, connection, card...)
   progress  {"event": "progress", "progress": 0..100, "step": "...", "eta": s}
-  log       {"event": "log", "level": "info|warn|debug", "text": "..."}
+  log       {"event": "log", "level": "info|warn|debug|error", "text": "..."}
   error     {"event": "error", "text": "...", "hint": "..."}   the command failed, it stops
   done      {"event": "done", "ok": true|false}                always the last line
 """
