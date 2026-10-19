@@ -110,9 +110,10 @@ _NOISE = re.compile(r"[\(\[][^\)\]]*(official|video|audio|lyrics?|clip|hd|hq|4k|
 
 def meta_from_filename(path):
     base = os.path.splitext(os.path.basename(path))[0]
+    # the track number first, while "_" still tells it apart: "01 - ", "07. ", "03_" (not "50 Cent")
+    base = re.sub(r"^\d{1,3}\s*[-._]\s*", "", base)
     base = _NOISE.sub(" ", base.replace("_", " "))
-    base = re.sub(r"\s+-\s+music video from .*$", "", base, flags=re.I)
-    base = re.sub(r"^\d{1,3}\s*[-.]\s*", "", base).strip()  # "01 - ", "07. "
+    base = re.sub(r"\s+-\s+music video from .*$", "", base, flags=re.I).strip()
     parts = [p.strip() for p in re.split(r"\s+[-–—]\s+", base) if p.strip()]
     if len(parts) >= 2:
         return {"artist": parts[0], "title": " - ".join(parts[1:]), "album": "", "source": "file name"}
@@ -375,6 +376,45 @@ def recognize(path, duration=None, current=None):
             return meta, msg
     meta, msg2 = shazam_lookup(path, duration, current)
     return meta, (f"AcoustID: {msg}; {msg2}" if msg and not meta else msg2)
+
+
+def enrich(path=None, meta=None, duration=None, mode="auto"):
+    """The best names for a song, without asking: what the TUI's l / f give, chained.
+
+      auto       complete tags (title and artist) are kept, MusicBrainz only fills a missing
+                 album; anything else (a file name, a missing artist): audio recognition
+                 (AcoustID when set up, then Shazam), then a MusicBrainz text search
+      recognize  audio recognition, then MusicBrainz (the UI's "look it up again")
+      text       MusicBrainz text search only
+
+    path None: a song already on the card, no audio to recognize (text only). Every service
+    error is a message, never an exception: the song keeps what it had.
+    Returns (meta, message); meta is clean_meta (ASCII, the card's field sizes)."""
+    if meta is None:
+        duration, tags = probe(path)
+        meta = initial_meta(path, tags)
+    meta = clean_meta(meta)
+    complete = meta.get("source") in ("tags", "edited", "card") and meta.get("title") and meta.get("artist")
+    if mode == "auto" and complete:
+        if meta.get("album"):
+            return meta, "kept the tags"
+        mode = "text"  # only the album is missing
+    messages = []
+    if mode in ("auto", "recognize") and path:
+        try:
+            found, message = recognize(path, duration, meta)
+        except Exception as error:  # network, the unofficial Shazam client changing...
+            found, message = None, f"recognition failed: {error}"
+        if found:
+            return found, message
+        messages.append(message)
+    try:
+        found = musicbrainz_lookup(meta, duration)
+    except Exception as error:
+        found, messages = None, messages + [f"MusicBrainz failed: {error}"]
+    if found:
+        return found, "ok"
+    return meta, "; ".join(messages) or "no match on MusicBrainz"
 
 
 def meta_line(meta):
@@ -1113,6 +1153,37 @@ def run_tui(folder):
         shutil.rmtree(plan["workdir"], ignore_errors=True)
 
 
+def plan_meta(entry):
+    """A plan entry's names ({"meta": {"title", "artist", "album", "source"}}), ready for the
+    card, or None when the plan gives none (the file's tags, or the card's names, stay)."""
+    meta = entry.get("meta") if isinstance(entry, dict) else None
+    if not isinstance(meta, dict) or not meta.get("title"):
+        return None
+    return clean_meta({name: str(meta.get(name) or "") for name, _ in FIELDS}
+                      | {"source": str(meta.get("source") or "edited")})
+
+
+def tags_events(args, emit):
+    """`bernard --json sd tags`: the names of each file (and with --auto, the best ones found
+    online), as one "tags" state per song. Without files: --title / --artist, a song already
+    on the card (MusicBrainz text search only)."""
+    songs = [(path, None) for path in args.files]
+    if not songs:
+        songs = [(None, {"title": args.title or "", "artist": args.artist or "", "album": args.album or "",
+                         "source": "card"})]
+    for path, meta in songs:
+        duration = args.duration
+        if path:
+            duration, tags = probe(path)
+            meta = initial_meta(path, tags)
+        mode = "recognize" if args.again else "auto"
+        meta, message = (enrich(path, meta, duration, mode) if args.auto else (clean_meta(meta), "from the file"))
+        emit.state("tags", f"{os.path.basename(path) if path else 'card'}: {meta_line(meta)} ({meta['source']})",
+                   path=path, title=meta["title"], artist=meta["artist"], album=meta["album"],
+                   source=meta["source"], duration=duration, message=message)
+    emit.done()
+
+
 def burn_files(args, emit):
     """`bernard sd burn`. With --plan: a JSON list, in the final order, of the tracks to keep
     ({"kind": "card", "lba": ...}, read back from the card's directory) and the files to add
@@ -1152,15 +1223,16 @@ def burn_files(args, emit):
             return False
         header, entries = card_directory(disk["path"])  # (None, []) on a card without a directory
         for entry in plan:
+            names = plan_meta(entry)  # the names the UI found or the user typed, if any
             if entry.get("kind") == "card":
                 kept = next((e for e in entries if e["lba"] == entry.get("lba")), None)
                 if kept is None:
                     emit.error("the card no longer has a track the plan keeps (read the card again)")
                     emit.done(False)
                     return False
-                items.append(dict(kind="card", entry=kept, meta=dict(kept["meta"])))
+                items.append(dict(kind="card", entry=kept, meta=names or dict(kept["meta"])))
             elif entry.get("kind") == "file":
-                items.append(dict(kind="file", path=entry["path"]))
+                items.append(dict(kind="file", path=entry["path"], **({"meta": names} if names else {})))
             else:
                 emit.error(f"bad plan entry: {entry}")
                 emit.done(False)
@@ -1178,7 +1250,7 @@ def burn_files(args, emit):
         for n, item in enumerate(new):
             dst = os.path.join(workdir, f"new_{n:03d}.wav")
             duration, tags = probe(item["path"])
-            item["meta"] = initial_meta(item["path"], tags)
+            item["meta"] = item.get("meta") or initial_meta(item["path"], tags)
             emit.log(f"{os.path.basename(item['path'])}: {meta_line(item['meta'])}")
             convert(item["path"], dst, not args.no_normalize,
                     lambda frac, n=n, total=len(new), src=item["path"], started=started: emit.progress(
@@ -1292,7 +1364,16 @@ def main(argv=None):
         t.add_argument("--musicbrainz", action="store_true", help="also search MusicBrainz")
         t.add_argument("--shazam", action="store_true", help="also recognize with Shazam (no key)")
         t.add_argument("--acoustid", action="store_true", help="also fingerprint (fpcalc + ACOUSTID_KEY)")
-        t.add_argument("files", nargs="+")
+        t.add_argument("--auto", action="store_true",
+                       help="the best names found, as the UI does: tags kept when complete, else audio "
+                            "recognition then MusicBrainz")
+        t.add_argument("--again", action="store_true",
+                       help="with --auto: ask the services even when the tags are complete")
+        t.add_argument("--title", help="without files: a song already on the card (with --artist, --duration)")
+        t.add_argument("--artist")
+        t.add_argument("--album")
+        t.add_argument("--duration", type=float, help="seconds: tells versions apart on MusicBrainz")
+        t.add_argument("files", nargs="*")
         burn = sub.add_parser("burn", help="put files on the card (sudo); keeps the card's tracks with --plan")
         burn.add_argument("--device", required=True, help="the disk to write, from `bernard sd devices`")
         burn.add_argument("--no-normalize", action="store_true")
@@ -1323,6 +1404,10 @@ def main(argv=None):
             if emit.json_mode:
                 sys.exit(0 if inspect_events(args.source, emit) else 1)
             print_directory(args.source)
+        elif args.cmd == "tags" and (emit.json_mode or not args.files):
+            if not args.files and not args.title:
+                ap.error("tags: files, or --title for a song already on the card")
+            tags_events(args, emit)
         elif args.cmd == "tags":
             for f in args.files:
                 duration, tags = probe(f)
@@ -1337,6 +1422,9 @@ def main(argv=None):
                 if args.acoustid:
                     found, msg = acoustid_lookup(f)
                     print(f"  {'AcoustID':>16}: {meta_line(found) + '  (' + found['source'] + ')' if found else msg}")
+                if args.auto:
+                    found, msg = enrich(f, meta, duration)
+                    print(f"  {'auto':>16}: {meta_line(found)}  ({found['source']}; {msg})")
         else:
             workdir = tempfile.mkdtemp(prefix="bonus_sd_")
             try:

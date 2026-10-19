@@ -82,7 +82,12 @@ ReorderableListView, dialogs) take the theme; style them with roles only.
   1. **Player**: a view of the connection: cover, title, artist, progress,
      transport, volume. The page that matters most: it opens first.
   2. **Music card**: the songs of the bonus board's card, reorder by the
-     handle, add, remove, write.
+     handle, add, remove, rename, write. The names are what Bernard's screen
+     shows: every new song is looked up at once (`sd tags --auto`, one at a
+     time in the background), each row says where its names come from and
+     flags those to check (a file name, an unsure Shazam, no artist), the
+     pencil changes them or looks them up again, and Write waits for the
+     lookups.
   3. **Update**: what to update, then the steps in the user's words, ticked
      as the command reports them.
   4. **Logs**: a view of the connection: the console of both boards, filter

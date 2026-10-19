@@ -63,7 +63,8 @@ is a **front-end only**. It drives the same commands a user types.
 `--json` state today: `console bonus`, `flash`, `ports`, `main monitor` / `mpris` and
 `sd devices` / `inspect` / `burn` done; the other `main` commands accept
 `--json` (done event, clean errors) but report nothing as events yet;
-`sd`'s other subcommands (`build`, `tags`) still print text.
+`sd build` still prints text; `sd tags` reports with `--json` (and `--auto`,
+the best names found: what the Music card page shows).
 
 ## Testing
 

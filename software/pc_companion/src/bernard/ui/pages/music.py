@@ -1,9 +1,14 @@
 """Music card page: the songs on the bonus board's SD card, and what to put on it.
 
 The TUI's flow: the card is found, its songs are read, you add / remove /
-reorder, then write. Everything goes through ONE `bernard --json sd session`
-process: sudo asks for the password once per session, when the card is first
-read — never while merely looking for one."""
+reorder / rename, then write. Everything on the card goes through ONE
+`bernard --json sd session` process: sudo asks for the password once per
+session, when the card is first read — never while merely looking for one.
+
+The names are what Bernard's screen shows: each new song is looked up at once
+(`bernard --json sd tags --auto`: its tags when complete, else Shazam /
+AcoustID, then MusicBrainz), one at a time in the background, and every name
+can be changed by hand. Each row says where its names come from."""
 import asyncio
 import json
 
@@ -14,6 +19,29 @@ from bernard.ui.eyes import dot_art
 from bernard.ui.runner import Run
 
 DISABLED = ft.Colors.with_opacity(0.3, ft.Colors.ON_SURFACE_VARIANT)
+LIMITS = {"title": 39, "artist": 35, "album": 31}  # the card's fields (sdcard.FIELDS, without the NUL)
+
+
+def source_label(source):
+    """Where a song's names come from, in the user's words; True when they deserve a look."""
+    source = source or ""
+    if source == "edited":
+        return "Typed by you", False
+    if source == "card":
+        return "On the card", False
+    if source.startswith("tags"):
+        return "From the file's tags", False
+    if source == "file name":
+        return "From the file name: check it", True
+    if source.startswith("Shazam?"):
+        return "Shazam, not sure: check it", True
+    if source.startswith("Shazam"):
+        return "Recognized by Shazam", False
+    if source.startswith("AcoustID"):
+        return "Recognized by AcoustID", False
+    if source.startswith("MusicBrainz"):
+        return "Found on MusicBrainz", False
+    return source or "No name yet", not source
 
 SD_CARD = [  # the empty state, in the eyes' LEDs
     "...######.",
@@ -35,7 +63,9 @@ class MusicPage(ft.Column):
         self.session = None  # the card session: one process, one sudo prompt
         self.busy = False    # a request is in flight
         self.ok = None
-        self.tracks = []  # the plan, in order: card songs and new files
+        self.tracks = []  # the plan, in order: card songs and new files, each with its names
+        self._lookups = []  # (song, again): the names to look up, one at a time
+        self._looking = False
         self.disks = []
         self.on_card = {}  # the last inspect: directory, count, used
         self._done = asyncio.Event()
@@ -45,6 +75,9 @@ class MusicPage(ft.Column):
         self.app.page.run_task(self._watch_cards)
 
         self.burn = theme.primary_button("Write to the card", ft.Icons.SAVE_ALT_ROUNDED, self.confirm)
+        self.burn_reason = theme.muted("", size=13)  # why Write is greyed out: a disabled button shows no tooltip
+        self.look_up_all = theme.quiet_button("Look up the names", ft.Icons.TRAVEL_EXPLORE_ROUNDED,
+                                              lambda e: self.look_up_everything())
         self.add_files = theme.secondary_button("Add songs", ft.Icons.ADD_ROUNDED,
                                                 lambda e: self.app.page.run_task(self.pick))
 
@@ -97,11 +130,13 @@ class MusicPage(ft.Column):
         self.controls = [
             ft.Row([theme.page_header("Music card", "The songs on the bonus board's SD card. "
                                                     "Put the card in this computer's reader."),
-                    self.burn],
+                    ft.Column([self.burn, self.burn_reason], spacing=theme.S1,
+                              horizontal_alignment=ft.CrossAxisAlignment.END)],
                    alignment=ft.MainAxisAlignment.SPACE_BETWEEN, vertical_alignment=ft.CrossAxisAlignment.START),
             self.card_bar,
             ft.Row([ft.Row([theme.heading("Songs"), self.count], spacing=theme.S3,
-                           vertical_alignment=ft.CrossAxisAlignment.CENTER), self.add_files],
+                           vertical_alignment=ft.CrossAxisAlignment.CENTER),
+                    ft.Row([self.look_up_all, self.add_files], spacing=theme.S2)],
                    alignment=ft.MainAxisAlignment.SPACE_BETWEEN),
             self.empty,
             self.list,
@@ -131,7 +166,96 @@ class MusicPage(ft.Column):
         for f in files or []:
             path = getattr(f, "path", None)
             if path and not any(t["kind"] == "file" and t["path"] == path for t in self.tracks):
-                self.tracks.append(dict(kind="file", path=path))
+                song = dict(kind="file", path=path, title="", artist="", album="", source="", message="")
+                self.tracks.append(song)
+                self._look_up(song)  # the names the screen will show, at once
+        self.rebuild()
+
+    # ---- the names
+
+    def _look_up(self, song, again=False):
+        """Queue a song's names: `again` asks the services even when its tags are complete."""
+        song["looking"] = True
+        self._lookups.append((song, again))
+        if not self._looking:
+            self._looking = True
+            self.app.page.run_task(self._lookup_loop)
+
+    def look_up_everything(self):
+        """The header's "Look up the names": every song not looked up yet (the card's songs by
+        their names and length, the new ones by their sound)."""
+        for song in self.tracks:
+            if not song.get("looking") and song.get("source") in ("card", "file name", "", None):
+                self._look_up(song, again=True)
+        self.rebuild()
+
+    async def _lookup_loop(self):
+        try:
+            while self._lookups:
+                song, again = self._lookups.pop(0)
+                if not any(song is t for t in self.tracks):
+                    continue  # taken out of the list meanwhile
+                if song["kind"] == "file":
+                    args = ["sd", "tags", "--auto", *(["--again"] if again else []), song["path"]]
+                else:
+                    args = ["sd", "tags", "--auto", "--title", song["title"], "--artist", song["artist"],
+                            "--album", song.get("album", ""), "--duration", str(song["duration_ms"] / 1000)]
+                found = None
+                async for event in Run(args).events():
+                    if event.get("event") == "state" and event.get("name") == "tags":
+                        found = event
+                song["looking"] = False
+                if found and (found["source"] != song.get("source") or found["title"] != song.get("title")
+                              or song["kind"] == "file"):
+                    for name in ("title", "artist", "album", "source"):
+                        song[name] = found.get(name, "")
+                song["message"] = (found or {}).get("message", "the lookup did not finish")
+                if self.app.gone():
+                    return
+                self.rebuild()
+        finally:
+            self._looking = False
+
+    def edit_names(self, index):
+        """The pencil: change a song's names by hand, or look them up again."""
+        song = self.tracks[index]
+        fields = {name: ft.TextField(label=name.capitalize(), value=song.get(name, ""), max_length=limit,
+                                     dense=True, border_radius=theme.R_ROW, width=460,
+                                     text_style=ft.TextStyle(font_family=theme.BODY, size=15))
+                  for name, limit in LIMITS.items()}
+        label, _ = source_label(song.get("source"))
+
+        def save(e):
+            self.app.page.pop_dialog()
+            self.set_names(index, {name: field.value or "" for name, field in fields.items()})
+
+        def again(e):
+            self.app.page.pop_dialog()
+            self._look_up(song, again=True)
+            self.rebuild()
+
+        self.app.page.show_dialog(ft.AlertDialog(
+            title=ft.Text("The names on Bernard's screen", font_family=theme.DISPLAY, size=24),
+            content=ft.Column([
+                theme.muted(f"{label}." + (f" {song['message'][:1].upper()}{song['message'][1:]}."
+                                           if song.get("message") else ""), size=13),
+                *fields.values(),
+                theme.muted("The screen shows plain letters: accents are dropped (é becomes e).", size=13),
+            ], tight=True, spacing=theme.S3, width=460),
+            actions=[theme.quiet_button("Look it up again", ft.Icons.TRAVEL_EXPLORE_ROUNDED, again),
+                     theme.quiet_button("Cancel", on_click=lambda e: self.app.page.pop_dialog()),
+                     theme.primary_button("Save", on_click=save)],
+            bgcolor=ft.Colors.SURFACE_CONTAINER, shape=ft.RoundedRectangleBorder(radius=theme.R_CARD)))
+
+    def set_names(self, index, names):
+        song = self.tracks[index]
+        title = (names.get("title") or "").strip()
+        if not title:
+            self.app.notify("A song needs a title")
+            return
+        for name in LIMITS:
+            song[name] = (names.get(name) or "").strip()[:LIMITS[name]]
+        song["source"], song["message"] = "edited", ""
         self.rebuild()
 
     def rebuild(self):
@@ -143,6 +267,7 @@ class MusicPage(ft.Column):
         added = sum(1 for t in self.tracks if t["kind"] == "file")
         self.count.value = (f"{len(self.tracks)} songs" + (f" · {theme.clock(seconds)} on the card" if seconds else "")
                             + (f" · {added} new" if added else "")) if self.tracks else ""
+        self.look_up_all.visible = bool(self.tracks)
         self._enable()
         self.refresh()
 
@@ -150,21 +275,37 @@ class MusicPage(ft.Column):
         """One song: the handle drags it, the bin takes it out of the list."""
         track = self.tracks[index]
         if track["kind"] == "card":
-            name, by = track["title"] or "Untitled", track["artist"]
             right = theme.mono(theme.clock(track["duration_ms"] // 1000))
         else:
-            name, by = track["path"].rsplit("/", 1)[-1], "To convert when writing"
             right = theme.tag("New", color=ft.Colors.ON_PRIMARY_CONTAINER, bgcolor=ft.Colors.PRIMARY_CONTAINER)
+        name = track.get("title") or track.get("path", "").rsplit("/", 1)[-1] or "Untitled"
+        if track.get("looking"):
+            by = ft.Row([ft.ProgressRing(width=12, height=12, stroke_width=2),
+                         theme.muted("Looking up the name...", size=13)], spacing=theme.S2)
+        else:
+            label, check = source_label(track.get("source"))
+            if not track.get("artist") and not check:  # the screen would show a title alone
+                label, check = f"{label}, no artist: check it", True
+            who = " · ".join(part for part in (track.get("artist"), track.get("album")) if part)
+            by = ft.Row([theme.muted(who or "No artist", size=13, max_lines=1, overflow=ft.TextOverflow.ELLIPSIS),
+                         ft.Row([ft.Icon(ft.Icons.ERROR_OUTLINE_ROUNDED, size=14, color=ft.Colors.SECONDARY)]
+                                if check else [], tight=True),
+                         ft.Text(label, font_family=theme.MEDIUM if check else theme.BODY, size=12,
+                                 color=ft.Colors.SECONDARY if check else ft.Colors.ON_SURFACE_VARIANT)],
+                        spacing=theme.S2)
         return ft.Container(
             ft.Row([
                 ft.ReorderableDragHandle(ft.Icon(ft.Icons.DRAG_INDICATOR_ROUNDED, color=ft.Colors.ON_SURFACE_VARIANT),
                                          mouse_cursor=ft.MouseCursor.GRAB),
                 theme.mono(f"{index + 1:>2}", size=13, width=24),
                 ft.Column([ft.Text(name, font_family=theme.SEMIBOLD, size=15, color=ft.Colors.ON_SURFACE,
-                                   max_lines=1, overflow=ft.TextOverflow.ELLIPSIS),
-                           theme.muted(by, size=13, max_lines=1, overflow=ft.TextOverflow.ELLIPSIS)],
-                          spacing=0, expand=True),
+                                   max_lines=1, overflow=ft.TextOverflow.ELLIPSIS), by],
+                          spacing=2, expand=True),
                 right,
+                ft.IconButton(ft.Icons.EDIT_OUTLINED, tooltip="Change the names", icon_size=18,
+                              icon_color=ft.Colors.ON_SURFACE_VARIANT, disabled_color=DISABLED,
+                              disabled=self.busy or bool(track.get("looking")),
+                              on_click=lambda e, i=index: self.edit_names(i)),
                 # the keyboard's way to reorder (the handle needs a mouse)
                 ft.IconButton(ft.Icons.ARROW_UPWARD_ROUNDED, tooltip="Move up", icon_size=18,
                               icon_color=ft.Colors.ON_SURFACE_VARIANT, disabled_color=DISABLED, disabled=self.busy or index == 0,
@@ -207,21 +348,38 @@ class MusicPage(ft.Column):
             self.empty_text.value = ("Add songs. The first write prepares the card: everything on it "
                                      "is replaced.")
 
+    def _names(self, song):
+        return {name: song.get(name, "") for name in ("title", "artist", "album", "source")}
+
     def _plan(self):
-        return [{"kind": "card", "lba": t["lba"]} if t["kind"] == "card" else {"kind": "file", "path": t["path"]}
-                for t in self.tracks]
+        """The burn plan: kept and new songs in order, with their names when they changed or were found."""
+        plan = []
+        for t in self.tracks:
+            if t["kind"] == "card":
+                entry = {"kind": "card", "lba": t["lba"]}
+                if (t["title"], t["artist"], t.get("album", "")) != self.on_card.get("names", {}).get(t["lba"]):
+                    entry["meta"] = self._names(t)  # renamed: only the directory changes on the card
+            else:
+                entry = {"kind": "file", "path": t["path"]}
+                if t.get("title"):
+                    entry["meta"] = self._names(t)
+            plan.append(entry)
+        return plan
 
     def changed(self):
         """The list differs from what the card holds: something to write."""
         return self._plan() != [{"kind": "card", "lba": lba} for lba in self.on_card.get("lbas", [])]
 
     def _enable(self):
-        reason = ("Writing the card" if self.busy and self.writing.visible
-                  else "Put the card in the reader first" if not self.disk.value
-                  else "Add songs first" if not self.tracks
-                  else "Nothing changed yet: add, remove or move songs" if not self.changed() else None)
+        looking = sum(1 for t in self.tracks if t.get("looking"))
+        reason = ("Writing the card." if self.busy and self.writing.visible
+                  else "Put the card in the reader first." if not self.disk.value
+                  else "Add songs first." if not self.tracks
+                  else f"Looking up {looking} song name{'s' * (looking != 1)}..." if looking
+                  else "Nothing changed yet: add, remove, move or rename songs." if not self.changed() else None)
         self.burn.disabled = bool(reason) or self.busy
-        self.burn.tooltip = reason or "Convert the new songs and write the list to the card"
+        self.burn.tooltip = "Convert the new songs and write the list to the card"
+        self.burn_reason.value = reason or ""  # said under the button
         self.add_files.disabled = self.busy and self.writing.visible
 
     # ---- the card session
@@ -351,9 +509,10 @@ class MusicPage(ft.Column):
             return
         self.on_card = dict(next((s for s in states if s["name"] == "card"), {}))
         self.tracks = [dict(kind="card", lba=s["lba"], title=s["title"], artist=s["artist"],
-                            duration_ms=s["duration_ms"])
+                            album=s.get("album", ""), source="card", message="", duration_ms=s["duration_ms"])
                        for s in states if s["name"] == "track"]
         self.on_card["lbas"] = [t["lba"] for t in self.tracks]  # as on the card: what changed() compares
+        self.on_card["names"] = {t["lba"]: (t["title"], t["artist"], t["album"]) for t in self.tracks}
         self._paint_card()
         self.status.value = ""
         self.rebuild()

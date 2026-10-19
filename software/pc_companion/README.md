@@ -61,6 +61,11 @@ music folder (`bernard sd ~/Music`), or `build`, `inspect`, `devices`,
 `tags`, and the non interactive `burn` (what the UI uses, `--json` events):
 `burn FILES --device DISK` replaces everything, `burn --device DISK --plan -`
 keeps the card's tracks (a JSON list on stdin, same flow as the TUI).
+The names are what the robot's screen shows: `bernard sd tags --auto FILES`
+finds the best ones as the UI does (the file's tags when complete, else
+Shazam / AcoustID, then MusicBrainz), and the burn plan carries the names
+found or typed (`{"kind": "file", "path": ..., "meta": {"title", "artist",
+"album"}}`, also on a song already on the card: only its name changes).
 Needs `ffmpeg`. Reading and burning the card asks for the administrator
 password when sudo has none cached (a dialog when started from the UI).
 Burning erases the card. `bernard sd --help`.

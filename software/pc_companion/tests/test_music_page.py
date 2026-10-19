@@ -99,7 +99,7 @@ def test_music_page_reads_a_card_and_reorders():
         assert [t["title"] for t in page.tracks] == ["A", "B"]
         assert page.count.value == "2 songs · 3:03 on the card"
         assert page.burn.disabled is True  # read, nothing changed: nothing to write
-        assert "Nothing changed" in page.burn.tooltip
+        assert page.burn_reason.value.startswith("Nothing changed")  # said under the button
         assert "busy" in page.app.moods  # the eyes think while the card is read
         # drag B above A (the list's reorder event): B first
         page._reorder(SimpleNamespace(old_index=1, new_index=0))
@@ -116,5 +116,74 @@ def test_music_page_reads_a_card_and_reorders():
                         {"kind": "file", "path": "/music/new.mp3"}]
         assert page.on_card.get("directory") is True
         assert page.card_info.value == "/dev/fake · 2 songs on it"
+
+    asyncio.run(go())
+
+
+FAKE_TAGS = """
+import json, sys
+print(json.dumps({"event": "state", "name": "tags", "path": sys.argv[-1], "title": "Pink Moon",
+                  "artist": "Nick Drake", "album": "Pink Moon", "source": "Shazam", "duration": 124,
+                  "message": "ok"}), flush=True)
+print(json.dumps({"event": "done", "ok": True}), flush=True)
+"""
+
+
+def test_a_new_song_is_looked_up_and_its_names_go_to_the_card(monkeypatch):
+    """The screen shows what is written: the names found (or typed) go in the burn plan."""
+    import sys
+    from bernard.ui.pages import music
+    from bernard.ui.runner import Run
+    calls = []
+
+    def fake_run(args):
+        calls.append(args)
+        return Run(args, program=[sys.executable, "-c", FAKE_TAGS, *args])
+
+    monkeypatch.setattr(music, "Run", fake_run)
+
+    async def go():
+        app, page = make_page()
+        page.disk.value = "/dev/fake"
+        page.on_card = {"directory": True, "count": 1, "lbas": [100], "names": {100: ("A", "X", "")}}
+        page.tracks = [dict(kind="card", lba=100, title="A", artist="X", album="", source="card", message="",
+                            duration_ms=61000)]
+        page._take([SimpleNamespace(path="/music/03_pink_moon.mp3")])
+        assert page.tracks[1]["looking"] and page.burn.disabled  # Write waits for the names
+        assert page.burn_reason.value == "Looking up 1 song name..."
+        for _ in range(100):
+            await asyncio.sleep(0.05)
+            if not page.tracks[1].get("looking"):
+                break
+        assert calls[0][:3] == ["sd", "tags", "--auto"] and calls[0][-1] == "/music/03_pink_moon.mp3"
+        song = page.tracks[1]
+        assert (song["title"], song["artist"], song["source"]) == ("Pink Moon", "Nick Drake", "Shazam")
+        assert page._plan() == [{"kind": "card", "lba": 100},
+                                {"kind": "file", "path": "/music/03_pink_moon.mp3",
+                                 "meta": {"title": "Pink Moon", "artist": "Nick Drake", "album": "Pink Moon",
+                                          "source": "Shazam"}}]
+        assert page.burn.disabled is False
+        for task in app.tasks:
+            task.cancel()
+
+    asyncio.run(go())
+
+
+def test_renaming_a_song_on_the_card_is_a_change():
+    async def go():
+        app, page = make_page()
+        page.disk.value = "/dev/fake"
+        page.on_card = {"directory": True, "count": 1, "lbas": [100], "names": {100: ("track01", "", "")}}
+        page.tracks = [dict(kind="card", lba=100, title="track01", artist="", album="", source="card", message="",
+                            duration_ms=61000)]
+        page.rebuild()
+        assert page.burn.disabled is True and not page.changed()
+        page.set_names(0, {"title": "Clair de lune", "artist": "Claude Debussy", "album": ""})
+        assert page.changed() and page.burn.disabled is False
+        assert page._plan()[0]["meta"]["source"] == "edited"
+        page.set_names(0, {"title": "  ", "artist": "x"})  # no title: refused, nothing changes
+        assert page.tracks[0]["title"] == "Clair de lune"
+        for task in app.tasks:
+            task.cancel()
 
     asyncio.run(go())
