@@ -1,16 +1,15 @@
 """Logs page: what both boards say, live, with filters, search and save.
 
-The lines come from `bernard --json main monitor` through the runner: the
-main board's own lines, and the bonus lines it forwards as BONUS:. The console
-is the robot's dark face color in both themes: this is where Bernard speaks."""
-import asyncio
+A view of the connection (connection.py): every line it hears, the main
+board's own and the bonus lines it forwards as BONUS:. The console is the
+robot's dark face color in both themes: this is where Bernard speaks."""
 import time
 from pathlib import Path
 
 import flet as ft
 
 from bernard.ui import theme
-from bernard.ui.runner import Run
+from bernard.ui.connection import ON
 
 MAX_LOGS = 2000
 SOURCES = {"main": "Main board", "bonus": "Bonus board"}
@@ -27,18 +26,13 @@ class LogsPage(ft.Column):
     def __init__(self, app):
         super().__init__(spacing=theme.S4, expand=True)
         self.app = app
-        self.run = None
-        self.quit_sent = False
         self.entries = []  # (time, source, level, text): everything heard
         self.shown = {**{s: True for s in SOURCES}, **{lvl: True for lvl in LEVELS}}
         self.query = ""
 
-        self.listen = theme.primary_button("Listen", ft.Icons.HEARING_ROUNDED, self._listen_clicked)
-        self.through = None  # another page's command brings the lines (the Player)
         self.live = ft.Row([ft.Container(width=10, height=10, border_radius=5, bgcolor=ft.Colors.PRIMARY),
-                            ft.Text("", font_family=theme.SEMIBOLD, size=14, color=ft.Colors.ON_SURFACE)],
+                            ft.Text("Live", font_family=theme.SEMIBOLD, size=14, color=ft.Colors.ON_SURFACE)],
                            spacing=theme.S2, visible=False)
-        self.reason = theme.muted("", size=13)  # why Listen is greyed out: a disabled button shows no tooltip
         self.chips = {key: theme.chip(label, on_select=lambda e, k=key: self._toggle(k))
                       for key, label in {**SOURCES, **LEVELS}.items()}
         self.search = ft.TextField(
@@ -54,7 +48,7 @@ class LogsPage(ft.Column):
         self.view = ft.ListView(expand=True, spacing=2, auto_scroll=True, padding=theme.S4)
         self.empty = ft.Container(ft.Column([
             ft.Text("Nothing heard yet", font_family=theme.DISPLAY, size=22, color=INK),
-            ft.Text("Press Listen: the main board restarts, then everything both boards say shows up here.",
+            ft.Text("Press Connect to Bernard, on the left: everything both boards say shows up here.",
                     font_family=theme.BODY, size=14, color=DIM, text_align=ft.TextAlign.CENTER, width=420),
         ], horizontal_alignment=ft.CrossAxisAlignment.CENTER, spacing=theme.S2, tight=True),
             alignment=ft.Alignment.CENTER, expand=True)
@@ -65,8 +59,7 @@ class LogsPage(ft.Column):
         self.controls = [
             ft.Row([theme.page_header("Logs", "What the boards say: the main board, and the bonus board "
                                               "through it."),
-                    ft.Column([ft.Row([self.live, self.listen], spacing=theme.S3), self.reason], spacing=theme.S1,
-                              horizontal_alignment=ft.CrossAxisAlignment.END)],
+                    self.live],
                    alignment=ft.MainAxisAlignment.SPACE_BETWEEN, vertical_alignment=ft.CrossAxisAlignment.START),
             ft.Row([
                 ft.Row([self.chips["main"], self.chips["bonus"],
@@ -80,7 +73,6 @@ class LogsPage(ft.Column):
                    alignment=ft.MainAxisAlignment.SPACE_BETWEEN),
         ]
         self._paint()
-        self.port_changed()
 
     def refresh(self):
         """Update only when this page is the one shown: patches for detached controls
@@ -89,87 +81,17 @@ class LogsPage(ft.Column):
         if body is not None and body.content is self:
             self.update()
 
-    # ---- listening
+    # ---- the connection brings the lines
 
-    def port_changed(self):
-        reason = self.app.port_reason() if not self.run else None
-        self.listen.disabled = bool(reason)
-        self.listen.visible = self.through is None  # live through the Player: nothing to start
-        self.listen.tooltip = "Stop listening" if self.run else "Listen to both boards, live"
-        self.reason.value = reason or ""
+    def connection_changed(self, state):
+        self.live.visible = state == ON
+        self.live.controls[1].value = "Live" if state == ON else ""
         self.refresh()
-
-    def live_through(self, who):
-        """The lines come through another page's command (`who`), or no more (None)."""
-        self.through = who
-        self.live.visible = who is not None
-        self.live.controls[1].value = f"Live through {who}" if who else ""
-        self.port_changed()
 
     def hear(self, event):
-        """A board line from another page's command."""
+        """A line from the boards, through the connection."""
         if event.get("event") == "log":
             self._append(event)
-
-    def _listen_clicked(self, e=None):
-        self.app.page.run_task(self.stop_listening if self.run else self.start)
-
-    async def start(self):
-        if self.run or self.through:
-            return
-        taken, _ = await self.app.take_port("Listening to the boards", stop=self.stop_and_wait, holder=self)
-        if not taken:
-            return
-        self.run = Run(["main", "--port", self.app.port, "monitor"])
-        self._ended = asyncio.Event()
-        self.quit_sent = False
-        theme.set_label(self.listen, "Stop", ft.Icons.STOP_ROUNDED)
-        self.port_changed()
-        self.app.activity(f"Listening on {self.app.port}...", "idle")
-        error = None
-        run = self.run
-        try:
-            async for event in run.events():
-                if event["event"] == "log":
-                    self._append(event)
-                elif event["event"] == "error":
-                    error = event
-        finally:
-            self.run = None
-            self._ended.set()
-            if not self.app.gone():  # the window may have closed under us
-                theme.set_label(self.listen, "Listen", ft.Icons.HEARING_ROUNDED)
-                self.app.release()
-        if self.app.gone():
-            return
-        if run.ok:
-            if not self.app.busy:
-                self.app.rest()
-        else:
-            self.app.show_error("Bernard stopped talking", error, run.stderr)
-        self.refresh()
-
-    async def stop_and_wait(self):
-        """Another page takes the port (the Player, an update): stop, and return once stopped."""
-        if not self.run:
-            return
-        ended = self._ended
-        await self.stop_listening()
-        try:
-            await asyncio.wait_for(ended.wait(), 5)
-        except asyncio.TimeoutError:
-            if self.run:
-                self.run.cancel()
-            await ended.wait()
-
-    async def stop_listening(self):
-        if not self.run:
-            return
-        if not self.quit_sent:  # ask the command to stop; click again to force it
-            self.quit_sent = True
-            await self.run.send("quit")
-        else:
-            self.run.cancel()
 
     # ---- the lines
 

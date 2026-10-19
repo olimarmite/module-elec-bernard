@@ -1,16 +1,19 @@
 """Bernard desktop app (Flet). Front-end only: see ARCHITECTURE.md, "UI contract",
 and UI_DESIGN.md.
 
-The window: a sidebar (the robot's face and what it is doing, the pages, the
-USB port) and the page shown. The eyes and the line under the name always say
-what the app is doing; one command at a time uses the port, and the pages grey
-out what would need it, saying why."""
+The window: a sidebar (the robot's face and what it is doing, the one
+"Connect to Bernard" button, the pages, the USB port) and the page shown. The
+connection (connection.py) does everything: the Player and the Logs pages only
+show what it hears. The eyes and the line under the name always say what the
+app is doing; one command at a time uses the port, and an update pauses the
+connection and connects again after."""
 import asyncio
 from pathlib import Path
 
 import flet as ft
 
 from bernard.ui import theme
+from bernard.ui.connection import CONNECTING, ON, Connection
 from bernard.ui.eyes import Eyes
 from bernard.ui.pages.logs import LogsPage
 from bernard.ui.pages.music import MusicPage
@@ -43,7 +46,10 @@ class App:
         page.window.min_width, page.window.min_height = 980, 660
         page.on_keyboard_event = self.key
 
+        self.connection = Connection(self)
         self.eyes = Eyes(dot=7, gap=3)
+        self.connect_button = theme.primary_button("Connect to Bernard", ft.Icons.CABLE_ROUNDED,
+                                                   self._connect_clicked, width=212)
         self.status = theme.muted("Resting. Plug me in with the USB cable.", size=13)
         self.nav = [self._nav_item(i) for i in range(len(NAV))]
         self.ports = ft.Dropdown(
@@ -65,6 +71,7 @@ class App:
                 ft.Container(self.eyes, alignment=ft.Alignment.CENTER),
                 ft.Column([ft.Text("Bernard", font_family=theme.DISPLAY, size=28, color=ft.Colors.ON_SURFACE),
                            self.status], spacing=2),
+                self.connect_button,
                 ft.Container(height=theme.S2),
                 ft.Column(self.nav, spacing=theme.S1),
                 ft.Container(expand=True),
@@ -75,6 +82,7 @@ class App:
             padding=ft.Padding.only(left=20, right=20, top=24, bottom=20))
         page.add(ft.Row([sidebar, self.body], expand=True, spacing=0,
                         vertical_alignment=ft.CrossAxisAlignment.STRETCH))
+        self._paint_connect()
         self.eyes.react("smile")
         page.run_task(self.refresh_ports)
 
@@ -118,7 +126,7 @@ class App:
         if (e.ctrl or e.meta) and e.key in ("1", "2", "3", "4"):
             self.go_to(int(e.key) - 1)
         elif e.key == " " and self.body.content is self.pages[0]:
-            self.page.run_task(self.pages[0].toggle)  # space: play / pause
+            self.page.run_task(self.connection.send, "playpause")  # space: play / pause
 
     # ---- the face and the line under the name
 
@@ -179,16 +187,61 @@ class App:
         only an update blocks; the mirror and the logs are taken over."""
         return f"Wait: {self.busy[:1].lower() + self.busy[1:]}." if self.busy and not self._stop else None
 
-    # ---- what the boards say goes to the Logs page, whoever holds the port
+    # ---- the connection: one button, it does everything
+
+    def connect(self):
+        self.page.run_task(self.connection.connect)
+
+    def _connect_clicked(self, e=None):
+        self.page.run_task(self.connection.disconnect if self.connection.run else self.connection.connect)
+
+    def connection_changed(self, state):
+        """The connection started, answered or ended: the button, the line under
+        the name, and every page."""
+        if state == CONNECTING:
+            self.activity("Saying hello...", "busy")
+        elif state == ON:
+            self.activity(f"Connected on {self.port}.", "idle")
+            self.react("smile")
+        elif self.connection.paused:
+            self.activity("Paused for the update.", "busy")
+        elif not self.busy:
+            self.rest()
+        for page in self.pages:
+            changed = getattr(page, "connection_changed", None)
+            if changed:
+                changed(state)
+        self._paint_connect()
+        self._update()
+
+    def _paint_connect(self):
+        button, state = self.connect_button, self.connection.state
+        updating = self.busy and not self._stop  # an update has the port
+        if updating:
+            theme.set_label(button, "Updating...", ft.Icons.HOURGLASS_TOP_ROUNDED)
+        elif state == CONNECTING:
+            theme.set_label(button, "Connecting... (cancel)", ft.Icons.CLOSE_ROUNDED)
+        elif state == ON:
+            theme.set_label(button, "Disconnect", ft.Icons.LINK_OFF_ROUNDED)
+        else:
+            theme.set_label(button, "Connect to Bernard", ft.Icons.CABLE_ROUNDED)
+        button.disabled = bool(updating)
+        on = state != "off"  # connected: a quieter button, the amber is for what plays
+        button.style.bgcolor = {ft.ControlState.DEFAULT: ft.Colors.SURFACE_CONTAINER_HIGH if on else ft.Colors.PRIMARY,
+                                ft.ControlState.DISABLED: ft.Colors.SURFACE_CONTAINER_HIGH}
+        button.style.color = {ft.ControlState.DEFAULT: ft.Colors.ON_SURFACE if on else ft.Colors.ON_PRIMARY,
+                              ft.ControlState.DISABLED: ft.Colors.ON_SURFACE_VARIANT}
+
+    def on_robot_state(self, event):
+        """A state from the robot (the music, the SD card): to the Player."""
+        self.pages[0].robot_state(event)
 
     def hear(self, event):
+        """A line from the boards: to the Logs page."""
         self.pages[3].hear(event)
 
-    def logs_through(self, who):
-        """The Logs page is live through another page's command (or not, None)."""
-        self.pages[3].live_through(who)
-
     def _port_changed(self):
+        self._paint_connect()
         for page in self.pages:
             changed = getattr(page, "port_changed", None)
             if changed:

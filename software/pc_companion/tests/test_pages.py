@@ -1,5 +1,6 @@
-"""The Update, Logs and Player pages without a window: their logic, against the CLI's real words."""
+"""The connection and the pages without a window: their logic, against the CLI's real words."""
 import asyncio
+import sys
 from types import SimpleNamespace
 
 import pytest
@@ -9,6 +10,8 @@ pytest.importorskip("flet")  # the UI extra: uv run --extra ui pytest
 from bernard import cli  # noqa: E402
 from bernard.boards import flasher  # noqa: E402
 from bernard.events import Emitter  # noqa: E402
+from bernard.ui import connection as connection_module  # noqa: E402
+from bernard.ui.connection import CONNECTING, OFF, ON, Connection  # noqa: E402
 from bernard.ui.pages.logs import LogsPage  # noqa: E402
 from bernard.ui.pages.player import PlayerPage  # noqa: E402
 from bernard.ui.pages.update import PLANS, UpdatePage  # noqa: E402
@@ -24,7 +27,12 @@ class FakeApp:
 
         self.stoppable = False
         self.heard = []
-        self.through = []
+        self.states = []
+        self.sent = []
+        self.connection = SimpleNamespace(paused=False, state=OFF, send=self._send)
+
+    async def _send(self, command):
+        self.sent.append(command)
 
     def port_reason(self):
         return f"Wait: {self.busy.lower()}." if self.busy and not self.stoppable else None
@@ -35,8 +43,22 @@ class FakeApp:
     def hear(self, event):
         self.heard.append(event)
 
-    def logs_through(self, who):
-        self.through.append(who)
+    def on_robot_state(self, event):
+        self.states.append(event)
+
+    def connection_changed(self, state):
+        self.states.append(state)
+
+    # the port lock, as App has it
+    async def take_port(self, title, stop=None, holder=None):
+        self.busy = title
+        return True, None
+
+    def release(self):
+        self.busy = None
+
+    def show_error(self, title, event, details):
+        raise AssertionError(f"error dialog: {title} {event}")
 
     def activity(self, text, mood="idle"):
         self.moods.append(mood)
@@ -78,30 +100,29 @@ def test_update_says_why_next_to_the_button():
     app = FakeApp()
     page = UpdatePage(app)
     assert page.start_button.disabled is False and page.reason.value == ""
-    app.busy, app.stoppable = "Showing the music on Bernard", True  # the mirror: stopped on demand
+    app.busy, app.stoppable = "Connected to Bernard", True  # the connection: paused on demand
     page.port_changed()
     assert page.start_button.disabled is False
-    assert page.reason.value == "Showing the music on Bernard stops during the update."
+    assert page.reason.value == "Bernard disconnects during the update, and connects again after."
     app.busy, app.stoppable = "Writing something that must not be cut", False
     page.port_changed()
     assert page.start_button.disabled is True and page.reason.value.startswith("Wait:")
 
 
-def test_logs_live_through_the_player():
+def test_logs_show_what_the_connection_hears():
     page = LogsPage(FakeApp())
-    page.live_through("the Player")
-    assert page.listen.visible is False and page.live.visible
+    assert not page.live.visible
+    page.connection_changed(ON)
+    assert page.live.visible
     page.hear({"event": "log", "source": "bonus", "level": "info", "text": "amp started"})
     assert len(page.view.controls) == 1
-    page.live_through(None)
-    assert page.listen.visible and not page.live.visible
 
 
 def test_logs_filters_and_search():
     page = LogsPage(FakeApp())
     for source, level, text in (("main", "info", "ready"), ("bonus", "info", "amp started"),
                                 ("main", "error", "Command timeout"), ("main", "debug", "heat 41 C")):
-        page._append({"event": "log", "source": source, "level": level, "text": text})
+        page.hear({"event": "log", "source": source, "level": level, "text": text})
     assert len(page.view.controls) == 4 and page.count.value == "4 lines"
     page.chips["bonus"].selected = False
     page._toggle("bonus")
@@ -111,25 +132,74 @@ def test_logs_filters_and_search():
     assert len(page.view.controls) == 1
 
 
-def test_player_shows_what_the_command_says():
+def test_player_shows_what_the_robot_says():
     app = FakeApp()
     page = PlayerPage(app)
-    page._state({"name": "music", "status": "playing", "title": "Pink Moon", "artist": "Nick Drake",
-                 "album": "Pink Moon", "position": 30, "duration": 124, "player": "spotify", "art": "",
-                 "volume": 200})
+    page.connection_changed(ON)
+    page.robot_state({"name": "music", "status": "playing", "title": "Pink Moon", "artist": "Nick Drake",
+                      "album": "Pink Moon", "position": 30, "duration": 124, "player": "spotify", "art": "",
+                      "volume": 200})
     assert page.title.value == "Pink Moon" and page.artist.visible and not page.album.visible  # album = title
     assert page.elapsed.value == "0:30" and page.total.value == "2:04"
     assert page.volume.value == 200 and app.moods[-1] == "happy"
     page.dragging = True  # the user holds the slider: the robot's value waits
-    page._state({"name": "music", "status": "paused", "title": "Pink Moon", "artist": "Nick Drake",
-                 "position": 31, "duration": 124, "player": "spotify", "volume": 10})
+    page.robot_state({"name": "music", "status": "paused", "title": "Pink Moon", "artist": "Nick Drake",
+                      "position": 31, "duration": 124, "player": "spotify", "volume": 10})
     assert page.volume.value == 200 and app.moods[-1] == "idle"
-    page._state({"name": "music", "status": "none", "title": "", "artist": "", "position": 0, "duration": 0})
+    page.robot_state({"name": "music", "status": "none", "title": "", "artist": "", "position": 0, "duration": 0})
     assert page.title.value == "Nothing playing yet" and page.hint.visible
 
 
-def test_player_controls_wait_for_the_mirror():
-    page = PlayerPage(FakeApp())
+def test_player_controls_wait_for_the_connection():
+    app = FakeApp()
+    page = PlayerPage(app)
     assert page.play.disabled and page.volume.disabled
-    assert page.controls_row.tooltip == "Press Show on Bernard first"
-    asyncio.run(page.send("next"))  # nothing running: nothing sent, no error
+    assert page.title.value == "Bernard is not connected"
+    page.connection_changed(ON)
+    assert not page.play.disabled
+    asyncio.run(page.send("next"))
+    assert app.sent == ["next"] and app.moods[-1] == "next"
+    app.connection.paused = True  # an update has the port
+    page.connection_changed(OFF)
+    assert page.title.value == "Paused during the update"
+
+
+FAKE_MPRIS = """
+import json, sys
+def out(**e): print(json.dumps(e), flush=True)
+out(event="log", level="info", text="Bernard main board ready", source="main")
+out(event="state", name="card", inserted=True)
+out(event="state", name="music", status="playing", title="Pink Moon", artist="Nick Drake", position=1, duration=124)
+out(event="log", level="info", text="amp started", source="bonus")
+for line in sys.stdin:  # the commands, until quit
+    if line.strip() == "quit":
+        break
+    out(event="log", level="debug", text="got " + line.strip(), source="main")
+out(event="done", ok=True)
+"""
+
+
+def test_one_connection_does_everything(monkeypatch):
+    """The robot's states go to the Player, its lines to the Logs, the port is released at the end."""
+    real_run = connection_module.Run
+    monkeypatch.setattr(connection_module, "Run",
+                        lambda args: real_run(args, program=[sys.executable, "-c", FAKE_MPRIS]))
+    app = FakeApp()
+    link = Connection(app)
+
+    async def go():
+        task = asyncio.create_task(link.connect())
+        for _ in range(100):
+            await asyncio.sleep(0.05)
+            if len(app.heard) == 2:
+                break
+        assert link.state == ON and app.busy == "Connected to Bernard"
+        await link.send("next")  # reaches the command
+        await link.pause()  # what an update does: returns once stopped
+        await task
+
+    asyncio.run(asyncio.wait_for(go(), 15))
+    assert [s for s in app.states if isinstance(s, str)] == [CONNECTING, ON, OFF]
+    assert [e["name"] for e in app.states if isinstance(e, dict)] == ["card", "music"]
+    assert [e["text"] for e in app.heard] == ["Bernard main board ready", "amp started", "got next"]
+    assert app.busy is None and link.paused is True  # paused: an update connects it again after

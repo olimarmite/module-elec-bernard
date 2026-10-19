@@ -72,17 +72,21 @@ ReorderableListView, dialogs) take the theme; style them with roles only.
 ## Structure
 
 - **One window, a sidebar**: the face, "Bernard" and what it is doing, the
-  pages (Ctrl+1..4), the USB port at the bottom (`bernard ports`; the
-  robot's CH340 is picked when it is there).
-  1. **Player**: the PC's music mirrored on the robot (`bernard main mpris`):
-     cover, title, artist, progress, transport, volume. The page that matters
-     most: it opens first.
+  one **Connect to Bernard** button, the pages (Ctrl+1..4), the USB port at
+  the bottom (`bernard ports`; the robot's CH340 is picked when it is there).
+- **One button connects, and it does everything** (`ui/connection.py`): one
+  `bernard main mpris` command for the whole app brings the PC's music to the
+  robot, the robot's buttons to the PC's player, its states (the music, the
+  SD card) to the Player and every board line to the Logs. The pages never
+  start their own robot command, and never repeat the button.
+  1. **Player**: a view of the connection: cover, title, artist, progress,
+     transport, volume. The page that matters most: it opens first.
   2. **Music card**: the songs of the bonus board's card, reorder by the
      handle, add, remove, write.
   3. **Update**: what to update, then the steps in the user's words, ticked
      as the command reports them.
-  4. **Logs**: the live console of both boards: filter chips, search,
-     follow, save.
+  4. **Logs**: a view of the connection: the console of both boards, filter
+     chips, search, follow, save.
 - Each page: a header (title, one-line subtitle, the primary action on the
   right), then its content.
 
@@ -93,13 +97,11 @@ ReorderableListView, dialogs) take the theme; style them with roles only.
   the step in plain words, `eta` when given).
 - **Never freeze.** Everything runs in background tasks (see the UI
   contract); the window keeps responding while updating or writing.
-- **One port, shared without friction**: the mirror (Player) and the logs
-  can be taken over: what holds the port says how to stop it
-  (`app.acquire(title, stop=...)`), and a page that needs the port calls
-  `app.take_port()`. The Player's command also brings the boards' lines,
-  so the Logs page stays live while the music shows ("Live through the
-  Player"). An update asks before stopping the mirror, and starts it again
-  after. Only an update cannot be taken over.
+- **One port, shared without friction**: what holds the port says how to
+  stop it (`app.acquire(title, stop=...)`), and a task that needs it calls
+  `app.take_port()`. An update pauses the connection (the line under its
+  button says so), and connects again after a successful update. Only an
+  update cannot be taken over.
 - **Disable, don't hide, and say why, in words next to the control**: a
   disabled button shows no tooltip, so the reason is written under it
   ("Wait: updating the robot.", "Nothing changed yet"). The port lock tells
