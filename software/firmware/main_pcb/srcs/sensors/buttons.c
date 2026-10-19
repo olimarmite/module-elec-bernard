@@ -125,6 +125,10 @@ static uint8_t _is_button_down(button_state_t *buttonState)
     return (buttonState->buttonStatus == BUTTON_DOWN || buttonState->buttonStatus == BUTTON_DOWN_ONCE);
 }
 
+static uint8_t _is_button_down_once(button_state_t *buttonState)
+{
+    return (buttonState->buttonStatus == BUTTON_DOWN_ONCE);
+}
 
 button_state_t *get_button_state_by_id(button_id_t buttonId)
 {
@@ -151,6 +155,11 @@ uint8_t is_button_is_down(button_id_t buttonId)
     return _is_button_down(buttonState);
 }
 
+uint8_t is_button_is_down_once(button_id_t buttonId)
+{
+    button_state_t *buttonState = get_button_state_by_id(buttonId);
+    return _is_button_down_once(buttonState);
+}
 
 uint8_t is_button_long_pressed(button_id_t buttonId)
 {

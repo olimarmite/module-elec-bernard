@@ -19,6 +19,7 @@ uint8_t buttons_update();
 uint8_t is_button_short_pressed(button_id_t buttonId);
 uint8_t is_button_long_pressed(button_id_t buttonId);
 uint8_t is_button_is_down(button_id_t buttonId);
+uint8_t is_button_is_down_once(button_id_t buttonId);
 
 
 
