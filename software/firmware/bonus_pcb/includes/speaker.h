@@ -25,4 +25,17 @@ static inline uint8_t speaker_safe_volume(uint8_t digVol)
     return digVol < SPEAKER_VOLUME_LOUDEST ? SPEAKER_VOLUME_LOUDEST : digVol;
 }
 
+/* Link volume (0 = mute .. 255 = loudest) to DIG_VOL: 0.5 dB steps from
+ * -60 dB (1) to the cap (255), 0 = mute */
+#define SPEAKER_VOLUME_RANGE 120 // DIG_VOL steps: 60 dB
+
+static inline uint8_t speaker_volume(uint8_t level)
+{
+    if (level == 0)
+    {
+        return 0xFF; // TAS5805M_VOLUME_MUTE
+    }
+    return SPEAKER_VOLUME_LOUDEST + (uint16_t)(255 - level) * SPEAKER_VOLUME_RANGE / 255;
+}
+
 #endif
