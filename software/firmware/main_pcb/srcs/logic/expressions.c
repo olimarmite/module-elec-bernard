@@ -103,6 +103,16 @@ void react_dark()
     head_led_set_secondary_color(COLOR_BLACK);
 }
 
+void react_prev()
+{
+    eye_play_react(EYES_ANIMATION_REACT_PREV);
+}
+
+void react_next()
+{
+    eye_play_react(EYES_ANIMATION_REACT_NEXT);
+}
+
 void react_look_left()
 {
     eye_play_react(EYES_ANIMATION_REACT_LOOK_LEFT);
