@@ -1,6 +1,7 @@
 /* Bonus board flasher: a firmware for the main board that only relays the
- * bonus board's bootloader to the PC. Flash it on the main, flash the bonus
- * through it (flash_bonus.py), then flash the main's own firmware back.
+ * bonus board's bootloader to the PC. Driven by the PC companion
+ * (software/pc_companion): `bernard flash bonus` flashes it on the main,
+ * flashes the bonus through it, then flashes the main's own firmware back.
  *
  * J10: USART1 <-> bonus USART0, PD4 -> R31 (470R) -> bonus ~RESET (10k
  * pull-up on the bonus). PC on USART0 (CH340). 250000 baud on both, exact at

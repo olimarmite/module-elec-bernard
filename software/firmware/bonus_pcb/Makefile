@@ -47,7 +47,7 @@ LIB_SRCS+=devices/sd.c
 ARTIFACTS_DIR=$(BUILD_DIR)artifacts/
 NAME_BIN=$(ARTIFACTS_DIR)main.bin
 
-FLASH_BONUS=../../../scripts/flash_bonus.sh
+BERNARD=uv run --project ../../pc_companion bernard # PC companion (software/pc_companion)
 
 #--------
 
@@ -100,9 +100,9 @@ flash: $(NAME_HEX)
 	avrdude -c $(PROGRAMMER) -p $(MMCU) -b $(UPLOAD_BAUDS) -P $(UPLOAD_DEVICE) -x nometadata -D -U flash:w:$(NAME_HEX):i
 
 # Through the main board (bonus on its J10): puts the flasher on the main,
-# flashes this firmware, puts main_pcb back
+# flashes this firmware, puts main_pcb back (bernard flash bonus)
 flash-main: $(NAME_HEX)
-	$(FLASH_BONUS) --hex $(NAME_HEX) --port $(MAIN_DEVICE)
+	$(BERNARD) --port $(MAIN_DEVICE) flash bonus --hex $(abspath $(NAME_HEX))
 
 .PHONY: all re clean hex size flash flash-main
 
