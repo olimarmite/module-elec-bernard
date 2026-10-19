@@ -4,6 +4,7 @@
 #include "i2c.h"
 #include "i2s.h"
 #include "link.h"
+#include "player.h"
 #include "playlist.h"
 #include "speaker.h"
 #include "speaker_eq.h"
@@ -11,43 +12,29 @@
 #include "time.h"
 #include "utils.h"
 
-/* Sound test: 440 Hz square wave at -20 dBFS, 1 s on / 1 s off, volume
- * -50 dB (barely audible, raise TEST_VOLUME to hear it). Speaker power cap
- * from speaker.h. Every 2 s: state, auto-mute, faults and I2S underruns
- * logged to the PC. */
+/* Music test: plays the SD card tracks one after the other at
+ * TEST_VOLUME. Speaker power cap from speaker.h. Every 2 s: state,
+ * auto-mute, faults, I2S underruns and the track logged to the PC. */
 
-#define TONE_HALF_PERIOD 47 // samples: 41667 / 440 / 2
-#define TONE_LEVEL 3277     // -20 dBFS
-#define TEST_VOLUME 0x94    // DIG_VOL -50 dB (0x30 = 0 dB, 0.5 dB per step, lower = louder)
+#define TEST_VOLUME 0x80 // DIG_VOL -40 dB (0x30 = 0 dB, 0.5 dB per step, lower = louder)
+#define REPORT_PERIOD 2000
 
 static uint8_t underruns;
-static uint8_t toneOn;
 
-static int16_t next_sample(void)
-{
-    static uint8_t count;
-    static int16_t level = TONE_LEVEL;
-
-    if (!toneOn)
-    {
-        return 0;
-    }
-    if (++count >= TONE_HALF_PERIOD)
-    {
-        count = 0;
-        level = -level;
-    }
-    return level;
-}
-
-// Keeps the link going and the I2S ring full
+// Keeps the link going and the I2S ring full (silence when not playing)
 static void service(void)
 {
     link_service_update();
-    while (i2s_free_frames())
+    if (player_playing())
     {
-        int16_t sample = next_sample();
-        i2s_write_frame(sample, sample);
+        player_update();
+    }
+    else
+    {
+        while (i2s_free_frames())
+        {
+            i2s_write_frame(0, 0);
+        }
     }
     if (i2s_take_underrun() && underruns < 255)
     {
@@ -114,25 +101,33 @@ static void tas_report(void)
  *     0x03, sees its input as zero) although data comes in. The previous
  *     firmware did it without knowing, by moving LRCLK during its calibration
  *     (without it, it was muted too). 3 cold boots out of 3 with sound. */
-// Card test: track count and the first tracks, "artist - title"
-static void playlist_report(void)
+// Opens the card and starts the first track
+static void play_start(void)
 {
-    playlist_entry_t entry;
-    char text[PLAYLIST_ARTIST_LEN + PLAYLIST_TITLE_LEN + 4];
-    playlist_error_t error = playlist_open();
-
-    log_value("playlist (0 = ok) ", error);
-    log_value("tracks ", playlist_count());
-    for (uint8_t i = 0; i < playlist_count() && i < 3; i++)
+    if (playlist_open() != PLAYLIST_OK || !player_start(0))
     {
-        if (playlist_get(i, &entry) == PLAYLIST_OK)
-        {
-            char *end = ft_strncpy_end(text, entry.artist, PLAYLIST_ARTIST_LEN);
-            end = ft_strcpy_end(end, " - ");
-            ft_strncpy_end(end, entry.title, PLAYLIST_TITLE_LEN);
-            log_wait(text);
-        }
+        log_wait("no playable SD card");
     }
+}
+
+// Track being played: "track N: artist - title"
+static void play_report(void)
+{
+    const playlist_entry_t *entry = player_entry();
+    char text[PLAYLIST_ARTIST_LEN + PLAYLIST_TITLE_LEN + 16];
+
+    if (!player_playing())
+    {
+        log_wait("not playing");
+        return;
+    }
+    char *end = ft_strcpy_end(text, "track ");
+    ft_utoa(player_track() + 1, end);
+    end = ft_strcpy_end(end + ft_strlen(end), ": ");
+    end = ft_strncpy_end(end, entry->artist, PLAYLIST_ARTIST_LEN);
+    end = ft_strcpy_end(end, " - ");
+    ft_strncpy_end(end, entry->title, PLAYLIST_TITLE_LEN);
+    log_wait(text);
 }
 
 // Speaker EQ (high-pass, Linkwitz, low-pass) into BQ1..BQ3, from flash
@@ -188,34 +183,40 @@ int main(void)
     i2s_init();
     sei();
 
-    log_wait("bonus boot, 440 Hz test");
+    log_wait("bonus boot, SD music test");
     i2c_init(I2C_BDIV_400K);
 
     uint8_t started = 0;
+    uint16_t lastReport = millis();
 
     while (1)
     {
+        service();
         if (!started)
         {
             started = tas_start();
             if (!started)
             {
                 log_wait("TAS not found (PVDD on?)");
+                wait_ms(1000);
+                continue;
             }
+            play_start();
         }
-        if (started)
+        if (millis_since(lastReport) >= REPORT_PERIOD)
         {
-            toneOn = 1; // 1 s of tone, report in its middle, 1 s of silence
-            wait_ms(500);
+            lastReport = millis();
             tas_report();
-            playlist_report();
-            wait_ms(500);
-            toneOn = 0;
+            play_report();
+            if (!player_playing())
+            {
+                play_start(); // card back?
+            }
             if (!tas5805m_probe())
             {
+                player_stop();
                 started = 0; // PVDD lost: start again when it is back
             }
         }
-        wait_ms(1000);
     }
 }
