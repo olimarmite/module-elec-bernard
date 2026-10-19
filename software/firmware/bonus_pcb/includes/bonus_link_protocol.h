@@ -23,8 +23,9 @@
 // Bonus -> main
 typedef enum : uint8_t {
     BONUS_FRAME_FORWARD = 0x01,         // console text for the PC
-    BONUS_FRAME_SD_CARD_INSERTED = 0x02,
+    BONUS_FRAME_SD_CARD_INSERTED = 0x02, // no payload: a playable card is there
     BONUS_FRAME_MUSIC_STATE = 0x03,     // bonus_music_state_t
+    BONUS_FRAME_SD_CARD_REMOVED = 0x04,  // no payload: the card is gone (or unreadable)
 } bonus_frame_type_t;
 
 // Main -> bonus

@@ -4,45 +4,27 @@
 #include "i2c.h"
 #include "i2s.h"
 #include "link.h"
+#include "media.h"
 #include "player.h"
-#include "playlist.h"
 #include "speaker.h"
 #include "speaker_eq.h"
 #include "tas5805m.h"
 #include "time.h"
-#include "utils.h"
 
-/* Music test: plays the SD card tracks one after the other at
- * TEST_VOLUME. Speaker power cap from speaker.h. Every 2 s: state,
- * auto-mute, faults, I2S underruns and the track logged to the PC. */
+/* Bonus board: plays the SD card through the TAS5805M, as a media source
+ * of the main board (media.h). Speaker protections inside the amp:
+ * power cap (speaker.h) and fixed EQ (speaker_eq.h). */
 
-#define TEST_VOLUME 0x80 // DIG_VOL -40 dB (0x30 = 0 dB, 0.5 dB per step, lower = louder)
-#define REPORT_PERIOD 2000
+#define AMP_CHECK_PERIOD 1000 // ms: PVDD lost and back
 
-static uint8_t underruns;
-
-// Keeps the link going and the I2S ring full (silence when not playing)
+// Keeps the link going and the I2S ring full
 static void service(void)
 {
     link_service_update();
-    if (player_playing())
-    {
-        player_update();
-    }
-    else
-    {
-        while (i2s_free_frames())
-        {
-            i2s_write_frame(0, 0);
-        }
-    }
-    if (i2s_take_underrun() && underruns < 255)
-    {
-        underruns++;
-    }
+    player_update();
 }
 
-// Test only: blocking, keeps everything going
+// Blocking, keeps everything going (amp start-up only)
 static void wait_ms(uint16_t ms)
 {
     uint16_t start = millis();
@@ -62,74 +44,6 @@ static void log_wait(const char *text)
     link_log_ln(text);
 }
 
-static void log_value(const char *name, uint8_t value)
-{
-    char text[64]; // longest label + "0xNN"
-
-    ft_hex8(value, ft_strcpy_end(text, name));
-    log_wait(text);
-}
-
-static void tas_report(void)
-{
-    tas5805m_faults_t faults;
-    uint8_t state;
-    uint8_t automute;
-
-    if (tas5805m_read_reg(TAS5805M_REG_POWER_STATE, &state) != I2C_ERROR_OK
-        || tas5805m_read_reg(TAS5805M_REG_AUTOMUTE_STATE, &automute) != I2C_ERROR_OK
-        || tas5805m_read_faults(&faults) != I2C_ERROR_OK)
-    {
-        log_wait("TAS read failed");
-        return;
-    }
-    log_value("POWER_STATE (3 = Play) ", state);
-    log_value("AUTOMUTE_STATE (0 = sound) ", automute);
-    log_value("GLOBAL_FAULT1 ", faults.globalFault1);
-    log_value("CHAN_FAULT ", faults.chanFault);
-    log_value("I2S underruns ", underruns);
-    underruns = 0;
-}
-
-/* Amp start-up, at boot and when the amp comes back (PVDD).
- * Datasheet order: PDN released >= 5 ms before the I2S clocks, the clocks
- * running before the init. Plus, found on the board (2026-10-19):
- *   - PDN must be held low from the very start of main() (tas5805m_shutdown),
- *     a 20 ms pulse alone does not reset an amp left in Play
- *   - the clocks must be stopped and started once more before the init:
- *     after a single clean start the amp stays auto-muted (AUTOMUTE_STATE
- *     0x03, sees its input as zero) although data comes in. The previous
- *     firmware did it without knowing, by moving LRCLK during its calibration
- *     (without it, it was muted too). 3 cold boots out of 3 with sound. */
-// Opens the card and starts the first track
-static void play_start(void)
-{
-    if (playlist_open() != PLAYLIST_OK || !player_start(0))
-    {
-        log_wait("no playable SD card");
-    }
-}
-
-// Track being played: "track N: artist - title"
-static void play_report(void)
-{
-    const playlist_entry_t *entry = player_entry();
-    char text[PLAYLIST_ARTIST_LEN + PLAYLIST_TITLE_LEN + 16];
-
-    if (!player_playing())
-    {
-        log_wait("not playing");
-        return;
-    }
-    char *end = ft_strcpy_end(text, "track ");
-    ft_utoa(player_track() + 1, end);
-    end = ft_strcpy_end(end + ft_strlen(end), ": ");
-    end = ft_strncpy_end(end, entry->artist, PLAYLIST_ARTIST_LEN);
-    end = ft_strcpy_end(end, " - ");
-    ft_strncpy_end(end, entry->title, PLAYLIST_TITLE_LEN);
-    log_wait(text);
-}
-
 // Speaker EQ (high-pass, Linkwitz, low-pass) into BQ1..BQ3, from flash
 static i2c_error_t tas_write_eq(void)
 {
@@ -144,6 +58,16 @@ static i2c_error_t tas_write_eq(void)
     return error;
 }
 
+/* Amp start-up, at boot and when the amp comes back (PVDD).
+ * Datasheet order: PDN released >= 5 ms before the I2S clocks, the clocks
+ * running before the init. Plus, found on the board (2026-10-19):
+ *   - PDN must be held low from the very start of main() (tas5805m_shutdown),
+ *     a 20 ms pulse alone does not reset an amp left in Play
+ *   - the clocks must be stopped and started once more before the init:
+ *     after a single clean start the amp stays auto-muted (AUTOMUTE_STATE
+ *     0x03, sees its input as zero) although data comes in. The previous
+ *     firmware did it without knowing, by moving LRCLK during its calibration
+ *     (without it, it was muted too). 3 cold boots out of 3 with sound. */
 static uint8_t tas_start(void)
 {
     i2s_stop();
@@ -160,7 +84,7 @@ static uint8_t tas_start(void)
         return 0;
     }
     tas5805m_write_reg(TAS5805M_REG_AGAIN, SPEAKER_AGAIN); // init left the minimum
-    tas5805m_write_reg(TAS5805M_REG_DIG_VOL, speaker_safe_volume(TEST_VOLUME));
+    tas5805m_write_reg(TAS5805M_REG_DIG_VOL, media_volume());
     wait_ms(5);
     tas5805m_set_state(TAS5805M_STATE_PLAY);
     wait_ms(10);
@@ -183,39 +107,33 @@ int main(void)
     i2s_init();
     sei();
 
-    log_wait("bonus boot, SD music test");
+    log_wait("bonus boot");
     i2c_init(I2C_BDIV_400K);
 
-    uint8_t started = 0;
-    uint16_t lastReport = millis();
+    uint8_t ampStarted = 0;
+    uint16_t lastAmpCheck = millis();
 
     while (1)
     {
         service();
-        if (!started)
+        media_update();
+        if (millis_since(lastAmpCheck) >= AMP_CHECK_PERIOD)
         {
-            started = tas_start();
-            if (!started)
+            lastAmpCheck = millis();
+            if (ampStarted && !tas5805m_probe())
             {
-                log_wait("TAS not found (PVDD on?)");
-                wait_ms(1000);
-                continue;
+                ampStarted = 0; // PVDD lost
+                log_wait("amp lost (PVDD?)");
             }
-            play_start();
-        }
-        if (millis_since(lastReport) >= REPORT_PERIOD)
-        {
-            lastReport = millis();
-            tas_report();
-            play_report();
-            if (!player_playing())
+            else if (!ampStarted)
             {
-                play_start(); // card back?
-            }
-            if (!tas5805m_probe())
-            {
-                player_stop();
-                started = 0; // PVDD lost: start again when it is back
+                // PDN is low until tas_start(): the amp only answers after it.
+                // Without PVDD: tried again every second (~220 ms, silently)
+                ampStarted = tas_start();
+                if (ampStarted)
+                {
+                    log_wait("amp started");
+                }
             }
         }
     }

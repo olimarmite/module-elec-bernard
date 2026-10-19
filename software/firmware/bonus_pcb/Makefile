@@ -27,6 +27,7 @@ SRCS=./srcs/main.c
 SRCS+=./srcs/services/link/link.c
 SRCS+=./srcs/services/player/playlist.c
 SRCS+=./srcs/services/player/player.c
+SRCS+=./srcs/services/media/media.c
 SRCS+=./srcs/utils/utils.c
 
 
