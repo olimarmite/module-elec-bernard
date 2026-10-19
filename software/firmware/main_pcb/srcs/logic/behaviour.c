@@ -83,17 +83,17 @@ void check_vital(){
     refresh_emotion_tab();
 
     if(emotionTab[COLD])
-        change_happyness(-2); 
+        change_happyness(-1); 
     if(emotionTab[HOT])
-        change_happyness(-2);
+        change_happyness(-1);
     if(emotionTab[BRIGTH])
-        change_happyness(-2);
+        change_happyness(1);
     if(emotionTab[SHADOW])
-        change_happyness(-2);
+        change_happyness(0);
     if(emotionTab[LOOK])
         change_happyness(0);
     if(emotionTab[LONELY])
-        change_happyness(-10);
+        change_happyness(-5);
 }
  
 //add fonction in expression.c and return it with a get fnct
@@ -131,14 +131,13 @@ void update_mood(void)
         behaviourState.mood = VERY_HAPPY;
 }
 
-
 void behaviour_update(){
     if(millis_since(behaviourState.lastFun) > 6000)//after 1min without stimulation, B is slowly geting bored
     {
         behaviourState.lastFun = millis(); 
-        change_happyness(-5);
+        change_happyness(-1);
     }
-    if(millis_since(behaviourState.lastVitalCheck) > 1000)//check vitals every sec
+    if(millis_since(behaviourState.lastVitalCheck) > 5000)//check vitals every sec
         check_vital();
 
 
@@ -147,7 +146,7 @@ void behaviour_update(){
 
     update_mood();
 
-    if(behaviourState.mood != behaviourState.lastMood)
+    if((behaviourState.mood != behaviourState.lastMood ) && is_animation_finished(1))
     {
         behaviourState.lastEmotionDurationSwitch = millis();//restart 10sec chrono
         if(behaviourState.happyness < 10)
@@ -166,12 +165,10 @@ void behaviour_update(){
         {
             mood_happy_start();
         }
-        else if(behaviourState.happyness < 255)
+        else
         {
             mood_idle_sparkle();
         }
         behaviourState.lastMood = behaviourState.mood;
     }
-    // eyes_update();
-    // head_led_update();
 }

@@ -50,7 +50,8 @@ void init()
     screen_init();
     ssd1322_init();
 
-    MAX7219_init();     
+    MAX7219_init();
+    behaviourState.happyness = 100;
 }
 
 int main() {
@@ -138,5 +139,6 @@ int main() {
         behaviour_update();
         eyes_update();
         head_led_update();
+        update_head_cheeks();
     }
 }

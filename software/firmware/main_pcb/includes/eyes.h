@@ -38,6 +38,8 @@ void eyes_animation_play(
     animation_mode_t animationMode,
     uint8_t layer
 );
+
+uint8_t is_animation_finished(uint8_t layer);
 void eyes_update();
 void eyes_animation_stop(uint8_t layer);
 
