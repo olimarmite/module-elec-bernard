@@ -1,0 +1,3 @@
+__pycache__/
+*.FCBak
+design/compact_bernard/fdtd_kernel.so

@@ -1,0 +1,108 @@
+{
+  "part4e_top": {
+    "printed": "2026-09-27",
+    "note": "top frame printed 2026-09-27: continuous cross bar, integrated crush-rib pins, square pin holes + 2.5 pilots for the servo mount",
+    "files": {
+      "part4e_top.step": "c885cdb7ad268c1549c88df3aa75e2d22705ab22f9f2b1af7ad21d58cb1f8d8d",
+      "part4e_top.stl": "aa78eb26b81c59032a712a5422406acfcb8cd64432e9526e0efe118ac8f40bdb",
+      "print/part4e_top.3mf": "c6520db91d7796cae3a87a7039c6332c640dbbe95a2a51825e0ad1f92358751e",
+      "print/part4e_top.stl": "acea25e0c96e5eac1837442df58d3156403c34f509ea24b4781f69b323f9f42d"
+    }
+  },
+  "part6b_base_box": {
+    "printed": "2026-10-12",
+    "note": "imprimé 2026-10-12 (socle : fond + arrière + côtés, 45 mm, colonnes M3x12, 5 x M3x8 vers le dessus)",
+    "files": {
+      "part6b_base_box.step": "b304d5de40dc163d234e8865db968f113be8265cfc2ee0db53be45a529911304",
+      "part6b_base_box.stl": "678e84b9459f7db2a7ca55dea076690db6c1b900a887d9173553c67c5c11c89f",
+      "print/part6b_base_box.3mf": "474acbab58273db0b8d8cff81600bac367b6c1d7d5f70197df872a14396f407f",
+      "print/part6b_base_box.stl": "b41182caaecc9118232bb2ddd396c3cb2333f6e60517ab7b8df7effcbe6814e1"
+    }
+  },
+  "part1_base_v2": {
+    "printed": "2026-10-13",
+    "note": "imprimé 2026-10-13 (bac LED V2 blanc : 6 rangées, accroches en quinconce, marche unique cadre fil + couvercle + diffuseur, 4 x M3x8 par le dessous)",
+    "files": {
+      "part1_base_v2.py": "933e576ac7bba9f061bfe4304ca7ec310876ad1f7eeb9e1cc1b405e62f33ee24",
+      "part1_base_v2.FCStd": "0a87bb6d3cf8ca821cff696b9dbd8c50ac8493a7d1e68ea6f49909e0adf00463",
+      "part1_base_v2.step": "b981f53e54bc463b4fd4c66a3ec96d36d9ce6a802a2b11042c044f6684a2aa7b",
+      "part1_base_v2.stl": "c736a01d3a2bd686b9e650288640ee5c80b19a4b15d8855480feafc55c8b2ec8",
+      "print/part1_base_v2.3mf": "bcca69aa3344c752196b582555322adb87a0ba9d20e9a94250f0595a4ff43a9c",
+      "print/part1_base_v2.stl": "7ae1967d645952c7a31a84661d283452eb39a961513f119c311ce1c22a0dc04a"
+    }
+  },
+  "part4a_front_v2": {
+    "printed": "2026-10-14",
+    "note": "imprimé 2026-10-14 (façade corps V2 : radar vertical connecteur en bas, carte SD bouche z 52, glissières d'aimants 3 mm, lamages)",
+    "files": {
+      "part4a_front_v2.step": "fa7e66a582447d32b769af61b7c5d6ae9bb4e41fef28d49f882cba0c13481051",
+      "part4a_front_v2.stl": "7b7cf3d07294d34be3a9e87ccbf289a82f4bad2318b9a9cb65e9244b02f4f3c0",
+      "print/part4a_front_v2.3mf": "45fcab5f94597d832126d80259df99c539b014d89b7bbd6bf812b96f5c9e5c23",
+      "print/part4a_front_v2.stl": "8f88b0db40fd5f9d5cf3892a71a0b3b44bccb0c6bf12bf517436c62c96cef524"
+    }
+  },
+  "part4c_left_v2": {
+    "printed": "2026-10-15",
+    "note": "imprimé 2026-10-15 (plaque gauche corps V2 : poteaux en blocs, vis du bac par le dessous, glissières d'aimants 3 mm, aimants 5x3 hex 5,0)",
+    "files": {
+      "part4c_left_v2.step": "ca624bc9ebaa7a9c619ddc9e44147b33ecf6d6d9e2ac3da9d0cd29718bbca3ad",
+      "part4c_left_v2.stl": "bba41961c94e593ec65c051ebacd071b1b630ceffb258ca9f666cbdd2165341b",
+      "print/part4c_left_v2.3mf": "9874e806c6159371216c9c4fce75b9a7017e258f4f32ce6e8cc92b8a4fbca940",
+      "print/part4c_left_v2.stl": "85b08f7386a5a6e997c4cdcc498c178133d06c0c8e2682bfebc825c3851030e1"
+    }
+  },
+  "part5_front_panel": {
+    "printed": "2026-10-16",
+    "note": "panneau avant V2 2,4 mm, bloc radome 3,8 mm imprime a 100 % (modificateur rectiligne), blanc",
+    "files": {
+      "part5_front_panel.step": "bf7d4ab40e06470b8a0e982c5925209f6d0254de5dbd6397d7a076ab286af39d",
+      "part5_front_panel.stl": "d6a4b5a722e8a6431c6cc9bc0823eac07034d62c5fb8f27e1c61b7a6768fdd02",
+      "print/part5_front_panel.3mf": "2716acd2ccc2cbffa066d618dc446b5cb9f6b8d7225fb7ec7c2c215688ba1158",
+      "print/part5_front_panel.stl": "ee7f0c39f9b23438efc108fba128d0bf472d946183368be9f7e2c7282e33b282"
+    }
+  },
+  "part4d_right_v2": {
+    "printed": "2026-10-17",
+    "note": "plaque droite V2, miroir de part4c_left_v2",
+    "files": {
+      "part4d_right_v2.step": "373ca597b91748b8584510e7de85e5c2989cbf1ea206a5943bb779c151d4423d",
+      "part4d_right_v2.stl": "9a0b0da117b3a28b9d5537e4eb6aad6c32995139347c614db68197537d036c94",
+      "print/part4d_right_v2.3mf": "c46da0614cec5a2ae138c4198d53bc0685cbbd350680b8ca284acb288d5d2460",
+      "print/part4d_right_v2.stl": "28e5edb6bd62be7aa2a9d21570ac625fa04ec46efbfb85039f4737479655e2a8"
+    }
+  },
+  "part7_leaf": {
+    "printed": "2026-10-18",
+    "note": "feuille : tige 3x3 + encoche de clipsage, pivot vis M2",
+    "files": {
+      "part7_leaf.py": "8a5b5cd177d366ca3f01649c50a9f6d68a304beb9cc238f19466dbec79c82d46",
+      "part7_leaf.FCStd": "caf0d85920b084e95bf12cf63e1650d451e2e79835faf449d79fc1948e0b080e",
+      "part7_leaf.step": "721dd4daa9145b8e0594589b1dc5498aa553a5a5f8174b1b14c4780b52f6d7e0",
+      "part7_leaf.stl": "568d29887565b4273d808cad39fa34dc8bb8ffcd505a155a49bdd8cf8d687bf4",
+      "print/part7_leaf.3mf": "813039d07c6af3bf429bc8b60869832fa2d6a6ab46b5acf9fbc401339269b747",
+      "print/part7_leaf.stl": "31c19772349f49ab887a14dba75230a580766aae4485bce1085491f191ac2e19"
+    }
+  },
+  "part2_diffuser_v2": {
+    "printed": "2026-10-18",
+    "note": "diffuseur V2 : fente 5x19 + collerette du pivot de la feuille (vis M2)",
+    "files": {
+      "part2_diffuser_v2.py": "aff0220c173c3fe16a28d995d748140a8259f26c656e673b94d461ddc3deff7c",
+      "part2_diffuser_v2.FCStd": "8d84a70dec653d65c8c6d01463b6261c500be1d6af53f7176071f77cac767894",
+      "part2_diffuser_v2.step": "28cc45407d01a576706aaae5c5d96d345e5545ed96438dd0390f2f685c4a2adb",
+      "part2_diffuser_v2.stl": "0837b0928ea7d43f46783b78456e7dcec0c3bf46fde1a71730f02c60abea4e7b",
+      "print/part2_diffuser_v2.3mf": "88896f6752117d01a4247469cd256a37e0d5acd1dadcfcc4e98efd5a27473d03",
+      "print/part2_diffuser_v2.stl": "dfda76f94d4cac0c5e129252a142edb99142d8093e87e1370fb8a3a94a3a73eb"
+    }
+  },
+  "part4g_rib_v2": {
+    "printed": "2026-10-18",
+    "note": "support servo V2 : servo recule de 2,4 mm (RIB_Y 68.5-80.2), lamages",
+    "files": {
+      "part4g_rib_v2.step": "017f1105a3d7e650c58986491a9b9b66ce45a69be7c4e53a0286bb72bf60d50f",
+      "part4g_rib_v2.stl": "cb4eab644bd56f5525cd913449051c81ade31480cbffd3d52c32c8648bee4ea8",
+      "print/part4g_rib_v2.3mf": "f1d40e4a71d04697ba83ca7c77823fc122fc940a8c6cf21faf055404e8dbc506",
+      "print/part4g_rib_v2.stl": "df0e1b1435153e4d72c7726cc34a70a083c6146d9d40a617cacc46cada8e6006"
+    }
+  }
+}

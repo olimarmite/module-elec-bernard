@@ -1,0 +1,35 @@
+==============================================================================
+sim1d v2 — moteur 1D ND91-4 (référence projet)
+==============================================================================
+HP : Fs 74 Hz, Qts 0.410 (Qes 0.453, Qms 4.24), Vas moteur 1.26 L (DATS annoncé 1.40 L)
+VALIDATION A  impédance à l'air libre vs ZMA : pic 44.3 ohm @74 Hz (mesure 44.4 @74) ; écart moyen 40-400 Hz 0.64 ohm, max 3.91  -> PASS
+VALIDATION B  clos 0,7 L (Le=0) vs 2e ordre exact (fc 123.7 Hz, Qtc 0.685, Vas moteur 1.26 L) : écart max 30-300 Hz 0.04 dB  -> PASS
+              NB : Vas DATS annoncé 1,40 L, Vas déduit de Cms 1,26 L ; le moteur suit (Mms, Cms).
+VALIDATION C  bass-reflex 2 L, évent 5 cm2 x 180 mm (fb simulé 61.0 Hz, QL 10) vs Thiele 4e ordre : écart max 25-300 Hz 0.55 dB  -> PASS
+VALIDATION D  tuyau 1 m x 30 cm2 ouvert/bafflé : 1er maximum de Zin 83.09 Hz vs c/4(L+0,85a) 83.56 Hz (écart -0.56 %, dispersion de couche limite incluse)  -> PASS
+VALIDATION E  fente visqueuse, limite basse fréquence vs Poiseuille : 1.27e+04 vs 1.27e+04 Pa.s/m3 (-0.2 %) -> PASS
+Référence de niveau : HP sur baffle infini, 2,83 V/1 m, moyenne 200-400 Hz = 85.1 dB (spec 85,6 dB)
+------------------------------------------------------------------------------
+revA TL — ouate (estimation, même géométrie) : F3 73 Hz | au-dessus de 1,5·F3 : pic +3.1 dB @172, creux -4.1 dB @325 | Vg(Xmax) 4.8 V (@40 Hz) | bouche 1.4 m/s crête @Xmax
+      impédance 25-200 Hz : pics 53 Hz/21 ohm, 106 Hz/17 ohm ; creux 77 Hz/10.9 ohm
+revB TL — claies + Helmholtz imprimés : F3 67 Hz | au-dessus de 1,5·F3 : pic +10.3 dB @383, creux -10.0 dB @318 | Vg(Xmax) 4.9 V (@40 Hz) | bouche 2.1 m/s crête @Xmax
+      impédance 25-200 Hz : pics 50 Hz/19 ohm, 109 Hz/30 ohm ; creux 77 Hz/7.0 ohm
+      géométrie (build_enclosure.py) : stub 276 mm/15.4 cm2 | P2 234/26.9 | U bas 30 | P3 187/38.4 | U haut 40 | P4 233/52.5 | plancher 96 | bouche 57.0 cm2 ; chambre HP 503 cm3 ; HH 409 cm3 ; claies 11/4/3
+------------------------------------------------------------------------------
+revC.2 BR compact (geometry.json : Vb net 0.979 L, évent 335 mm, sections 4.2-6.4 cm2, QL 10) :
+      fb 64 Hz | F3 79 Hz | au-dessus de 1,5·F3 : pic +5.1 dB @499, creux -0.5 dB @119 | Vg(Xmax) 4.4 V (@40 Hz) | sortie d'évent 12.4 m/s crête @Xmax
+      impédance 25-200 Hz (test d'acceptation) : pics 39 Hz/28 ohm, 123 Hz/34 ohm ; creux 65 Hz/5.0 ohm
+      référence clos même volume : F3 125 Hz
+------------------------------------------------------------------------------
+Comparaison à VOLUME INTÉRIEUR TOTAL égal (caisse + évent + 15 % de parois d'évent) ;
+critères : sortie d'évent <= 10 m/s crête à la tension Xmax, fb >= 55 Hz, Vg(Xmax) >= 4,5 V,
+évent localisé (longueur <= lambda(fb)/8), QL 10 :
+  charge                      V total   Vb net   évent            fb    F3    v évent  VgX
+  BR évent droit              1.2 L    0.88 L   10.0 cm2 x 280 mm   97    86    8.2     4.5 V
+  BR évent droit              2.0 L    1.38 L   10.0 cm2 x 540 mm   57    63    8.7     4.5 V
+  BR évent droit              3.0 L    2.34 L   15.0 cm2 x 380 mm   65    56    8.3     4.5 V
+  BR évent droit              5.4 L    4.57 L   20.0 cm2 x 360 mm   56    49    8.3     4.6 V
+  TL revB (tour construite)    5.4 L    —        bouche 57 cm2        —      67    2.1     4.9 V
+  TL revA (tour construite)    5.4 L    —        bouche 57 cm2        —      73    1.4     4.8 V
+------------------------------------------------------------------------------
+VALIDATIONS : TOUTES PASS

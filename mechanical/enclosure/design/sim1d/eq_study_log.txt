@@ -1,0 +1,46 @@
+Niveau max (dB SPL, 1 m, demi-espace) par fréquence ; limite entre parenthèses
+— ampli 3.5 V RMS (3 W / 4 ohm) —
+  Hz   BR rev C.2 (0.98 L + évent)       CLOS1 1.20 L (volume de l'évent   CLOS2 0.90 L (monobloc, dos à 45  
+   35   64.8 dB (amp)                     67.3 dB (amp)                     66.1 dB (amp)                    
+   40   69.5 dB (amp)                     69.4 dB (amp)                     68.3 dB (amp)                    
+   45   73.4 dB (amp)                     71.3 dB (amp)                     70.3 dB (amp)                    
+   50   76.6 dB (amp)                     72.9 dB (amp)                     71.9 dB (amp)                    
+   55   79.0 dB (amp)                     74.3 dB (amp)                     73.4 dB (amp)                    
+   60   80.7 dB (amp)                     75.5 dB (amp)                     74.8 dB (amp)                    
+   65   82.0 dB (amp)                     76.7 dB (amp)                     76.0 dB (amp)                    
+   70   82.9 dB (amp)                     77.7 dB (amp)                     77.1 dB (amp)                    
+   80   84.1 dB (amp)                     79.4 dB (amp)                     78.9 dB (amp)                    
+   90   85.0 dB (amp)                     80.8 dB (amp)                     80.4 dB (amp)                    
+  100   85.6 dB (amp)                     81.9 dB (amp)                     81.7 dB (amp)                    
+  120   86.6 dB (amp)                     83.7 dB (amp)                     83.6 dB (amp)                    
+  150   87.5 dB (amp)                     85.4 dB (amp)                     85.5 dB (amp)                    
+  200   88.2 dB (amp)                     86.8 dB (amp)                     87.0 dB (amp)                    
+  300   88.6 dB (amp)                     87.7 dB (amp)                     87.9 dB (amp)                    
+— ampli 11.0 V RMS (30 W / 4 ohm) —
+  Hz   BR rev C.2 (0.98 L + évent)       CLOS1 1.20 L (volume de l'évent   CLOS2 0.90 L (monobloc, dos à 45  
+   35   65.8 dB (Xmax)                    73.2 dB (Xmax)                    73.2 dB (Xmax)                   
+   40   71.1 dB (évent)                   75.5 dB (Xmax)                    75.5 dB (Xmax)                   
+   45   74.1 dB (évent)                   77.6 dB (Xmax)                    77.6 dB (Xmax)                   
+   50   76.8 dB (évent)                   79.4 dB (Xmax)                    79.4 dB (Xmax)                   
+   55   79.2 dB (évent)                   81.1 dB (Xmax)                    81.1 dB (Xmax)                   
+   60   81.5 dB (évent)                   82.6 dB (Xmax)                    82.6 dB (Xmax)                   
+   65   83.5 dB (évent)                   84.0 dB (Xmax)                    84.0 dB (Xmax)                   
+   70   85.4 dB (évent)                   85.3 dB (Xmax)                    85.3 dB (Xmax)                   
+   80   88.8 dB (évent)                   87.6 dB (Xmax)                    87.6 dB (Xmax)                   
+   90   91.7 dB (évent)                   89.6 dB (Xmax)                    89.6 dB (Xmax)                   
+  100   94.3 dB (évent)                   91.5 dB (Xmax)                    91.5 dB (Xmax)                   
+  120   96.5 dB (amp)                     93.6 dB (amp)                     93.6 dB (amp)                    
+  150   97.4 dB (amp)                     95.3 dB (amp)                     95.4 dB (amp)                    
+  200   98.2 dB (amp)                     96.8 dB (amp)                     97.0 dB (amp)                    
+  300   98.5 dB (amp)                     97.6 dB (amp)                     97.8 dB (amp)                    
+
+Cible EQ : passe-haut Butterworth 2e ordre à ft (contrôle jusqu'à ft/2).
+Niveau plat max utilisable (dB SPL @1 m) et boost d'EQ max requis :
+— ampli 3.5 V —
+  BR rev C.2 (0.98 L + évent)          ft 50 Hz :  65.0 dB, boost 23.4 dB | ft 60 Hz :  71.6 dB, boost 17.0 dB | ft 70 Hz :  77.1 dB, boost 11.5 dB | ft 80 Hz :  81.8 dB, boost  6.8 dB
+  CLOS1 1.20 L (volume de l'évent rend ft 50 Hz :  74.0 dB, boost 13.6 dB | ft 60 Hz :  77.1 dB, boost 10.6 dB | ft 70 Hz :  79.6 dB, boost  8.1 dB | ft 80 Hz :  81.7 dB, boost  6.0 dB
+  CLOS2 0.90 L (monobloc, dos à 45°)   ft 50 Hz :  72.8 dB, boost 15.0 dB | ft 60 Hz :  75.9 dB, boost 11.9 dB | ft 70 Hz :  78.4 dB, boost  9.4 dB | ft 80 Hz :  80.7 dB, boost  7.2 dB
+— ampli 11.0 V —
+  BR rev C.2 (0.98 L + évent)          ft 50 Hz :  65.0 dB, boost 23.4 dB | ft 60 Hz :  71.9 dB, boost 17.0 dB | ft 70 Hz :  78.1 dB, boost 11.5 dB | ft 80 Hz :  83.4 dB, boost  6.8 dB
+  CLOS1 1.20 L (volume de l'évent rend ft 50 Hz :  79.7 dB, boost 13.6 dB | ft 60 Hz :  82.8 dB, boost 10.6 dB | ft 70 Hz :  85.5 dB, boost  8.1 dB | ft 80 Hz :  87.8 dB, boost  6.0 dB
+  CLOS2 0.90 L (monobloc, dos à 45°)   ft 50 Hz :  79.7 dB, boost 15.0 dB | ft 60 Hz :  82.8 dB, boost 11.9 dB | ft 70 Hz :  85.5 dB, boost  9.4 dB | ft 80 Hz :  87.8 dB, boost  7.2 dB

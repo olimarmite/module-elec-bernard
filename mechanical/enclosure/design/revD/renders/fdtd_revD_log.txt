@@ -1,0 +1,14 @@
+grille (120, 109, 121) @ 2 mm ; air cavité 1.186 L ; coton 619 cm3 ; voxelisation 3 s
+impulsion panneau grille, coton False : 342 s
+impulsion panneau grille, coton True : 525 s
+CW 100 Hz               254 s
+CW 500 Hz               88 s
+CW 2,1 kHz nu           41692 s
+CW 2,1 kHz coton        59 s
+CW 1 kHz panneau plein  55 s
+CW 1 kHz grille         57 s
+avec EQ, nue    : F3 75 Hz ; ondulation 500 Hz-4 kHz -12.8 / +1.0 dB
+avec EQ, coton  : F3 76 Hz ; ondulation 500 Hz-4 kHz -12.7 / +1.0 dB
+impédance FDTD avec coton, pics < 400 Hz : 129 Hz/26 ohm ; sim1d : 127 Hz / 44 ohm (sans coton)
+1 kHz, point dans la pièce (y 230, z 65) : panneau plein -80.0 dB / grille 104.1 dB
+durée totale 43084 s
