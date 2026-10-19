@@ -18,9 +18,10 @@
 
 #define AMP_CHECK_PERIOD 1000 // ms: PVDD lost and back
 
-// Keeps the link going and the I2S ring full
+// Keeps the link going, the I2S ring full and the watchdog fed
 static void service(void)
 {
+    __asm__ __volatile__("wdr");
     link_service_update();
     player_update();
 }
@@ -107,11 +108,14 @@ int main(void)
 {
     tas5805m_shutdown(); // first thing: the amp off until it is started cleanly
 
-    // Watchdog off: Urboot starts the app with a watchdog reset, and a
-    // watchdog reset leaves the watchdog running
+    /* Watchdog 2 s: a stuck card or I2C bus resets the board (Urboot starts
+     * the app at once after a watchdog reset). Fed by service(). The longest
+     * waits stay well under: SD init ~1 s, amp start-up ~220 ms.
+     * Urboot starts the app with a watchdog reset, which leaves it running:
+     * set again here, before anything long. */
     MCUSR = 0;
     WDTCSR = (1 << WDCE) | (1 << WDE); // timed sequence: 4 cycles to write WDTCSR
-    WDTCSR = 0;
+    WDTCSR = (1 << WDE) | (1 << WDP2) | (1 << WDP1) | (1 << WDP0); // reset after 2 s
 
     time_init();
     link_init();
