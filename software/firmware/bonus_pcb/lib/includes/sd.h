@@ -31,4 +31,12 @@ sd_error_t sd_read_block(uint32_t lba, uint8_t *buffer); // SD_BLOCK_SIZE bytes,
 sd_error_t sd_read_csd(uint8_t csd[16]);
 uint32_t sd_capacity_mb(const uint8_t csd[16]);
 
+/* Continuous read from `lba` (CMD18), pulled a few bytes at a time: never
+ * blocks long (returns 0 while the card prepares the next block), so the
+ * main loop keeps the I2S ring full between calls. CS stays low until
+ * sd_stream_stop(): no other SD command meanwhile. */
+sd_error_t sd_stream_start(uint32_t lba);
+int16_t sd_stream_read(uint8_t *buffer, uint8_t max); // bytes read, 0 = not ready yet, < 0 = -sd_error_t
+void sd_stream_stop(void);
+
 #endif

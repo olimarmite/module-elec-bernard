@@ -10,7 +10,9 @@
 #define CMD8 8    // SEND_IF_COND
 #define CMD9 9    // SEND_CSD
 #define CMD16 16  // SET_BLOCKLEN
+#define CMD12 12  // STOP_TRANSMISSION
 #define CMD17 17  // READ_SINGLE_BLOCK
+#define CMD18 18  // READ_MULTIPLE_BLOCK
 #define CMD55 55  // APP_CMD
 #define CMD58 58  // READ_OCR
 #define ACMD41 41 // SD_SEND_OP_COND (after CMD55)
@@ -22,7 +24,15 @@
 #define SD_INIT_TIMEOUT 1000 // ms for ACMD41
 #define SD_TOKEN_TRIES 50000 // bytes waited for the data token (>= 100 ms)
 
+/* Token wait between two blocks of a stream, in sd_stream_read() calls of
+ * 8 bytes (~10 us each). A card answers in well under 1 ms; a removed one
+ * reads 0xFF for ever (MISO pulled up): give up after ~150 ms. */
+#define SD_STREAM_TOKEN_CALLS 15000
+
 static sd_type_t cardType;
+static uint8_t streaming;
+static uint16_t blockLeft; // data bytes left in the current block, 0 = waiting for its token
+static uint16_t tokenWait;
 
 static void select(void)
 {
@@ -206,4 +216,120 @@ uint32_t sd_capacity_mb(const uint8_t csd[16])
     uint8_t mult = ((csd[9] & 0x03) << 1) | (csd[10] >> 7);
     uint32_t blocks = (uint32_t)(size + 1) << (mult + 2);
     return (blocks << blockLenBits) >> 20;
+}
+
+/* The card sends [token 0xFE][512 data][2 CRC] again and again until
+ * CMD12. */
+sd_error_t sd_stream_start(uint32_t lba)
+{
+    uint32_t address = cardType == SD_TYPE_SDHC ? lba : lba * SD_BLOCK_SIZE;
+
+    if (command(CMD18, address) != 0)
+    {
+        return fail(SD_ERROR_CMD);
+    }
+    streaming = 1;
+    blockLeft = 0;
+    tokenWait = 0;
+    return SD_OK;
+}
+
+// Between two blocks: looks for the token, 8 bytes per call. 1 when found
+static int16_t stream_token(void)
+{
+    for (uint8_t i = 0; i < 8; i++)
+    {
+        uint8_t token = spi_transfer(0xFF);
+
+        if (token == TOKEN_START)
+        {
+            blockLeft = SD_BLOCK_SIZE;
+            tokenWait = 0;
+            return 1;
+        }
+        if (token != 0xFF)
+        {
+            return -SD_ERROR_DATA_TOKEN;
+        }
+    }
+    if (++tokenWait > SD_STREAM_TOKEN_CALLS)
+    {
+        return -SD_ERROR_DATA_TIMEOUT; // card removed?
+    }
+    return 0;
+}
+
+int16_t sd_stream_read(uint8_t *buffer, uint8_t max)
+{
+    if (!streaming)
+    {
+        return -SD_ERROR_CMD;
+    }
+    if (blockLeft == 0)
+    {
+        int16_t found = stream_token();
+        if (found <= 0)
+        {
+            return found;
+        }
+    }
+
+    uint8_t count = blockLeft < max ? blockLeft : max;
+
+    if (count == 0)
+    {
+        return 0;
+    }
+    /* Next byte clocked out while the previous one is stored (~20 cycles
+     * per byte at 8 MHz). As a master, SPIF always comes: no time-out. */
+    SPDR = 0xFF;
+    for (uint8_t i = 0; i < count - 1; i++)
+    {
+        while (!(SPSR & (1 << SPIF)))
+        {
+        }
+        uint8_t byte = SPDR;
+        SPDR = 0xFF;
+        buffer[i] = byte;
+    }
+    while (!(SPSR & (1 << SPIF)))
+    {
+    }
+    buffer[count - 1] = SPDR;
+    blockLeft -= count;
+    if (blockLeft == 0)
+    {
+        spi_transfer(0xFF); // CRC
+        spi_transfer(0xFF);
+    }
+    return count;
+}
+
+/* CMD12 sent raw, CS still low: the card may still be sending data, so the
+ * byte after the frame is a stuff byte, then R1, then busy (MISO low) until
+ * it is ready again. */
+void sd_stream_stop(void)
+{
+    uint8_t r1 = 0xFF;
+
+    if (!streaming)
+    {
+        return;
+    }
+    streaming = 0;
+    spi_transfer(0x40 | CMD12);
+    for (uint8_t i = 0; i < 4; i++)
+    {
+        spi_transfer(0);
+    }
+    spi_transfer(0x01);
+    spi_transfer(0xFF); // stuff byte
+    for (uint8_t i = 0; i < 10 && (r1 & 0x80); i++)
+    {
+        r1 = spi_transfer(0xFF);
+    }
+    for (uint16_t i = 0; i < SD_TOKEN_TRIES && spi_transfer(0xFF) != 0xFF; i++)
+    {
+    }
+    deselect();
 }
