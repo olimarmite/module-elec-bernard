@@ -36,6 +36,7 @@ void media_change_volume(uint8_t volume);
 void media_pause();
 void media_previous();
 void media_next();
+void media_toggle_source();
 
 media_state_t const* media_get_state();
 

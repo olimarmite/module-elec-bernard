@@ -226,12 +226,12 @@ void echo_listen_mode_handler(uint8_t data)
 
 
 
-void api_uart_media_send_local_update(api_media_update_t media_state)
+void api_uart_media_send_local_update(api_media_update_t *mediaState)
 {
     client_command_t command;
     command.type = CLIENT_COMMAND_LOCAL_MEDIA_UPDATE;
     command.playloadSize = sizeof(command.playload.local_media_update);
-    // ft_memcpy();
+    ft_memcpy(command.playload.byte, mediaState, sizeof(command.playload.local_media_update));
     send_command(command);
 }
 
