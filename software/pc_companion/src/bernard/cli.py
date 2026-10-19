@@ -75,6 +75,14 @@ def flash(args, emit):
     emit.progress(100, "done")
 
 
+def ui(args, emit):
+    try:
+        from bernard.ui.app import run
+    except ImportError:
+        raise SystemExit("the UI needs Flet: uv run --extra ui bernard ui")
+    run(args.port)
+
+
 def main_board(argv):
     from bernard.boards import main as board
     return board.main(argv)
@@ -113,6 +121,7 @@ def main():
     flash_bonus.set_defaults(run=flash)
 
     commands.add_parser("sd", help="prepare and burn the SD card (bernard sd --help)")
+    commands.add_parser("ui", help="the desktop app (uv run --extra ui bernard ui)").set_defaults(run=ui)
     commands.add_parser("main", help="the main board: shell, ping, media, monitor, mpris, radar (bernard main --help)")
 
     # these have their own options, passed as they are

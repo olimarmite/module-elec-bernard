@@ -35,6 +35,11 @@ uv run bernard console bonus [--positions]
 uv run bernard flash main                    # after: the main firmware back
 ```
 
+### `bernard ui`
+
+The desktop app (Flet): `uv run --extra ui bernard ui`. Today: the Update
+page (flash the boards); Robot, Music and Logs pages to come.
+
 ### `bernard main ...`
 
 The main board through its UART API: interactive shell (default), `ping`,
