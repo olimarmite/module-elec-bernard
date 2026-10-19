@@ -10,6 +10,13 @@
  * An interrupt (asm, ~39 cycles) sends the next byte of a 256-byte ring at
  * each byte: 4 per frame, ~40 % of the CPU.
  *
+ * It must write UDR1 within ~96 cycles of its flag (one byte on the wire):
+ * later, SCLK stops a moment while LRCLK goes on, and the data stay shifted
+ * by whole bits against LRCLK until the next i2s_start() (white noise over
+ * the music). So any other interrupt or cli() must keep interrupts off for
+ * at most ~60 cycles (the USART0 RX interrupt reads UDR0 and sets them on
+ * again first, see uart.c).
+ *
  * SCLK = F_CPU / (2 * (UBRR + 1)), fs = F_CPU / (64 * (UBRR + 1)).
  * UBRR 5 at 16 MHz: fs = 41 667 Hz, the only rate the TAS auto detection
  * takes (it sees the 48 kHz class). */
@@ -35,7 +42,9 @@
  * 3 cycles around a frame start, with left = 0x8000 / right = 0 in the ring
  * (one rising SDIN edge per frame, on the MSB). Returns the LRCLK edge minus
  * the MSB start in cycles (> 0: LRCLK late, add it to I2S_LRCLK_OFFSET), or
- * I2S_PROBE_NOT_FOUND. Interrupts off for ~150 cycles. */
+ * I2S_PROBE_NOT_FOUND. Interrupts off for ~150 cycles: more than the
+ * margin above, the measure itself can make the data slip. One measure per
+ * i2s_start() is reliable, the next ones are not. */
 #define I2S_PROBE_NOT_FOUND 0x7FFF
 int16_t i2s_probe_measure(void);
 #endif
