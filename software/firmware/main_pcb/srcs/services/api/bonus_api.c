@@ -16,9 +16,12 @@ void bonus_api_init(void)
     bonus_link_init();
 }
 
-// Bonus console text, sent as is to the PC
+/* Bonus console text to the PC, as a line "BONUS:<text>\r\n" like the
+ * main's own "DEBUG:" / "ERROR:" lines: the PC tells who speaks. The bonus
+ * sends one line per frame (link_log_ln ends it with \r\n). */
 static void forward_to_pc(const bonus_link_frame_t *frame)
 {
+    uart_printstr("BONUS:");
     for (uint8_t i = 0; i < frame->len; i++)
     {
         uart_tx(frame->payload[i]);
