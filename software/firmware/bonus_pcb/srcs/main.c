@@ -10,6 +10,7 @@
 #include "speaker_eq.h"
 #include "tas5805m.h"
 #include "time.h"
+#include "utils.h"
 
 /* Bonus board: plays the SD card through the TAS5805M, as a media source
  * of the main board (media.h). Speaker protections inside the amp:
@@ -44,18 +45,25 @@ static void log_wait(const char *text)
     link_log_ln(text);
 }
 
-// Speaker EQ (high-pass, Linkwitz, low-pass) into BQ1..BQ3, from flash
-static i2c_error_t tas_write_eq(void)
+// Speaker EQ (high-pass, Linkwitz, low-pass) into BQ1..BQ3, from flash,
+// each one read back: no Play without the speaker protection
+static uint8_t tas_write_eq(void)
 {
     uint8_t bytes[TAS5805M_BQ_BYTES];
-    i2c_error_t error = I2C_ERROR_OK;
+    uint8_t back[TAS5805M_BQ_BYTES];
 
-    for (uint8_t i = 0; i < SPEAKER_EQ_COUNT && error == I2C_ERROR_OK; i++)
+    for (uint8_t i = 0; i < SPEAKER_EQ_COUNT; i++)
     {
         memcpy_P(bytes, speakerEq[i], TAS5805M_BQ_BYTES);
-        error = tas5805m_write_biquad(i, bytes);
+        if (tas5805m_write_biquad(i, bytes) != I2C_ERROR_OK
+            || tas5805m_read_biquad(i, back) != I2C_ERROR_OK
+            || !ft_memeq(bytes, back, TAS5805M_BQ_BYTES))
+        {
+            log_wait("EQ read back wrong");
+            return 0;
+        }
     }
-    return error;
+    return 1;
 }
 
 /* Amp start-up, at boot and when the amp comes back (PVDD).
@@ -79,7 +87,7 @@ static uint8_t tas_start(void)
     i2s_start();
     wait_ms(100);
     if (!tas5805m_probe() || tas5805m_init() != I2C_ERROR_OK
-        || tas_write_eq() != I2C_ERROR_OK) // in HiZ, before any sound
+        || !tas_write_eq()) // in HiZ, before any sound
     {
         return 0;
     }
