@@ -26,8 +26,9 @@ environment. He is powered by ATmega chips, without external libraries.
 
 --- ---
 
-<img width="150" alt="inside_front" src="https://github.com/user-attachments/assets/f35c9ec5-95bf-478e-a9ee-02fbbd42e087" />
-<img width="150" alt="inside_back" src="https://github.com/user-attachments/assets/fc28275b-bfb1-4a3f-9b34-5717263aaad4" />
+<img width="150" height="150" alt="inside_front" src="https://github.com/user-attachments/assets/f35c9ec5-95bf-478e-a9ee-02fbbd42e087" />
+<img width="150" height="150" alt="inside_back" src="https://github.com/user-attachments/assets/fc28275b-bfb1-4a3f-9b34-5717263aaad4" />
+<img width="150" height="150" alt="exploded" src="https://github.com/user-attachments/assets/38157129-bb47-473c-96c5-a9758137a413" />
 
 
 ## Contributors
