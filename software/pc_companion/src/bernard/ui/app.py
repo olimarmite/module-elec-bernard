@@ -1,5 +1,4 @@
-"""Bernard desktop app (Flet). Front-end only: see ARCHITECTURE.md, "UI contract",
-and UI_DESIGN.md.
+"""Bernard desktop app (Flet). Front-end only.
 
 The window: a sidebar (the robot's face and what it is doing, the one
 "Connect to Bernard" button, the pages, the USB port) and the page shown. The

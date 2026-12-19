@@ -1,6 +1,0 @@
-rev D — caisse close stade : Vb net 0.629 L (HP déduit) ; fc 128.1 Hz, Qtc 0.709
-brut (2,83 V) : F3 126 Hz ; impédance : pic 127 Hz / 44.1 ohm (test d'acceptation : un seul pic à fc)
-EQ : Linkwitz (128 Hz, Q 0.71) -> (70 Hz, Q 0.707) + passe-haut BW2 35 Hz ; boost max 8.7 dB
-avec EQ : F3 73 Hz ; Xmax atteint à 3.62 V RMS de sortie équivalente plat (3.3 W/4 ohm) -> niveau plat max 87.3 dB SPL @1 m (demi-espace) ; seuil DRC à régler à ~10 dB sous le plein niveau 30 W
-fuite des 2 passages de fils (jeu 0,15 mm) : R 2e+07 Pa.s/m3 -> coupure 1.80 Hz (négligeable si < 10 Hz)
-biquads (TAS5805M) : LT = (s² + s·w0/Q0 + w0²)/(s² + s·wp/Qp + wp²) avec f0 128.1 Hz, Q0 0.709, fp 70 Hz, Qp 0,707 (gain 1 en haut) ; HP Butterworth 2e ordre 35 Hz

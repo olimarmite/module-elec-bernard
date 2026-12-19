@@ -2,8 +2,8 @@
 
 The idea: the app is the robot. Its LED eyes (eyes.py) are the face and the
 status light; surfaces are the warm paper of a desk object; amber is the
-robot's top light, kept for the one primary action and what is live. Rules
-in UI_DESIGN.md. Pages take colors from the theme roles (ft.Colors.PRIMARY,
+robot's top light, kept for the one primary action and what is live.
+Pages take colors from the theme roles (ft.Colors.PRIMARY,
 SURFACE_CONTAINER...), never hex values: light and dark come for free.
 """
 import flet as ft

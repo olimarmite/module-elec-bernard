@@ -1,7 +1,6 @@
 """Runs a `bernard --json` command in a subprocess and yields its events.
 
-The UI's only way to do something with the robot (ARCHITECTURE.md, "UI
-contract"): no blocking call, the command's stderr kept for "Show details".
+The UI's only way to do something with the robot: no blocking call, the command's stderr kept for "Show details".
 """
 import asyncio
 import json

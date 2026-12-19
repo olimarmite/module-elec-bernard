@@ -3,7 +3,7 @@
 Every command reports through an Emitter, never with print():
   - human mode (default): readable lines in a terminal
   - JSON mode (`bernard --json ...`): one JSON object per line on stdout,
-    read by the UI (see ../../ARCHITECTURE.md, "UI contract")
+    read by the UI
 
 The five event kinds, and their fields (any extra field is allowed):
   state     {"event": "state", "name": "...", ...}         a state changed (music, connection, card...)

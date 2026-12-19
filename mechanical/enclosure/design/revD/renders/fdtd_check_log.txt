@@ -1,9 +1,0 @@
-A. bords p=0, sans perte, 0,12 s (tronqué) : pic 128.5 Hz / 44.3 ohm ; |Z| à 30 Hz 4.58 ohm
-A. bords p=0, sans perte, 0,24 s           : pic 128.5 Hz / 44.3 ohm ; |Z| à 30 Hz 4.58 ohm
-   sim1d (Re 4.28 ohm, Vb 0.629 L)                : pic 128.1 Hz / 44.3 ohm ; |Z| à 30 Hz 4.58 ohm
-   |I| max sur les 10 dernières ms : 2.25e-04 A (crête du début : 3.43e-01 A)
-B. nue                      simulé
-B. coton                    simulé
-B. référence bafflre plat   simulé
-   point axe  : nue − coton   -1.9 …  +1.7 dB (300 Hz-5 kHz) ; coton − référence (effet du tunnel avant)  -5.2 …  +5.4 dB
-   point 45°  : nue − coton   -1.9 …  +1.7 dB (300 Hz-5 kHz) ; coton − référence (effet du tunnel avant)  -2.8 …  +4.6 dB

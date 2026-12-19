@@ -1,0 +1,10 @@
+# regenerated: kicad-cli exports (inputs of pcb_import.py) and the copper of tracks.py
+/pcb_touch.step
+/pcb_matrix.step
+/pcb_main.step
+/pcb_front.step
+/pcb_sd.step
+/pcb_alim.step
+/pcb_bonus.step
+/tracks_*.step
+__pycache__/

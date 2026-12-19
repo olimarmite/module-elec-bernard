@@ -2,7 +2,6 @@
 name = "bernard"
 version = "0.1.0"
 description = "PC companion of the Bernard robot: flash the boards, prepare the SD card, control the music, read the logs"
-readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "jeepney>=0.9.0", # bernard main mpris (MPRIS over D-Bus)
