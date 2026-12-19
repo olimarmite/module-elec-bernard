@@ -1,15 +1,38 @@
 # Bernard
 
-A desk robot: a cube with LED matrix eyes, a screen, a light top, a radar
-to see people come, and a bonus board that plays music from an SD card.
+<img width="260" alt="bernard" src="https://github.com/user-attachments/assets/9951c62b-6099-4297-a41f-ab9eb5d5f4b4" />
 
-| Folder | What |
-|---|---|
-| [`pcb_design/`](pcb_design) | the boards (KiCad): main board, bonus board, power, front panel, LED matrix, touch |
-| [`mechanical/`](mechanical/README.md) | the body and the speaker enclosure (FreeCAD, 3D printing) |
-| [`software/firmware/main_pcb/`](software/firmware/main_pcb) | main board firmware (ATmega2560) |
-| [`software/firmware/bonus_pcb/`](software/firmware/bonus_pcb/README.md) | bonus board firmware (ATmega1284P, SD card + amp) |
-| [`software/firmware/tool/flasher/`](software/firmware/tool/flasher/README.md) | relay firmware to flash the bonus board through the main |
-| [`software/pc_companion/`](software/pc_companion/README.md) | the PC app: flash, SD card, control, logs (`bernard`) |
-| [`software/tools/`](software/tools/README.md) | development tools |
-| [`software/docs/`](software/docs/API.md) | how the PC and the boards talk to each other |
+**Bernard** is a desktop companion that plays music and reacts to his
+environment. He is powered by ATmega chips, without external libraries.
+
+> ℹ️ Educational project with strict time constraints to learn the basics of
+> electronics. It may contain some mistakes: consider it a working
+> prototype.
+
+## Features
+
+- Expresses himself with LED matrix eyes and LEDs on the top of his head
+- Reacts to people coming, thanks to a mmWave radar
+- Reacts to pats on the head, using a capacitive sensor
+- Senses light and temperature
+- Plays his own music from an SD card, on the built-in speaker using a
+  class D amp
+- Shows what is playing and controls the PC's media, through a companion
+  app over USB
+- Customisable magnetic face and accessories
+
+## Demo
+<img width="200" alt="demo" src="https://github.com/user-attachments/assets/67079a3c-555b-4198-a044-bf67df454e3e" />
+
+--- ---
+
+<img width="150" alt="inside_front" src="https://github.com/user-attachments/assets/f35c9ec5-95bf-478e-a9ee-02fbbd42e087" />
+<img width="150" alt="inside_back" src="https://github.com/user-attachments/assets/fc28275b-bfb1-4a3f-9b34-5717263aaad4" />
+
+
+## Contributors
+
+- **Olimarmite**
+- **Paul Korsakoff**
+
+Some early KiCad work and the LED strip sample are by Vélimir Chakhnovski.
